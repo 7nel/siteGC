@@ -26,12 +26,14 @@ button{font:inherit;color:inherit}
 header{background:var(--band);color:#fff;padding-top:clamp(36px,6vw,76px);padding-bottom:clamp(32px,4vw,48px)}
 header :focus-visible{outline-color:#fff}
 h1{font:400 clamp(38px,5.4vw,60px)/1.06 var(--serif);color:#fff;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
-.lede{font-family:var(--serif);font-size:21px;line-height:1.5;color:#d6e2dc;margin:0 0 26px;max-width:58ch}
-.search{position:relative;max-width:620px}
-.search input{width:100%;font:inherit;font-size:18px;padding:13px 16px 13px 46px;border:1px solid transparent;border-radius:3px;background:var(--paper);color:var(--ink);min-height:52px}
+.lede{font-family:var(--serif);font-size:21px;line-height:1.5;color:#d6e2dc;margin:0;max-width:58ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:24px 56px;align-items:start}
+.finder{padding-top:clamp(4px,1.2vw,14px)}
+@media(max-width:860px){.head{grid-template-columns:1fr}.finder{padding-top:0;max-width:440px}}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:10px 14px 10px 40px;border:1px solid transparent;border-radius:3px;background:var(--paper);color:var(--ink);min-height:46px}
 .search input::placeholder{color:var(--muted)}
-.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--green)}
-.proto{font-size:15px;color:#c9d9d1;margin:14px 0 0;max-width:72ch}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--green)}
 .hint{font-size:16px;color:var(--muted);margin:14px 0 6px}
 
 /* Sections de l'accueil */
@@ -111,7 +113,7 @@ body.reading>header,body.reading>main,body.reading>footer{display:none}
 table{border-collapse:collapse;width:100%;font-size:16px;border-top:1.5px solid var(--green);border-bottom:1.5px solid var(--green)}
 td,th{border-top:1px solid var(--rule);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
 th{font-size:15px;color:var(--green);border-top:0;border-bottom:1.5px solid var(--green)}
-#results:not(:empty){background:var(--paper);color:var(--ink);max-width:620px;margin-top:12px;padding:2px 18px 12px;border-radius:3px}
+#results:not(:empty){background:var(--paper);color:var(--ink);margin-top:12px;padding:2px 18px 12px;border-radius:3px}
 #results .hint{color:var(--muted)}
 .dl{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:3px;background:var(--green);color:var(--on-green);text-decoration:none;font-weight:700}
 .dl:hover{filter:brightness(1.12)}
@@ -132,15 +134,16 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 </head>
 <body>
 
-<header class="band"><div class="wrap">
-  <h1>Posture et gestion de classe</h1>
-  <p class="lede">Les gestes, postures et outils de l'équipe, en fiches courtes. Ouvrez une famille, puis appliquez-les à la situation que vous vivez.</p>
+<header class="band"><div class="wrap head">
+  <div class="intro"><h1>Posture et gestion de classe</h1>
+  <p class="lede">Les gestes, postures et outils de l'équipe, en fiches courtes. Ouvrez une famille, puis appliquez-les à la situation que vous vivez.</p></div>
+  <div class="finder">
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-    <input id="q" type="search" placeholder="Silence, refus, remplaçant, transition…" aria-label="Rechercher une fiche" autocomplete="off">
+    <input id="q" type="search" placeholder="Silence, refus, remplaçant…" aria-label="Rechercher une fiche" autocomplete="off">
   </div>
   <div id="results" aria-live="polite"></div>
-  <p class="proto">Version de travail du GT Gestion de classe, reprise des trois documents de travail et à valider en groupe. Chaque fiche indique sa source ; les notes de veille indiquent aussi le niveau de preuve.</p>
+  </div>
 </div></header>
 
 <main id="main">
