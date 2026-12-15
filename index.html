@@ -222,7 +222,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 
 <header class="band"><div class="wrap head">
   <div class="intro"><h1>Posture et gestion de classe</h1>
-  <p class="lede">Les gestes, postures et outils de l’équipe, en fiches courtes. Ouvrez une famille, puis appliquez-les à la situation que vous vivez.</p></div>
+  <p class="lede">Les gestes, postures et outils de l’équipe, en fiches courtes. Partez de la situation que vous vivez, ou ouvrez le dossier du GT ci-dessous.</p></div>
   <div class="finder">
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -236,11 +236,11 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 <p id="live" class="sr" aria-live="polite"></p>
 <main id="main">
 <section class="band sec som" aria-label="Sommaire"><div class="wrap"><div class="cols2">
-  <div><h2>Posture de leader</h2><p class="sub">Se situer, et les pistes proposées au GT.</p>
-    <h3 class="grp">Repères</h3><ul class="ent" id="colA1"></ul>
+  <div><h2>Posture de leader</h2><p class="sub">Le dispositif d’équipe : 9 pistes que le GT propose à l’établissement.</p>
+    <h3 class="grp">Pour commencer</h3><ul class="ent" id="colA1"></ul>
     <h3 class="grp">Les pistes</h3><ol class="ent" id="colA2"></ol></div>
-  <div><h2>Gestes professionnels</h2><p class="sub">Ce qu’on fait en classe, et comprendre les élèves.</p>
-    <h3 class="grp">Repères</h3><ul class="ent" id="colB2"></ul>
+  <div><h2>Gestes professionnels</h2><p class="sub">Ce que chacun fait en classe : 24 gestes, des protocoles, des repères sur les élèves.</p>
+    <h3 class="grp">Pour commencer</h3><ul class="ent" id="colB2"></ul>
     <h3 class="grp">Les 24 gestes</h3><ol class="ent rg" id="colB1"></ol>
     <h3 class="grp">Comprendre et différencier</h3><ol class="ent" id="colB3"></ol></div>
 </div></div></section>
@@ -526,7 +526,7 @@ const tcell=(h,x)=>h=="Geste"&&/^\d+$/.test(x)&&F[gid(x)]?`<button class="tg" da
 
 const COND=[["Sécurité","Faire face à des comportements-défis sans se sentir visé ; parler de ses difficultés sans être jugé","Sécurité psychologique (Edmondson, 1999), concept d’équipe transposé à l’enseignant"],["Compétence","Dans sa matière et dans la conduite de la classe","Théorie de l’autodétermination (Ryan & Deci, 2000) ; sentiment d’efficacité personnelle (Bandura, 1997)"],["Autonomie","Dans sa démarche et dans ses choix","Théorie de l’autodétermination (Ryan & Deci, 2000)"],["Appartenance","Relié à ses élèves comme à ses collègues","Théorie de l’autodétermination (Ryan & Deci, 2000)"]];
 function viewPiste(f){
-  if(f.depart){let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Posture de leader</p><p class="one">${esc(f.one)}</p><p>Être leader ne signifie pas tout contrôler : c’est être responsable du cadre, de la direction donnée au groupe et des conditions dans lesquelles chacun peut travailler.</p><h2>Une base personnelle solide</h2><p>Une posture solide repose sur une base personnelle solide. Un enseignant a besoin de se sentir :</p><div class="conds">${COND.map(c=>`<div class="cond"><b>${c[0]}</b><span>${esc(c[1])}</span><small>${esc(c[2])}</small></div>`).join("")}</div><h2>Les 9 pistes</h2><div class="cards">${PISTES.map(p=>`<button class="card" data-id="pi${p.n}"><b><span class="no">${p.n}</span>${esc(p.t)}</b><span>${esc(p.one)}</span></button>`).join("")}</div><p class="src">Source : ${esc(f.src)}</p>`;return{h,crumb:"Posture de leader"}}
+  if(f.depart){let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Posture de leader</p><p class="one">${esc(f.one)}</p><p>Être leader ne signifie pas tout contrôler : c’est être responsable du cadre, de la direction donnée au groupe et des conditions dans lesquelles chacun peut travailler.</p><h2>Une base personnelle solide</h2><p>Une posture solide repose sur une base personnelle solide. Un enseignant a besoin de se sentir :</p><div class="conds">${COND.map(c=>`<div class="cond"><b>${c[0]}</b><span>${esc(c[1])}</span><small>${esc(c[2])}</small></div>`).join("")}</div><h2>Les 9 pistes</h2><p class="note" style="margin:0 0 10px">Une piste est une proposition d’équipe, pas un geste de classe. Son statut, sous le titre, dit où elle en est au GT : dispositif existant, projet à tester ou proposition à valider.</p><div class="cards">${PISTES.map(p=>`<button class="card" data-id="pi${p.n}"><b><span class="no">${p.n}</span>${esc(p.t)}</b><span>${esc(p.one)}</span></button>`).join("")}</div><p class="src">Source : ${esc(f.src)}</p>`;return{h,crumb:"Posture de leader"}}
   const i=PISTES.findIndex(p=>p.n==f.n),pv=PISTES[i-1],nx=PISTES[i+1];
   let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Piste ${f.n} · ${esc(f.st)}</p><p class="one">${esc(f.one)}</p>`;
   h+=`<p class="lead">${esc(f.idee)}</p>`;
@@ -611,13 +611,14 @@ const toLink=r=>r.querySelectorAll("button[data-id],button[data-cat]").forEach(b
 new MutationObserver(()=>toLink(document.body)).observe(document.body,{childList:true,subtree:true});toLink(document.body);
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,50)};
 const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const sugg=q=>{const ws=q.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(eleve|class|cours|ensei|prof|des|les|une|pour|avec)/.test(w)).map(w=>w.slice(0,Math.min(w.length,5)));const sc=SIT.filter(x=>x[0]!="s-souffler").map(x=>{const f=F[x[0]],hay=norm([x[1],f.one,...f.l.map(i=>F[i]?F[i].t+" "+F[i].one+" "+(F[i].how||[]).join(" ")+" "+(F[i].say||""):"")].join(" "));return[x,ws.reduce((n,w)=>n+(hay.includes(w)?1:0),0)]}).filter(y=>y[1]>0).sort((a,b)=>b[1]-a[1]).map(y=>y[0]);return[...new Set([...sc,...SIT.filter(x=>x[0]!="s-souffler")])].slice(0,4)};
 $("#q").addEventListener("input",e=>{
   const q=norm(e.target.value.trim());
   if(q.length<2){$("#results").innerHTML="";return}
   const all=Object.values(F).filter(f=>norm([f.t,f.one,f.idee||"",f.apporte||"",(f.tbl||[]).flat().join(" "),f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q));
   const hits=all.slice(0,8);
   const msg=all.length>8?`${all.length} fiches trouvées, voici les 8 premières. Ajoutez un mot pour préciser.`:`${all.length} fiche${all.length>1?"s":""} trouvée${all.length>1?"s":""}.`;
-  say(hits.length?msg:"Aucune fiche trouvée");$("#results").innerHTML=hits.length?`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="hint">Aucune fiche pour « ${esc(e.target.value)} ». Essayez un mot plus court, ou partez d’une situation :</p><ul class="sits">${SIT.slice(0,4).map(sitItem).join("")}</ul>`;
+  say(hits.length?msg:"Aucune fiche trouvée");$("#results").innerHTML=hits.length?`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="hint">Aucune fiche pour « ${esc(e.target.value)} ». Essayez un mot plus court, ou partez d’une situation :</p><ul class="sits">${sugg(q).map(sitItem).join("")}</ul>`;
 });
 
 {const o=parse(location.hash.slice(1));if(o){stack=[o];render();show()}}
