@@ -11,7 +11,7 @@ Il existe aujourd'hui **deux copies** qui peuvent diverger :
 | Copie | Rôle | Qui la modifie |
 |---|---|---|
 | Artifact Claude « Posture et gestion de classe » (https://claude.ai/artifact/45oXbwUZogK1dpAoaN1thE) | Version publiée, partagée avec le GT | Claude (projet « GT gestion de classe ») et la tâche de veille mensuelle |
-| Ce dossier (`~/Sites/siteGC`), dépôt GitHub `siteGC` (à créer) | Copie de travail, suivie avec git une fois le dépôt créé | Pauline, avec Claude Code dans le terminal |
+| Ce dossier (`~/Sites/siteGC`), dépôt GitHub `7nel/siteGC` | Copie de travail, suivie avec git | Pauline, avec Claude Code dans le terminal |
 
 Copie locale faite le 15.12.2026 depuis la version `1797359181-2373` de l'artifact (SHA-256 de `index.html` : `fdccf3218ed1ed032d0b7dc75282f262f4177a0806854ab8e6139e8136f65523`).
 

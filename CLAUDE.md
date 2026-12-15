@@ -52,6 +52,6 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 
 ## GitHub
 
-- Compte `7nel`. Dépôt `siteGC`, créé par Pauline (pas encore de suivi git au 15.12.2026) ; ne pas lancer `git init` ni créer le dépôt à sa place. **Ne jamais `git push` sans l'accord explicite de Pauline**, ne jamais forcer un push ni réécrire l'historique.
+- Compte `7nel`. Dépôt `7nel/siteGC` créé par Pauline le 15.12.2026, branche `main`, remote `origin` en HTTPS. **Ne jamais `git push` sans l'accord explicite de Pauline**, ne jamais forcer un push ni réécrire l'historique.
 - Commits petits, messages en français à l'impératif.
 - Dépôt **privé par défaut** tant que la licence et la diffusion ne sont pas décidées avec le GT.
