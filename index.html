@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Posture et gestion de classe</title>
-<meta name="claude:search" content="Site de référence sur la posture enseignante et la gestion de classe au secondaire, mis en page comme un dossier imprimé. On part d’une situation de classe ou d’une table des matières par famille (postures, gestes, protocoles, formulations, différenciation, repères, outils à imprimer, veille) et chaque fiche s’ouvre dans un panneau latéral avec ses liens et sa source. Titres en serif vert, filets fins, numéros rouille.">
+<meta name="claude:search" content="Site de référence sur la posture enseignante et la gestion de classe au secondaire, mis en page comme un dossier imprimé. On part d’une situation de classe ou d’une table des matières par famille (postures, gestes, protocoles, formulations, différenciation, repères, outils à imprimer, veille) et chaque fiche s’ouvre comme une page avec ses liens et sa source. Titres en serif vert, filets fins, numéros rouille.">
 <style>
 :root{color-scheme:light dark;
 --page:light-dark(#f6f5f2,#0f1916);--paper:light-dark(#fff,#16231f);--ink:light-dark(#2b2925,#ebe7e0);--muted:light-dark(#6e675e,#a8b1ab);
@@ -91,7 +91,7 @@ h1+.one{margin-top:10px}
 .body li::marker{color:var(--rust)}
 .say{background:var(--tint);border-radius:3px;padding:14px 18px;margin:0;font:19px/1.5 var(--serif)}
 .warn{background:var(--warm);border-radius:3px;padding:14px 18px;margin:22px 0 0}
-.warn>b:first-child{color:var(--rust);margin-right:8px}
+.warn>b:first-child{color:var(--ink);margin-right:8px}
 .warn.st{margin:6px 0 20px}
 li b,.step b{font-weight:700;color:var(--ink)}
 .src{font-size:15px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}
@@ -129,17 +129,17 @@ th{font-size:15px;color:var(--green);border-top:0;border-bottom:1.5px solid var(
 :root{color-scheme:light}
 body:has(.panel.on)>:not(.panel){display:none!important}
 .panel{position:static;transform:none;width:auto;height:auto;box-shadow:none;background:#fff;color:#000;display:block}
-.panel .bar,.dl,.pdfnote,.apercu,.ap{display:none}
+.panel .bar,.dl,.dlh,.pdfnote,.apercu,.ap{display:none}
 .body{overflow:visible;padding:0}
 .body h2{break-after:avoid}
 .tbl,.step,li{break-inside:avoid}
 }
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.quick{margin:12px 0 0;font-size:16px;line-height:1.6;color:#d6e2dc}
+.quick{grid-column:1/-1;margin:4px 0 0;padding-top:14px;border-top:1px solid rgb(255 255 255/.22);font-size:16px;line-height:1.6;color:#d6e2dc}
 .quick span{margin-right:4px}
-.quick button{border:0;background:none;padding:6px 0;margin-right:14px;color:#fff;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.55)}
-.quick button:hover{text-decoration-color:#fff}
+.quick a,.quick button{border:0;background:none;padding:6px 0;margin-right:14px;color:#fff;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.55)}
+.quick a:hover,.quick button:hover{text-decoration-color:#fff}
 .bar .crumb .cl{min-height:44px;padding:0 4px;border:0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
 .bar .crumb .cl:hover{color:var(--green);border-color:transparent}
 .tg{border:0;background:none;padding:2px 0;font:inherit;color:var(--green);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -180,7 +180,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .fl .fa{margin:0 0 6px;color:var(--muted);font-size:17px}
 .status{display:inline-flex;gap:10px;align-items:baseline;margin:2px 0 18px;padding:6px 12px;background:var(--warm);border-radius:3px;font-size:16px}
 .status b{color:var(--rust);font-weight:700}
-.lead{font-size:19px;line-height:1.6;margin:0 0 4px;max-width:66ch}
+.lead{font-size:19px;line-height:1.6;margin:14px 0 4px;max-width:66ch}
 .note{font-size:16px;color:var(--muted);margin:10px 0 0}
 .note b{color:var(--ink)}
 .appuis li{font-size:16px;color:var(--ink)}
@@ -198,6 +198,24 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .glab{margin:0 0 4px;font-size:15px;color:var(--muted)}
 .gv{margin:10px 0 0;font-size:16px}
 .gal{margin:8px 0 0;font-size:16px;color:var(--muted)}
+.urg{margin:18px 0 8px;padding:4px 20px 14px;background:var(--warm);border-radius:3px}
+.urg h2{margin-top:12px!important}
+.body .tels{list-style:none;margin:0;padding:0}
+.body .tels li{padding:0;margin:0}
+.body .tels li::before{content:none}
+.tel{display:flex;gap:16px;align-items:baseline;min-height:48px;padding:8px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.tels li:first-child .tel{border-top:0}
+.tel .tn{font:400 26px/1 var(--serif);color:var(--green);min-width:2.6em;font-variant-numeric:lining-nums tabular-nums}
+.tel:hover span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ex{margin:0;font-size:18px;line-height:1.55;color:var(--ink)}
+.gx{transition:background-color .8s ease-out,box-shadow .8s ease-out}
+.gx.hit{background:var(--tint);box-shadow:0 0 0 14px var(--tint)}
+@media(prefers-reduced-motion:reduce){.gx{transition:none}}
+:where(a[data-id],a[data-cat]){color:inherit;text-decoration:none}
+@media(max-width:520px){#home .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.refs li{overflow-wrap:anywhere}
+.refs a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+.body{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -211,8 +229,8 @@ body:has(.panel.on)>:not(.panel){display:none!important}
     <input id="q" type="search" placeholder="Silence, refus, remplaçant…" aria-label="Rechercher une fiche" autocomplete="off">
   </div>
   <div id="results"></div>
-  <p class="quick"><span>Fréquent :</span> <button data-id="s-silence">Obtenir le silence</button> <button data-id="s-bavard">Bavardage</button> <button data-id="s-refus">Refus de travail</button> <button data-id="s-debut">Démarrer le cours</button></p>
   </div>
+  <p class="quick" id="quick"></p>
 </div></header>
 
 <p id="live" class="sr" aria-live="polite"></p>
@@ -244,7 +262,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 </div></footer>
 
 <section class="panel" id="panel" role="main" aria-labelledby="ptitle">
-  <div class="bar"><button id="back" aria-label="Page précédente" title="Page précédente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button id="home"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg>Accueil</button><span class="crumb" id="crumb"></span><button id="find" aria-label="Rechercher une fiche" title="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button id="print" aria-label="Imprimer cette fiche ou l’enregistrer en PDF">Imprimer</button></div>
+  <div class="bar"><button id="back" aria-label="Page précédente" title="Page précédente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button id="home"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg><span class="hl">Accueil</span></button><nav class="crumb" id="crumb" aria-label="Fil d’Ariane"></nav><button id="find" aria-label="Rechercher une fiche" title="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button id="print" aria-label="Imprimer cette fiche ou l’enregistrer en PDF">Imprimer</button></div>
   <div class="body" id="pbody"></div>
 </section>
 
@@ -255,15 +273,15 @@ const CATS={
  gestes:{t:"Gestes",u:"gestes professionnels",d:"Ce qu’on fait concrètement, avant le cours, pendant, et face aux perturbations."},
  protocoles:{t:"Protocoles",u:"situations pas à pas",d:"Des séquences d’action courtes pour les moments qui reviennent ou qui coincent."},
  formulations:{t:"Formulations",u:"formulations",d:"Décrire le comportement, pas la personne."},
- differencier:{t:"Repères pour la différenciation",u:"sans baisser l’exigence",d:"Même objectif pour tous, chemins différents."},
+ differencier:{t:"Repères pour la différenciation",u:"fiches",d:"Même objectif pour tous, chemins différents."},
  "g-cadre":{t:"Préparer le cadre",of:"gestes",fam:"Préparer le cadre",u:"gestes, avant la séance",d:"Avant la séance : accueillir, rendre le démarrage autonome, préparer les transitions, organiser l’espace, expliciter les règles."},
  "g-presence":{t:"Présence, voix, langage",of:"gestes",fam:"Présence, voix, langage",u:"gestes, pendant",d:"Pendant la séance : signal d’attention, consignes claires, pause, voix, regard, circulation, correction non verbale, renforcement du positif."},
  "g-engagement":{t:"Engagement et autonomie",of:"gestes",fam:"Engagement et autonomie",u:"gestes, pendant",d:"Pendant la séance : tâche vérifiable, compréhension vérifiée, réponses actives, aide et défi, routines, délégation."},
  "g-ecarts":{t:"Face aux perturbations",of:"gestes",fam:"Face aux perturbations",u:"gestes, face aux écarts",d:"Agir sans escalader : pré-corriger, intervenir au plus bas niveau efficace, éviter le duel public, réparer, documenter."},
  reperes:{t:"Principes et plan",u:"repères pour agir",d:"Les six principes communs aux sources, un plan d’amélioration sur quatre semaines, et les limites à garder en tête."},
  ados:{t:"Les adolescents",u:"âge, attitudes, motivation",d:"Ce qui caractérise les élèves de cet âge, les dix attitudes qui reviennent dans les documents, et la motivation."},
- pieges:{t:"Les pièges",u:"quand aider enferme",d:"Des dispositifs pensés pour aider peuvent enfermer les élèves fragiles : malentendu, assistance, étiquette, normes."},
- cadre:{t:"Le cadre suisse",u:"mesures et soutien",d:"Du plus léger au plus lourd : flexibilité, aménagements, mesures renforcées, et les trois niveaux de soutien."},
+ pieges:{t:"Les pièges",u:"quand aider enferme",d:"Des dispositifs pensés pour aider peuvent enfermer les élèves fragiles : malentendu, assistance, étiquette, normes."},
+ cadre:{t:"Le cadre suisse",u:"mesures et soutien",d:"Du plus léger au plus lourd : flexibilité, aménagements, mesures renforcées, et les trois niveaux de soutien."},
  veille:{t:"Veille",u:"notes mensuelles",td:"Une note par mois : publications récentes, niveau de preuve, zones floues.",d:"Ce qui paraît chaque mois sur la relation enseignant-élève, le soutien à l’autonomie et la gestion de classe au secondaire. Chaque note indique le niveau de preuve et ses limites."},
  references:{t:"Références",u:"sources",d:"Les sources vérifiées des fiches ajoutées."},
  pistes:{t:"Posture de leader",u:"pistes du GT",d:"La posture de leader et les 9 pistes proposées par le GT Gestion de classe."},
@@ -395,7 +413,7 @@ add("veille","v-methode",{t:"Comment lire la veille",one:"Une note par mois, pub
 add("veille","v-2026-11",{t:"Veille · novembre 2026",one:"Deux résultats utiles : l’engagement des élèves semble façonner la relation que l’enseignant perçoit avec sa classe, et un programme socio-émotionnel animé par les enseignants améliore la régulation des émotions.",tbl:[["Étude","Niveau de preuve","Résultat principal"],["Burić et al. (2026), Croatie, secondaire","Corrélationnel longitudinal : 2 temps de mesure, 1 085 enseignants, 20 142 élèves","L’engagement émotionnel et comportemental des élèves en début d’année prédit la relation enseignant-classe en fin d’année ; l’inverse n’est pas confirmé"],["Katz et al. (2026), Canada, de la 3e à la 12e année","Essai randomisé par classes : 111 classes, 1 750 élèves","Programme mené par les enseignants : progrès en pleine conscience (effet fort), régulation des émotions et stigmatisation (effet moyen), contrôle des impulsions (effet faible)"],["Carrera González et al. (2026), Espagne, secondaire","Validation d’un questionnaire : 562 élèves","Mesure la relation avec le titulaire selon deux dimensions, soutien et lien ; validation encore préliminaire"]],how:["Burić : la relation est ici celle que perçoit l’enseignant avec la classe entière ; une classe engagée améliore cette perception. Ce n’est pas une preuve que la relation est sans effet sur les élèves","Piste pour le CO, à tester : soigner l’engagement (démarrage autonome, tâches réussissables, réponses actives) pourrait aussi améliorer la relation telle que l’enseignant la vit","Katz : programme de littératie en santé mentale et d’habiletés issues de la thérapie comportementale dialectique, animé en classe par les enseignants. L’effet sur la pleine conscience est plus fort chez les élèves qui reçoivent des services d’enseignement spécialisé","Carrera González : un outil de mesure, pas une étude d’effet ; utile seulement pour une évaluation interne","Écartées : deux études sur des étudiants universitaires (Chen et al. ; Lu et al.), une sur le leadership des enseignants dans l’établissement, hors du cadre de la classe (Shen et al.), une dont le résumé n’a pas pu être lu (Da’as)"],hl:"Ce qu’on en retient",v:"Résumés seulement : les textes intégraux n’étaient pas accessibles. Burić : deux temps de mesure, contexte croate ; un lien prédictif n’établit pas une cause. Katz : âges mélangés ; le résumé ne donne pas les effets du secondaire à part, mais ne signale pas de différence selon le niveau scolaire. Le climat de classe était mesuré mais ne figure pas parmi les effets significatifs cités. Transfert au CO valaisan incertain pour les trois études.",l:["p-wubbels","c-motiv","c-niveaux","v-methode"],m:[],src:"Veille du GT, novembre 2026. Résumés vérifiés via Crossref et OpenAlex le 15 décembre 2026"});
 
 /* Principes et plan (Répertoire, §1, §7, §8) */
-add("reperes","r-principes",{t:"Six principes qui font la différence",one:"La gestion de classe ne se réduit pas à « faire taire » : elle consiste à rendre le travail possible, explicite, sûr et soutenant.",hl:"Les principes",how:["Prévenir plutôt que réagir : anticiper les transitions, clarifier les tâches et organiser l’espace.","Associer chaleur relationnelle et exigences élevées : respecter les élèves tout en maintenant un cadre ferme.","Enseigner explicitement les comportements attendus : montrer, faire répéter, donner du feedback et réviser les routines.","Intervenir tôt, brièvement et sans humiliation : correction discrète avant escalade publique.","Maintenir l’engagement cognitif : une tâche accessible, stimulante et structurée réduit les occasions de décrochage.","Être constant sans être rigide : réponses prévisibles, proportionnées et ajustées aux besoins."],l:["r-plan","r-limites","pr-gradue"],src:"Répertoire de posture et de gestion de classe (nov. 2026), §1 ; fondements : EEF, AERO, NSW CESE"});
+add("reperes","r-principes",{t:"Six principes qui font la différence",one:"La gestion de classe ne se réduit pas à « faire taire » : elle consiste à rendre le travail possible, explicite, sûr et soutenant.",hl:"Les principes",how:["Prévenir plutôt que réagir : anticiper les transitions, clarifier les tâches et organiser l’espace.","Associer chaleur relationnelle et exigences élevées : respecter les élèves tout en maintenant un cadre ferme.","Enseigner explicitement les comportements attendus : montrer, faire répéter, donner du feedback et réviser les routines.","Intervenir tôt, brièvement et sans humiliation : correction discrète avant escalade publique.","Maintenir l’engagement cognitif : une tâche accessible, stimulante et structurée réduit les occasions de décrochage.","Être constant sans être rigide : réponses prévisibles, proportionnées et ajustées aux besoins."],l:["r-plan","r-limites","pr-gradue"],src:"Répertoire de posture et de gestion de classe (nov. 2026), §1 ; fondements : EEF, AERO, NSW CESE"});
 add("reperes","r-plan",{t:"Plan d’amélioration sur quatre semaines",one:"Une difficulté concrète, un indicateur simple, une routine à la fois.",steps:["Semaine 1, diagnostiquer : choisir une difficulté concrète ; noter quand elle survient et mesurer un indicateur simple (temps de mise au travail, interruptions).","Semaine 2, enseigner une routine : expliquer, montrer, faire pratiquer, rappeler et renforcer. Ne modifier qu’un petit nombre de variables.","Semaine 3, affiner sa posture : travailler la voix, le regard, la circulation ou les corrections non verbales ; solliciter une observation courte.","Semaine 4, vérifier et ajuster : comparer l’indicateur de départ, recueillir le ressenti des élèves, conserver ce qui fonctionne et ajuster le reste."],l:["o-AO","o-2C","r-principes"],src:"Répertoire de posture et de gestion de classe (nov. 2026), §7"});
 add("reperes","r-limites",{t:"Précautions et limites",one:"Les stratégies universelles ne suffisent pas toujours.",how:["En cas de difficultés persistantes, rechercher la fonction possible du comportement, adapter l’enseignement et coordonner les aides avec l’équipe, les familles et les spécialistes concernés.","Les conséquences doivent être conformes aux règles locales, proportionnées, non humiliantes et compatibles avec les droits de l’élève.","Éviter d’interpréter systématiquement le comportement comme un défi intentionnel.","Les ratios précis de compliments ou les scripts ne constituent pas des obligations universelles."],l:["c-niveaux","o-canton"],src:"Répertoire de posture et de gestion de classe (nov. 2026), §8"});
 /* Différencier : en bref et définitions (Synthèse, En bref, §1) */
@@ -406,7 +424,7 @@ add("ados","a-attitudes",{t:"Dix attitudes avec les adolescents",one:"Ce qui rev
 
 /* Pistes */
 const PISTES=[
- {n:1,t:"Fiche de référence sur les postures",one:"Un vocabulaire commun pour décrire sa manière de faire, observer ou analyser.",idee:"Une fiche courte présente les postures décrites dans la recherche, avec pour chacune ce qu’elle permet, ses risques et ses « clés » observables.",appuis:["Les postures d’étayage de Bucheton et Soulé (2009), le modèle interpersonnel de Wubbels et Brekelmans (2005), les styles motivationnels d’Aelterman et al. (2019).","Une synthèse de 38 essais randomisés montre que le soutien à l’autonomie s’apprend (Reeve & Cheon, 2021)."],apporte:"Un vocabulaire commun pour décrire sa manière de faire, observer un collègue ou analyser une situation. Aucune posture n’est présentée comme idéale : la clé commune est de changer de posture selon le moment.",outils:["o-1A","o-1B","o-1C"],voir:["postures"],st:"Projet ; version d’une page à relire"},
+ {n:1,t:"Fiche de référence sur les postures",one:"Un vocabulaire commun pour décrire sa manière de faire, observer ou analyser.",idee:"Une fiche courte présente les postures décrites dans la recherche, avec pour chacune ce qu’elle permet, ses risques et ses « clés » observables.",appuis:["Les postures d’étayage de Bucheton et Soulé (2009), le modèle interpersonnel de Wubbels et Brekelmans (2005), les styles motivationnels d’Aelterman et al. (2019).","Une synthèse de 38 essais randomisés montre que le soutien à l’autonomie s’apprend (Reeve & Cheon, 2021)."],apporte:"Un vocabulaire commun pour décrire sa manière de faire, observer un collègue ou analyser une situation. Aucune posture n’est présentée comme idéale : la clé commune est de changer de posture selon le moment.",outils:["o-1A","o-1B","o-1C"],voir:["postures"],st:"Projet ; version d’une page à relire"},
  {n:2,t:"Répertoire et observation entre collègues",one:"Des volontaires décrivent leur manière de travailler ; chacun choisit qui aller voir.",idee:"Des collègues volontaires décrivent leur manière de travailler et ce qu’on peut voir dans leur classe, ce qui guide le choix de ceux qui veulent aller observer. Chacun choisit qui aller voir, quand il en ressent le besoin. La visite comprend un échange avant (le focus, l’intention), une observation d’un ou plusieurs cours, puis un échange après.",appuis:["Observer un pair réussir est l’une des quatre sources du sentiment d’efficacité personnelle (Bandura, 1997).","Des observations entre collègues à faible enjeu ont amélioré les résultats des élèves ; les observateurs ont progressé autant ou plus que les observés (Burgess et al., 2021)."],apporte:"Un apprentissage concret, en situation, sans hiérarchie entre collègues : le répertoire décrit des manières de faire, pas des enseignants modèles. Elle renforce aussi les liens dans l’équipe.",outils:["o-2A","o-2B","o-2C"],creer:"Le répertoire (fiches remplies par les volontaires).",st:"Projet ; répertoire à constituer"},
  {n:3,t:"Mentorat",one:"Un mentor pour chaque nouvel enseignant et chaque remplaçant de longue durée.",idee:"Un mentorat 1 pour 1 est proposé à chaque nouvel enseignant et à chaque remplaçant de longue durée, libre de l’accepter. Il a deux volets, assurés par la même personne ou non : l’intégration (fonctionnement du CO, ressources, procédures, personnes de référence) et la pédagogie (posture, situations difficiles, essais en classe).",appuis:["Une revue critique de 15 études conclut que l’accompagnement des débutants a surtout des effets positifs sur la satisfaction, le maintien dans le métier et les pratiques (Ingersoll & Strong, 2011)."],apporte:"Un interlocuteur de confiance, hors de toute évaluation, au moment où l’on est le plus exposé.",limite:"Le mentor n’a pas à tout résoudre : il oriente vers la direction, les personnes ressources ou les collègues de discipline quand c’est leur rôle.",outils:["o-3A","o-3B","o-3C","o-3D"],creer:"La liste des mentors volontaires.",st:"Proposition à valider : seuil et temps des mentors"},
  {n:4,t:"Canevas de fonctionnement de classe",one:"Routines, trois règles, réponse graduée, moments à anticiper ; fiche remplaçant.",idee:"Un canevas aide chaque enseignant à mettre en place et planifier le fonctionnement de ses classes : routines, trois règles, réponse graduée aux comportements mineurs, moments à anticiper, et quatre questions à se poser pour chaque leçon. Il se remplit une fois par classe, puis s’ajuste. Il en découle une fiche pré-remplie pour que les remplaçants de courte durée sachent comment la classe fonctionne.",appuis:["Une recension a identifié 20 pratiques de gestion de classe étayées, centrées sur la structure, l’enseignement explicite des attentes et un continuum de réponses aux comportements (Simonsen et al., 2008).","Les mesures préventives sont au cœur d’une gestion de classe efficace (Gaudreau, 2017)."],apporte:"Le passage d’une gestion réactive à une gestion anticipée. Avoir prévu sa réponse aux écarts réduit l’improvisation face aux comportements-défis ; les remplaçants trouvent une classe lisible.",outils:["o-4A","o-4B"],creer:"La colonne des gestes professionnels, avec l’autre sous-groupe.",voir:["pr-gradue"],st:"Projet à tester ; colonne des gestes à compléter"},
@@ -442,7 +460,7 @@ const PDF={"1A":["1a-postures-en-bref.pdf",1],"1B":["1b-fiche-detaillee-postures
  ["AO","Auto-observation sur 10 minutes","10 items cotés 0-1-2. La cotation est réservée à l’auto-observation, jamais lors d’une visite.",null]
 ].forEach(([k,t,one,p])=>{const pdf=PDF[k];add("outils","o-"+k,{t,one,pdf,pdfnote:k=="1C"?"Affiche au format A3, version du 15 décembre 2026.":/^(9A|9B|AO)$/.test(k)?"Mis en page le 15 décembre 2026 d’après la synthèse et le répertoire du GT. Le statut figure en haut du PDF.":"Version du dossier des pistes du 14 décembre 2026. Le statut (projet ou proposition) figure en haut du PDF.",v:pdf?undefined:"PDF à ajouter après validation.",l:p?["pi"+p]:["o-2C"],m:[],src:k=="9A"?S+" §2":k=="9B"?S+" §7":p?D+", piste "+p:R+" §6"})});
 
-add("outils","o-canton",{t:"Document cantonal « Comportement-défi »",one:"Fiches du Service de l’enseignement du Valais pour prévenir, encadrer et gérer les comportements-défis. Document en préparation : lien à ajouter dès sa diffusion.",hl:"Ce qu’on y trouvera",how:["Comportements qui persistent malgré la prévention en classe","Sanctions éducatives","Crise d’un élève","Rencontre avec les parents","Ressources et démarches cantonales"],v:"Ce site n’en reprend pas le contenu : il y renvoie, pour ne pas créer de doublon.",l:["pr-gradue","pr-conflit","g24"],m:[],src:"Service de l’enseignement du canton du Valais (version de travail, non diffusée)"});
+add("references","o-canton",{t:"Document cantonal « Comportement-défi »",one:"Fiches du Service de l’enseignement du Valais pour prévenir, encadrer et gérer les comportements-défis. Document en préparation : lien à ajouter dès sa diffusion.",hl:"Ce qu’on y trouvera",how:["Comportements qui persistent malgré la prévention en classe","Sanctions éducatives","Crise d’un élève","Rencontre avec les parents","Ressources et démarches cantonales"],v:"Ce site n’en reprend pas le contenu : il y renvoie, pour ne pas créer de doublon.",l:["pr-gradue","pr-conflit","g24"],m:[],src:"Service de l’enseignement du canton du Valais (version de travail, non diffusée)"});
 
 /* Situations */
 const SIT=[
@@ -481,6 +499,7 @@ $("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data
 const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}</button></li>`;
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
+$("#quick").innerHTML=`<span>J’ai une situation :</span> `+SIT.filter(s=>s[0]!="s-souffler").map(s=>`<button data-id="${s[0]}">${esc(s[1])}</button>`).join(" ");
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${+f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
 const emph=x=>{const m=String(x).match(/^([^:;.«»()]{3,70}?)\u202f?:\s([\s\S]+)$/);return m?`<b>${esc(m[1])}</b>\u202f: ${esc(m[2])}`:esc(x)};
@@ -496,20 +515,20 @@ function viewCat(k){
   let h=`<h1 id="ptitle">${esc(c.t)}</h1>${n>1?`<p class="meta">${n} ${esc(c.u)}</p>`:""}<p class="one">${esc(c.d)}</p>`;
   if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
   const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
-  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=ids.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p><p class="say">${act?esc(f.say):"« "+esc(f.say)+" »"}</p>`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
+  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=ids.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
   if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p>`;return{h,crumb:c.t}}
   if(k=="gestes"&&!c.fam){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
   else h+=`<div class="cards">${shown.map(card).join("")}</div>`;
   return{h,crumb:c.t};
 }
 const gid=x=>"g"+String(x).padStart(2,"0");
-const tcell=(h,x)=>h=="Geste"&&/^\d+$/.test(x)&&F[gid(x)]?`<button class="tg" data-id="${gid(x)}">${+x} · ${esc(F[gid(x)].t)}</button>`:esc(x);
+const tcell=(h,x)=>h=="Geste"&&/^\d+$/.test(x)&&F[gid(x)]?`<button class="tg" data-id="${gid(x)}">${+x} · ${esc(F[gid(x)].t)}</button>`:h=="Geste"&&x=="Protocole conflit"&&F["pr-conflit"]?`<button class="tg" data-id="pr-conflit">Protocole conflit</button>`:esc(x);
 
 const COND=[["Sécurité","Faire face à des comportements-défis sans se sentir visé ; parler de ses difficultés sans être jugé","Sécurité psychologique (Edmondson, 1999), concept d’équipe transposé à l’enseignant"],["Compétence","Dans sa matière et dans la conduite de la classe","Théorie de l’autodétermination (Ryan & Deci, 2000) ; sentiment d’efficacité personnelle (Bandura, 1997)"],["Autonomie","Dans sa démarche et dans ses choix","Théorie de l’autodétermination (Ryan & Deci, 2000)"],["Appartenance","Relié à ses élèves comme à ses collègues","Théorie de l’autodétermination (Ryan & Deci, 2000)"]];
 function viewPiste(f){
   if(f.depart){let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Posture de leader</p><p class="one">${esc(f.one)}</p><p>Être leader ne signifie pas tout contrôler : c’est être responsable du cadre, de la direction donnée au groupe et des conditions dans lesquelles chacun peut travailler.</p><h2>Une base personnelle solide</h2><p>Une posture solide repose sur une base personnelle solide. Un enseignant a besoin de se sentir :</p><div class="conds">${COND.map(c=>`<div class="cond"><b>${c[0]}</b><span>${esc(c[1])}</span><small>${esc(c[2])}</small></div>`).join("")}</div><h2>Les 9 pistes</h2><div class="cards">${PISTES.map(p=>`<button class="card" data-id="pi${p.n}"><b><span class="no">${p.n}</span>${esc(p.t)}</b><span>${esc(p.one)}</span></button>`).join("")}</div><p class="src">Source : ${esc(f.src)}</p>`;return{h,crumb:"Posture de leader"}}
   const i=PISTES.findIndex(p=>p.n==f.n),pv=PISTES[i-1],nx=PISTES[i+1];
-  let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Piste ${f.n}</p><p class="one">${esc(f.one)}</p><div class="warn st"><b>Statut</b>${esc(f.st)}</div>`;
+  let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Piste ${f.n} · ${esc(f.st)}</p><p class="one">${esc(f.one)}</p>`;
   h+=`<p class="lead">${esc(f.idee)}</p>`;
   h+=`<h2>Ce qu’elle apporte</h2><p class="say">${esc(f.apporte)}</p>`;
   if(f.limite)h+=`<h2>Limite</h2><p style="margin:0">${esc(f.limite)}</p>`;
@@ -530,9 +549,10 @@ function viewFiche(id){
   if(f.cat=="pistes")return viewPiste(f);
   if(f.sit){
     h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="one">${esc(f.one)}</p>`;
+    const tel=(n,l)=>`<li><a class="tel" href="tel:${n}"><span class="tn">${n}</span><span>${l}</span></a></li>`;
+    if(f.urgent)h+=`<div class="urg"><h2>En cas d’urgence</h2><ul class="tels">${tel("144","Urgences sanitaires, danger immédiat")}${tel("117","Police")}${tel("143","La Main Tendue, écoute 24 h sur 24")}${tel("142","Aide aux victimes de violence, 24 h sur 24 (pas un numéro d’urgence)")}</ul></div>`;
     h+=`<h2>${f.urgent?"Dans l’établissement":"Dans cet ordre"}</h2>`;
     h+=`<div class="cards">${f.l.map((i,n)=>F[i]?`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`:"").join("")}</div>`;
-    if(f.urgent)h+=`<div class="warn" style="margin-top:22px"><b>En cas d’urgence</b><br>Danger immédiat : 144 (urgences sanitaires) ou 117 (police). Soutien 24 h sur 24 : 143 (La Main Tendue). Violence subie : 142 (aide aux victimes, 24 h sur 24, pas un numéro d’urgence).</div>`;
     return{h,crumb:"Situation"};
   }
   const c=CATS[f.cat];
@@ -541,10 +561,10 @@ function viewFiche(id){
   if(f.q)h+=`<h2>Quand</h2><p style="margin:0">${esc(f.q)}</p>`;
   if(f.steps)h+=`<h2>${f.cat=="protocoles"?"Pas à pas":f.cat=="reperes"?"Semaine par semaine":"Les dix attitudes"}</h2><div class="steps">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${emph(s)}</span></div>`).join("")}</div>`;
   if(f.tbl)h+=`<h2>En bref</h2><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map((x,j)=>`<td>${tcell(f.tbl[0][j],x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  if(f.how)h+=`<h2>${f.hl||(f.cat=="comprendre"?"Ce qu’on sait":"Comment")}</h2><ul>${f.how.map(x=>`<li>${emph(x)}</li>`).join("")}</ul>`;
+  if(f.how)h+=`<h2>${f.hl||(f.cat=="comprendre"?"Ce qu’on sait":"Comment")}</h2><ul${f.id=="refs"?' class="refs"':""}>${f.how.map(x=>`<li>${f.id=="refs"?esc(x).replace(/https?:\/\/[^\s<]+[^\s<.,;)]/g,u=>`<a href="${u}" rel="noopener">${u}</a>`):emph(x)}</li>`).join("")}</ul>`;
   if(f.avoid)h+=`<h2>Éviter</h2><p style="margin:0;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
-  if(f.say){const act=ACT.has(f.id);h+=`<h2>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h2><p class="say">${act?esc(f.say):"« "+esc(f.say)+" »"}</p>`}
-  if(f.pdf)h+=`<h2>Télécharger</h2><p style="margin:0"><a class="dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h2 class="ap">Aperçu</h2><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l’outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
+  if(f.say){const act=ACT.has(f.id);h+=`<h2>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h2>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`}
+  if(f.pdf)h+=`<h2 class="dlh">Télécharger</h2><p style="margin:0"><a class="dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h2 class="ap">Aperçu</h2><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l’outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
   if(f.v)h+=`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`;
   if(f.l&&f.l.length)h+=`<h2>Voir aussi</h2><div class="links">${f.l.map(lk).join("")}</div>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`;
@@ -555,19 +575,21 @@ function render(){
   if(!top){$("#panel").classList.remove("on");document.body.classList.remove("reading");return}
   const gk=top.id&&F[top.id]&&F[top.id].cat=="gestes"?Object.keys(CATS).find(k=>CATS[k].fam==F[top.id].fam):null;
   const v=top.cat?viewCat(top.cat):gk?viewCat(gk):viewFiche(top.id);
-  $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id];$("#crumb").innerHTML=ff&&!ff.sit&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:esc(v.crumb)}
+  $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id];$("#crumb").innerHTML=ff&&!ff.sit&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
+  {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.setAttribute("aria-label",f&&f.pdf?"Ouvrir le PDF de l’outil pour l’imprimer":"Imprimer cette fiche ou l’enregistrer en PDF")}
   $("#panel").classList.add("on");document.body.classList.add("reading");
 }
 const key=o=>o.cat||o.id;
 const parse=h=>CATS[h]?{cat:h}:F[h]?{id:h}:null;
 let opener=null,trigger=null,homeY=0,fromHome=false;
-function show(){const top=stack[stack.length-1],gx=top&&top.id&&document.getElementById("x-"+top.id);if(gx){gx.scrollIntoView();gx.querySelector("h2").focus({preventScroll:true});return}window.scrollTo(0,0);const t=$("#ptitle");if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+function show(){const top=stack[stack.length-1],gx=top&&top.id&&document.getElementById("x-"+top.id);if(gx){gx.scrollIntoView();gx.querySelector("h2").focus({preventScroll:true});gx.classList.add("hit");setTimeout(()=>gx.classList.remove("hit"),2200);return}window.scrollTo(0,0);const t=$("#ptitle");if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
 function backHome(){render();window.scrollTo(0,homeY);if(opener&&document.contains(opener))opener.focus({preventScroll:true});opener=null}
 function open(o,reset){if(!stack.length){opener=trigger||document.activeElement;homeY=window.scrollY;fromHome=true}trigger=null;if(reset)stack=[];if(o.cat)filt="all";stack.push(o);render();history.pushState(null,"","#"+key(o));show()}
 function goHome(){stack=[];history.pushState(null,"",location.pathname+location.search);backHome()}
 
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-cat],[data-id],[data-f]");if(!b)return;
+  if(b.tagName=="A"){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault()}
   if(b.dataset.f){filt=b.dataset.f;render();const nb=$("#pbody").querySelectorAll(".card").length;$(`[data-f="${filt}"]`).focus();say(`${nb} fiche${nb>1?"s":""} affichée${nb>1?"s":""}`);return}
   const inPanel=!!b.closest("#panel");if(!inPanel)trigger=b;
   if(b.dataset.cat)open({cat:b.dataset.cat},true);
@@ -575,7 +597,7 @@ document.addEventListener("click",e=>{
 });
 $("#back").onclick=()=>{if(stack.length>1||fromHome)history.back();else goHome()};
 $("#home").onclick=goHome;
-$("#find").onclick=()=>{goHome();window.scrollTo(0,0);$("#q").focus()};$("#print").onclick=()=>window.print();
+$("#find").onclick=()=>{goHome();window.scrollTo(0,0);$("#q").focus()};$("#print").onclick=()=>{const t=stack[stack.length-1],f=t&&t.id&&F[t.id];if(f&&f.pdf){window.open("outils/"+f.pdf[0],"_blank","noopener");return}window.print()};
 window.addEventListener("popstate",()=>{
   const h=location.hash.slice(1);
   if(!h||!parse(h)){if(stack.length){stack=[];backHome()}return}
@@ -585,12 +607,14 @@ window.addEventListener("popstate",()=>{
   render();show();
 });
 
+const toLink=r=>r.querySelectorAll("button[data-id],button[data-cat]").forEach(b=>{const a=document.createElement("a");for(const x of b.attributes)a.setAttribute(x.name,x.value);a.href="#"+(b.dataset.id||b.dataset.cat);a.innerHTML=b.innerHTML;b.replaceWith(a)});
+new MutationObserver(()=>toLink(document.body)).observe(document.body,{childList:true,subtree:true});toLink(document.body);
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,50)};
 const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 $("#q").addEventListener("input",e=>{
   const q=norm(e.target.value.trim());
   if(q.length<2){$("#results").innerHTML="";return}
-  const all=Object.values(F).filter(f=>norm([f.t,f.one,f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q));
+  const all=Object.values(F).filter(f=>norm([f.t,f.one,f.idee||"",f.apporte||"",(f.tbl||[]).flat().join(" "),f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q));
   const hits=all.slice(0,8);
   const msg=all.length>8?`${all.length} fiches trouvées, voici les 8 premières. Ajoutez un mot pour préciser.`:`${all.length} fiche${all.length>1?"s":""} trouvée${all.length>1?"s":""}.`;
   say(hits.length?msg:"Aucune fiche trouvée");$("#results").innerHTML=hits.length?`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="hint">Aucune fiche pour « ${esc(e.target.value)} ». Essayez un mot plus court, ou partez d’une situation :</p><ul class="sits">${SIT.slice(0,4).map(sitItem).join("")}</ul>`;

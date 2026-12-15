@@ -164,7 +164,7 @@ Deux couleurs d'encre issues du dossier imprimé, posées sur un papier neutre ;
 - **Headline** (400, clamp 32–46 px, 1,1) : le titre de chaque page de fiche (`h1`).
 - **Title** (400, 24 px, 1,2) : noms des familles dans la table des matières ; titres de section de l'accueil à 28 px.
 - **Subtitle** (400, 21 px, 1,25) : intertitres des fiches (`h2`) : « Comment », « Vigilance », « Voir aussi ».
-- **Lede** (400, 20–21 px, 1,5) : phrase d'introduction des fiches et de l'accueil, en gris ; phrases à dire à 19 px.
+- **Lede** (400, 21 px, 1,45) : phrase-clé sous le titre des fiches, en couleur du texte (plus en gris) ; phrases à dire à 19 px ; titres des gestes dans une page de groupe à 23 px. Tailles d'appoint : 16 px (champ de recherche, pour éviter le zoom iOS), 17 px (liens « Voir aussi »).
 - **Numeral** (400, 44 px, 1) : numéros 1 à 8 de la table des matières ; 19 px dans les listes.
 - **Body** (400, 18 px, 1,55) : texte courant, lignes de 52 à 72 caractères.
 - **Label** (400, 15–16 px, 1,5) : compteurs, sources, méta, raccourcis, filtres.
@@ -210,7 +210,7 @@ Angles presque droits (3 px) pour tout ce qui a un fond : champ de recherche, bo
 ### Cards / Containers
 - **Corner Style:** pas de carte. Les fiches d'une famille sont des lignes séparées par un filet : titre en gras, résumé en gris dessous, numéro rouille devant pour les gestes.
 - **Background:** transparent ; au survol, le titre se souligne.
-- **Encadrés :** phrase à dire sur vert pâle en Georgia ; mise en garde sur rose chaud ; « Besoin de souffler » sur vert pâle à l'accueil.
+- **Encadrés :** seule la phrase « À dire » va sur vert pâle en Georgia ; un « Exemple » (geste à faire) reste en Arial sans fond. Le rose chaud est réservé aux mises en garde (« Vigilance ») et à l'urgence ; son intitulé est en encre (la rouille sur rose ne fait que 4,4:1). Le statut d'une piste n'est pas un encadré : il suit le numéro dans la ligne grise sous le titre. Teintes d'appoint : #c9d9d1 (petit texte du pied de page), #8fb5a6 (bord du champ de recherche en sombre).
 - **Internal Padding:** 14 × 18 px pour les encadrés.
 
 ### Inputs / Fields
