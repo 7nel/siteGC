@@ -43,18 +43,17 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10
 </div></header>
 
 <style>
+.fams{padding-bottom:36px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-bottom:8px}
-.tile{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;min-height:136px;transition:transform .15s,border-color .15s}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:4px 16px;align-items:start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;min-height:136px;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--ink)}
 .tile .n{grid-row:span 2;font-size:44px;font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
 .tile b{font-size:21px;line-height:1.2}
 .tile span{color:var(--muted);font-size:16px;line-height:1.45}
 </style>
 <main id="main">
-<section class="band" aria-label="Familles de fiches"><div class="wrap tiles" id="tiles"></div></section>
-
 <style>
-.sit{padding-top:28px;padding-bottom:36px}
+.sit{padding-top:12px;padding-bottom:32px}
 h2{font-size:24px;line-height:1.15;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:500}
@@ -66,22 +65,23 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px}
   <h2>J'ai une situation</h2>
   <div class="chips" id="sits"></div>
 </div></section>
+<section class="band fams" aria-labelledby="fams-t"><div class="wrap"><h2 id="fams-t">Parcourir par famille</h2><div class="tiles" id="tiles"></div></div></section>
+
 </main>
 
 <style>
-footer{background:var(--ink);color:var(--bg);padding-top:32px;padding-bottom:40px}
+footer{--fbg:light-dark(#141210,#0b0a09);--fink:#f1ede7;background:var(--fbg);color:var(--fink);border-top:1px solid var(--line);padding-top:32px;padding-bottom:40px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
 footer h3{font-size:19px;margin:0 0 6px}
 footer p{margin:0 0 12px;opacity:.85;font-size:16px}
-footer .chip{border-color:var(--bg);color:var(--bg)}
-footer .chip:hover{background:var(--bg);color:var(--ink)}
+footer .chip{border-color:var(--fink);color:var(--fink)}
+footer .chip:hover{background:var(--fink);color:var(--fbg)}
+footer :focus-visible{outline-color:var(--fink)}
 footer small{display:block;margin-top:28px;opacity:.8;font-size:15px}
 </style>
 <footer class="band"><div class="wrap">
   <div class="cols">
     <div><h3>Le dispositif</h3><p>Les 9 pistes du GT : idée, appuis, outils, statut. Pour le GT et la direction.</p><button class="chip" data-cat="pistes">Voir les 9 pistes</button></div>
-    <div><h3>Outils à imprimer</h3><p>Canevas, grilles et fiches à remplir, en PDF à télécharger ou à imprimer.</p><button class="chip" data-cat="outils">Voir les outils</button></div>
-    <div><h3>Veille</h3><p>Une note par mois : nouvelles publications, niveau de preuve, zones floues.</p><button class="chip" data-cat="veille">Voir la veille</button></div>
     <div><h3>Références</h3><p>Les sources citées dans les fiches, en APA.</p><button class="chip" data-id="refs">Voir les références</button></div>
   </div>
   <small>Sources : Dossier des pistes (GT Gestion de classe) · Répertoire de posture et de gestion de classe (nov. 2026) · Synthèse différenciation et posture avec les adolescents. Aucune donnée d'élève sur ce site.</small>
@@ -90,8 +90,8 @@ footer small{display:block;margin-top:28px;opacity:.8;font-size:15px}
 <style>
 .scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
 .scrim.on{opacity:1;pointer-events:auto}
-.panel{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--panel);z-index:11;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgb(0 0 0/.15)}
-.panel.on{transform:none}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--panel);z-index:11;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.panel.on{transform:none;box-shadow:-8px 0 30px rgb(0 0 0/.15)}
 .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .bar button{border:0;background:var(--soft);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;font-weight:500}
 .bar .crumb{flex:1;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -153,16 +153,16 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 <script>
 {
 const CATS={
- postures:{t:"Postures",n:9,u:"postures et modèles",d:"Six manières d'accompagner une tâche, et trois modèles de la relation. Aucune n'est idéale : la clé est d'en changer selon le moment."},
- gestes:{t:"Gestes",n:24,u:"gestes professionnels",d:"Ce qu'on fait concrètement, avant le cours, pendant, et face aux perturbations."},
- protocoles:{t:"Protocoles",n:8,u:"situations pas à pas",d:"Des séquences d'action courtes pour les moments qui reviennent ou qui coincent."},
- formulations:{t:"Formulations",n:5,u:"dire plutôt que…",d:"Décrire le comportement, pas la personne."},
- differencier:{t:"Différencier",n:6,u:"sans baisser l'exigence",d:"Même objectif pour tous, chemins différents."},
- comprendre:{t:"Comprendre",n:10,u:"ados, motivation, niveaux de soutien",d:"Les repères qui expliquent ce qu'on observe chez les élèves, et les trois niveaux de soutien."},
- veille:{t:"Veille",u:"notes mensuelles",d:"Ce qui paraît chaque mois sur la relation enseignant-élève, le soutien à l'autonomie et la gestion de classe au secondaire. Chaque note indique le niveau de preuve et ses limites."},
+ postures:{t:"Postures",u:"postures et modèles",d:"Six manières d'accompagner une tâche, et trois modèles de la relation. Aucune n'est idéale : la clé est d'en changer selon le moment."},
+ gestes:{t:"Gestes",u:"gestes professionnels",d:"Ce qu'on fait concrètement, avant le cours, pendant, et face aux perturbations."},
+ protocoles:{t:"Protocoles",u:"situations pas à pas",d:"Des séquences d'action courtes pour les moments qui reviennent ou qui coincent."},
+ formulations:{t:"Formulations",u:"dire plutôt que…",d:"Décrire le comportement, pas la personne."},
+ differencier:{t:"Différencier",u:"sans baisser l'exigence",d:"Même objectif pour tous, chemins différents."},
+ comprendre:{t:"Comprendre",u:"ados, motivation, niveaux de soutien",d:"Les repères qui expliquent ce qu'on observe chez les élèves, et les trois niveaux de soutien."},
+ veille:{t:"Veille",u:"notes mensuelles",td:"Une note par mois : publications récentes, niveau de preuve, zones floues.",d:"Ce qui paraît chaque mois sur la relation enseignant-élève, le soutien à l'autonomie et la gestion de classe au secondaire. Chaque note indique le niveau de preuve et ses limites."},
  references:{t:"Références",u:"sources",d:"Les sources vérifiées des fiches ajoutées."},
  pistes:{t:"Le dispositif",u:"pistes du GT",d:"Les 9 pistes proposées par le GT Gestion de classe."},
- outils:{t:"Outils à imprimer",u:"fiches à remplir",d:"Les outils du dispositif. Chaque outil est en PDF, avec son statut (projet ou proposition) en haut de la fiche. Le tableau des besoins particuliers (8.A) n'est volontairement pas sur ce site : il contient des données d'élèves."}
+ outils:{t:"Outils à imprimer",u:"fiches à remplir",td:"Canevas, grilles et fiches à remplir, avec aperçu et PDF.",d:"Les outils du dispositif. Chaque outil est en PDF, avec son statut (projet ou proposition) en haut de la fiche. Le tableau des besoins particuliers (8.A) n'est volontairement pas sur ce site : il contient des données d'élèves."}
 };
 const MOM={av:"Avant",pe:"Pendant",ec:"Face aux écarts",ap:"Après"};
 const F={};
@@ -349,7 +349,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const count=k=>Object.values(F).filter(f=>f.cat==k&&(k!="veille"||f.id!="v-methode")).length;
 const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":CATS[f.cat].t;return c};
-$("#tiles").innerHTML=["postures","gestes","protocoles","formulations","differencier","comprendre"].map(k=>{const c=CATS[k];return`<button class="tile" data-cat="${k}"><span class="n">${c.n}</span><b>${c.t}</b><span>${c.d}</span></button>`}).join("");
+$("#tiles").innerHTML=["postures","gestes","protocoles","formulations","differencier","comprendre","outils","veille"].map(k=>{const c=CATS[k];return`<button class="tile" data-cat="${k}"><span class="n">${count(k)}</span><b>${esc(c.t)}</b><span>${esc(c.td||c.d)}</span></button>`}).join("");
 $("#sits").innerHTML=SIT.map(s=>`<button class="chip${s[0]=="s-souffler"?" calm":""}" data-id="${s[0]}">${esc(s[1])}</button>`).join("");
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
@@ -405,14 +405,14 @@ function render(){
 }
 const bg=()=>document.querySelectorAll("body>header,body>main,body>footer");
 function setInert(on){$("#panel").inert=!on;bg().forEach(el=>el.inert=on)}
-let opener=null;
-function open(o,reset){if(!stack.length)opener=document.activeElement;if(reset)stack=[];if(o.cat)filt="all";stack.push(o);render();setTimeout(()=>(stack.length>1?$("#back"):$("#close")).focus(),60)}
-function close(){stack=[];render();history.replaceState(null,"",location.pathname+location.search);if(opener&&document.contains(opener)&&opener!==document.body)opener.focus();opener=null}
+let opener=null,trigger=null;
+function open(o,reset){if(!stack.length)opener=trigger||document.activeElement;trigger=null;if(reset)stack=[];if(o.cat)filt="all";stack.push(o);render();setTimeout(()=>(stack.length>1?$("#back"):$("#close")).focus(),60)}
+function close(){stack=[];render();history.replaceState(null,"",location.pathname+location.search);if(opener&&document.contains(opener)&&opener!==document.body)opener.focus();else document.activeElement&&document.activeElement.blur();opener=null}
 
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-cat],[data-id],[data-f]");if(!b)return;
   if(b.dataset.f){filt=b.dataset.f;render();return}
-  const inPanel=!!b.closest("#panel");
+  const inPanel=!!b.closest("#panel");if(!inPanel)trigger=b;
   if(b.dataset.cat)open({cat:b.dataset.cat},true);
   else if(F[b.dataset.id])open({id:b.dataset.id},!inPanel);
 });
