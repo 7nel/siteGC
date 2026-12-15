@@ -114,7 +114,7 @@ components:
 
 **Creative North Star: "Le classeur de salle des maîtres"**
 
-Le site est le classeur que l'équipe partage : des onglets numérotés, des fiches rangées dans le même ordre que le dossier imprimé du GT, et une page qu'on ouvre directement au bon endroit. L'accueil fait office de couverture et de sommaire : une bande verte avec le titre et la recherche, puis la table des matières numérotée de 1 à 8, puis les situations de classe. Chaque fiche s'ouvre comme une page du classeur, avec une barre qui permet de revenir en arrière, à l'accueil ou à la famille.
+Le site est le classeur que l'équipe partage : des onglets numérotés, des fiches rangées dans le même ordre que le dossier imprimé du GT, et une page qu'on ouvre directement au bon endroit. L'accueil fait office de couverture et de sommaire : une bande verte avec le titre et la recherche, puis un sommaire en deux colonnes, une par sous-groupe du GT (Posture de leader, Gestes professionnels), puis les situations de classe et les ressources. Chaque fiche s'ouvre comme une page du classeur, avec une barre qui permet de revenir en arrière, à l'accueil ou à la famille.
 
 Le ton est posé et chaleureux, sans décor. La chaleur vient des fonds vert pâle sous les phrases à dire, de la rouille des numéros et de la serif des titres, jamais d'une ombre, d'une illustration ou d'un effet. La typographie et les filets portent toute la hiérarchie, comme sur les fiches PDF.
 
@@ -178,7 +178,7 @@ Deux couleurs d'encre issues du dossier imprimé, posées sur un papier neutre ;
 
 ## Layout
 
-Accueil : conteneur de 1180 px centré, marges de 5 vw (16 px au minimum). L'en-tête est une grille de deux colonnes (titre et phrase d'introduction à gauche, recherche de 240 à 340 px à droite) qui passe en une colonne sous 860 px. La table des matières est une grille de colonnes de 460 px au minimum (deux colonnes sur ordinateur, une sur téléphone), les situations des colonnes de 270 px (quatre colonnes sur ordinateur).
+Accueil : conteneur de 1180 px centré, marges de 5 vw (16 px au minimum). L'en-tête est une grille de deux colonnes (titre et phrase d'introduction à gauche, recherche de 240 à 340 px à droite) qui passe en une colonne sous 860 px. Le sommaire est une grille de colonnes de 420 px au minimum (deux colonnes sur ordinateur, une sur téléphone), chaque colonne coupée en petits intertitres gris (Repères, puis les entrées numérotées en rouille), les situations des colonnes de 270 px (quatre colonnes sur ordinateur).
 
 Pages de fiche : colonne de lecture de 820 px centrée, marges de 4 vw (20 px au minimum), 72 px d'air en bas. La barre du haut est alignée sur cette colonne. Les liens « Voir aussi » forment une grille de colonnes de 240 px.
 
