@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posture et gestion de classe</title>
+<meta name="claude:search" content="Boîte à outils responsive sur la posture enseignante et la gestion de classe au secondaire. Six tuiles ouvrent des fiches courtes : postures, gestes professionnels, protocoles, formulations, différenciation et repères pour comprendre les élèves. Des raccourcis par situation rassemblent les fiches utiles, chaque fiche renvoie aux autres. Sorte de guide de poche ou de wiki pédagogique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede7);--muted:light-dark(#5d5750,#b3aca3);--line:light-dark(#d3cec6,#3a3530);--acc:light-dark(#c8371e,#f0715a);--soft:light-dark(#f6f3ee,#2a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:clamp(24px,4vw,48px);padding-bottom:20px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.search{position:relative;max-width:640px}
+.search input{width:100%;font:inherit;font-size:17px;padding:14px 16px 14px 46px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);min-height:52px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px}
+.proto{font-size:13px;color:var(--muted);margin:12px 0 0}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Posture et gestion de classe</h1>
+  <p class="lede">Les gestes, postures et outils de l'équipe, en fiches courtes. Ouvrez une famille, ou partez de la situation que vous vivez.</p>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    <input id="q" type="search" placeholder="Silence, refus, remplaçant, transition…" aria-label="Rechercher une fiche" autocomplete="off">
+  </div>
+  <div id="results"></div>
+  <p class="proto">Prototype du GT Gestion de classe : contenus repris des trois documents de travail, à valider.</p>
+</div></header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-bottom:8px}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;min-height:136px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--ink)}
+.tile .n{grid-row:span 2;font-size:44px;font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.tile b{font-size:21px;line-height:1.2}
+.tile span{color:var(--muted);font-size:15px;line-height:1.4}
+</style>
+<section class="band" aria-label="Familles de fiches"><div class="wrap tiles" id="tiles"></div></section>
+
+<style>
+.sit{padding-top:28px;padding-bottom:36px}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.chip.calm{border-color:var(--acc);color:var(--acc)}
+.chip.calm:hover{background:var(--acc);color:#fff}
+</style>
+<section class="band sit"><div class="wrap">
+  <h2>J'ai une situation</h2>
+  <div class="chips" id="sits"></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding-top:32px;padding-bottom:40px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+footer h3{font-size:19px;margin:0 0 6px}
+footer p{margin:0 0 12px;opacity:.8;font-size:15px}
+footer .chip{border-color:var(--bg);color:var(--bg)}
+footer .chip:hover{background:var(--bg);color:var(--ink)}
+footer small{display:block;margin-top:28px;opacity:.65;font-size:13px}
+</style>
+<footer class="band"><div class="wrap">
+  <div class="cols">
+    <div><h3>Le dispositif</h3><p>Les 9 pistes du GT : idée, appuis, outils, statut. Pour le GT et la direction.</p><button class="chip" data-cat="pistes">Voir les 9 pistes</button></div>
+    <div><h3>Outils à imprimer</h3><p>Canevas, grilles et fiches à remplir. Les PDF seront ajoutés après validation.</p><button class="chip" data-cat="outils">Voir les outils</button></div>
+    <div><h3>Veille</h3><p>Une note par mois : nouvelles publications, niveau de preuve, zones floues.</p><button class="chip" data-cat="veille">Voir la veille</button></div>
+    <div><h3>Références</h3><p>Les sources vérifiées des fiches ajoutées, en APA.</p><button class="chip" data-id="refs">Voir les références</button></div>
+  </div>
+  <small>Sources : Dossier des pistes (GT Gestion de classe) · Répertoire de posture et de gestion de classe (nov. 2026) · Synthèse différenciation et posture avec les adolescents. Aucune donnée d'élève sur ce site.</small>
+</div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--panel);z-index:11;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgb(0 0 0/.15)}
+.panel.on{transform:none}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar button{border:0;background:var(--soft);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;font-weight:500}
+.bar .crumb{flex:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{overflow-y:auto;padding:22px clamp(18px,4vw,30px) 40px;flex:1}
+.kicker{font-size:14px;color:var(--acc);font-weight:700;margin:0 0 4px}
+.body h2{font-size:clamp(26px,4vw,32px);line-height:1.08;margin:0 0 12px}
+.one{font-size:18px;line-height:1.45;margin:0 0 18px}
+.body h4{font-size:15px;margin:20px 0 6px;color:var(--muted);font-weight:700}
+.body ol,.body ul{margin:0;padding-left:22px}
+.body li{margin:4px 0}
+.say{background:var(--soft);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;margin:0;font-size:17px}
+.warn{background:light-dark(#fbeae6,#3a201b);border-radius:10px;padding:12px 16px}
+.src{font-size:13px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lk{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left;font-size:15px}
+.lk:hover{border-color:var(--ink)}
+.lk em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters .chip{padding:6px 14px;font-size:15px}
+.filters .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fam{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--muted)}
+.cards{display:grid;gap:8px}
+.card{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.card:hover{border-color:var(--ink)}
+.card b{display:block;font-size:16px}
+.card span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.card .no{display:inline;color:var(--acc);font-weight:800;font-size:16px;margin-right:8px}
+.step{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start}
+.step i{font-style:normal;font-weight:800;color:var(--acc);font-size:20px;line-height:1.3}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+#results .cards{margin-top:10px;max-width:640px}
+@media(max-width:600px){.panel{width:100%}}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="bar"><button id="back" aria-label="Retour">← Retour</button><span class="crumb" id="crumb"></span><button id="close" aria-label="Fermer">✕</button></div>
+  <div class="body" id="pbody"></div>
+</aside>
+
+<script>
+{
+const CATS={
+ postures:{t:"Postures",n:9,u:"postures et modèles",d:"Six manières d'accompagner une tâche, et trois modèles de la relation. Aucune n'est idéale : la clé est d'en changer selon le moment."},
+ gestes:{t:"Gestes",n:24,u:"gestes professionnels",d:"Ce qu'on fait concrètement, avant le cours, pendant, et face aux perturbations."},
+ protocoles:{t:"Protocoles",n:8,u:"situations pas à pas",d:"Des séquences d'action courtes pour les moments qui reviennent ou qui coincent."},
+ formulations:{t:"Formulations",n:5,u:"dire plutôt que…",d:"Décrire le comportement, pas la personne."},
+ differencier:{t:"Différencier",n:6,u:"sans baisser l'exigence",d:"Même objectif pour tous, chemins différents."},
+ comprendre:{t:"Comprendre",n:10,u:"ados, motivation, niveaux de soutien",d:"Les repères qui expliquent ce qu'on observe chez les élèves, et les trois niveaux de soutien."},
+ veille:{t:"Veille",u:"notes mensuelles",d:"Ce qui paraît chaque mois sur la relation enseignant-élève, le soutien à l'autonomie et la gestion de classe au secondaire. Chaque note indique le niveau de preuve et ses limites."},
+ references:{t:"Références",u:"sources",d:"Les sources vérifiées des fiches ajoutées."},
+ pistes:{t:"Le dispositif",u:"pistes du GT",d:"Les 9 pistes proposées par le GT Gestion de classe."},
+ outils:{t:"Outils à imprimer",u:"fiches à remplir",d:"Les outils du dispositif. Les fiches à remplir restent sur papier ou en Word ; les PDF seront ajoutés après validation. Le tableau des besoins particuliers (8.A) n'est volontairement pas sur ce site : il contient des données d'élèves."}
+};
+const MOM={av:"Avant",pe:"Pendant",ec:"Face aux écarts",ap:"Après"};
+const F={};
+const add=(cat,id,o)=>{F[id]=Object.assign({cat,id},o)};
+const R="Répertoire des gestes", D="Dossier des pistes", S="Synthèse différenciation";
+
+/* Postures */
+add("postures","p-controle",{t:"Contrôle",one:"Cadrer et piloter de près l'avancée des tâches, pour faire avancer tout le groupe ensemble.",q:"Lancement, consignes de sécurité, classe agitée, transitions.",how:["Consignes courtes","Temps annoncés","Vérifier l'avancée de chacun"],v:"Si elle domine : peu de place à la réflexion, atmosphère tendue. À utiliser brièvement.",l:["g06","g14","g20","p-contre"],m:["av","pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
+add("postures","p-contre",{t:"Contre-étayage",one:"Variante du contrôle : pour aller plus vite, faire à la place de l'élève.",q:"Ponctuellement, quand le temps manque vraiment.",how:["Repérer quand « je fais à sa place »","Le limiter : questionner plutôt que donner la réponse","Retirer l'aide progressivement"],v:"L'élève n'apprend pas à faire seul. Terme retenu par le GT, celui de la source (parfois appelé « sur-étayage »).",l:["p-accomp","d-meta","c-assist"],m:["pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
+add("postures","p-accomp",{t:"Accompagnement",one:"Aider ponctuellement selon l'avancée et les obstacles ; observer plus que parler.",q:"Travail individuel ou en groupe ; différenciation.",how:["Circuler","Questionner","Laisser chercher avant d'aider"],v:"Peu de synthèse collective si elle domine.",l:["g11","d-meta","g17"],m:["pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
+add("postures","p-ens",{t:"Enseignement",one:"Formuler et structurer les savoirs ; nommer les notions au bon moment.",q:"Synthèses, institutionnalisation.",how:["Nommer ce qu'on a appris","Laisser une trace écrite claire","Vérifier ensuite que les élèves agissent et comprennent"],v:"Exposé prolongé, perte d'attention.",l:["g15","pr-fin"],m:["pe"],src:D+" 1.B ; "+R+" §2"});
+add("postures","p-lacher",{t:"Lâcher-prise",one:"Confier aux élèves la responsabilité de leur travail et le droit d'expérimenter.",q:"Projets, recherches, élèves autonomes.",how:["Poser un cadre de travail explicite avant de lâcher prise","Donner critères, ressources et points de contrôle"],v:"Élèves fragiles livrés à eux-mêmes.",l:["g19","g14","p-aelterman"],m:["pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
+add("postures","p-magicien",{t:"Magicien",one:"Capter l'attention par des jeux, des gestes théâtraux, des récits.",q:"Accroche, relance de l'attention.",how:["Relier l'accroche à l'objectif"],v:"Les élèves s'amusent sans savoir ce qu'ils apprennent. Effet ponctuel, ne remplace pas la clarté.",l:["g02","p-ens"],m:["pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
+add("postures","p-wubbels",{t:"La relation : influence et proximité",one:"La relation telle que les élèves la perçoivent, selon deux axes : qui dirige, et coopération ou opposition. Viser une influence élevée et une proximité élevée.",tbl:[["Profil","Influence","Proximité"],["Autoritatif : cadre clair, relation chaleureuse","Élevée","Élevée"],["Tolérant-autoritatif","Élevée à moyenne","Très élevée"],["Directif","Élevée","Moyenne"],["Répressif","Élevée","Faible"],["Tolérant","Moyenne à faible","Élevée"],["Incertain-tolérant","Faible","Moyenne"],["Laborieux","Moyenne à faible","Moyenne à faible"],["Incertain-agressif : le plus éprouvant","Faible","Faible"]],v:"Ce n'est pas une recette : la manière d'incarner ce profil varie selon les personnes et les classes.",l:["p-aelterman","p-robbes"],m:[],src:D+" 1.B ; Wubbels & Brekelmans (2005)"});
+add("postures","p-aelterman",{t:"Styles motivationnels",one:"Combiner structure et soutien à l'autonomie ; éviter la domination et l'abandon.",tbl:[["Style","Ce que fait l'enseignant","Effet"],["Soutien à l'autonomie","Offre des choix, part des intérêts, accueille les émotions, explique la pertinence","Favorable"],["Structure","Accompagne pas à pas, annonce attentes et étapes","Favorable"],["Contrôle exigeant","Impose fermement ses attentes","Plutôt défavorable"],["Contrôle dominant","Menace, met la pression, humilie","Le plus défavorable"],["Chaos attentiste","Laisse venir, intervient peu","Plutôt défavorable"],["Abandon","Renonce à guider","Le plus défavorable"]],l:["p-wubbels","g19","c-motiv"],m:[],src:D+" 1.B ; Aelterman et al. (2019), 1 332 enseignants du secondaire"});
+add("postures","p-robbes",{t:"Autorité éducative",one:"Le statut ne suffit pas : l'autorité se construit dans la relation et la compétence.",how:["Être l'autorité : le statut","Avoir de l'autorité : la confiance en soi","Faire autorité : la compétence"],v:"Éviter l'autorité autoritariste (abus de pouvoir) comme l'autorité évacuée (absence d'exercice).",l:["p-wubbels","g22"],m:[],src:D+" 1.A ; Robbes (2010)"});
+
+/* Gestes */
+const G=[
+["Préparer le cadre","av",[
+ ["01","Accueillir au seuil","Se placer à l'entrée, saluer, repérer l'état du groupe, indiquer la première action.","Bonjour. Entrez, prenez votre matériel et commencez la question affichée.",["pr-entree","g02"],"Accueil positif à la porte : Cook et al. (2018)"],
+ ["02","Rendre le démarrage autonome","Afficher une activité courte, faisable sans explication supplémentaire.","Au tableau : matériel, consigne, durée, production attendue.",["g01","pr-entree"]],
+ ["03","Préparer les transitions","Anticiper distribution, déplacements, constitution des groupes et rangement.","Dans deux minutes, nous passons au travail en binômes.",["g20","o-4A"]],
+ ["04","Organiser l'espace","Assurer visibilité, circulation et accès aux ressources ; penser aux besoins sensoriels.","Dégager les allées et prévoir une place d'aide discrète.",["g11"]],
+ ["05","Limiter et expliciter les règles","Peu de règles, observables, positives et cohérentes avec celles de l'école.","On écoute sans interrompre ; on demande la parole.",["o-4A","c-normes","g18"]]]],
+["Présence, voix, langage","pe",[
+ ["06","Installer un signal d'attention","Choisir un signal constant, l'enseigner et attendre réellement l'attention.","Main levée, signal convenu, pause, puis consigne.",["pr-silence","g08"]],
+ ["07","Parler moins, mais plus clairement","Une consigne à la fois ; phrases courtes ; faire reformuler.","D'abord vous lisez. Ensuite vous soulignez deux idées.",["g15","g14"]],
+ ["08","Utiliser la pause délibérée","S'arrêter de parler, regarder le groupe, laisser le temps de se réguler.","Éviter de couvrir le bruit en haussant la voix.",["pr-silence","g09"]],
+ ["09","Réguler voix et débit","Voix posée, débit modéré, variation intentionnelle ; éviter les cris.","Ralentir avant une instruction importante.",["g08"]],
+ ["10","Balayer visuellement la classe","Observer régulièrement toutes les zones, sans fixer ni intimider.","Regarder le fond de la salle pendant une explication.",["g11"]],
+ ["11","Circuler avec intention","Se déplacer vers les élèves qui ont besoin d'aide, sans rester fixé au bureau.","Passer près d'un groupe agité tout en poursuivant la leçon.",["p-accomp","pr-bavard"]],
+ ["12","Corriger non verbalement","Proximité, regard neutre, geste convenu ou pointage de la consigne.","Pointer discrètement le travail attendu.",["pr-gradue","g21"]],
+ ["13","Renforcer précisément le positif","Décrire le comportement utile, sans flatterie excessive ni comparaison.","Vous avez commencé dès le signal : cela nous laisse du temps pour chercher.",["d-retro"]]]],
+["Engagement et autonomie","pe",[
+ ["14","Donner une tâche vérifiable","Préciser quoi faire, comment, avec qui, combien de temps et comment savoir que c'est réussi.","Seul, 4 minutes, deux arguments écrits.",["g15","g07"]],
+ ["15","Vérifier la compréhension","Demander une reformulation ou un premier exemple avant de lancer tous les élèves.","Qui peut dire ce que nous devons produire ?",["d-meta","g07"]],
+ ["16","Multiplier les réponses actives","Faire écrire, répondre sur ardoise, discuter en binômes, voter avec justification.","Tout le monde note une réponse avant la mise en commun.",["g14"]],
+ ["17","Prévoir l'aide et le défi","Fournir étayages, supports et prolongements pour éviter attente et découragement.","Si vous bloquez, consultez l'exemple 1 ; si vous finissez, justifiez votre choix.",["d-niveaux","p-accomp"]],
+ ["18","Faire pratiquer les routines","Modéliser, entraîner, féliciter le progrès, reprendre calmement si nécessaire.","Rejouer une entrée de classe plutôt que répéter dix rappels.",["g05","pr-entree"],null,"Au CO, rejouer une routine sans infantiliser : la présenter comme un entraînement, pas une punition."],
+ ["19","Déléguer sans abandonner","Autoriser des choix cadrés et fixer des jalons de suivi.","Choisissez l'ordre des exercices ; nous faisons un point dans 8 minutes.",["p-lacher","p-aelterman"]]]],
+["Face aux perturbations","ec",[
+ ["20","Pré-corriger","Rappeler les attentes juste avant une situation à risque.","Pendant la distribution, vous restez assis et préparez votre cahier.",["g03","p-controle"],"Gaudreau (2017)"],
+ ["21","Intervenir au plus bas niveau efficace","Commencer par proximité, signal, rappel bref ; intensifier seulement si nécessaire.","Reprends l'exercice 2, merci.",["pr-gradue","g12"]],
+ ["22","Éviter le duel public","Ne pas débattre longuement devant le groupe ; proposer un échange ultérieur.","Nous en parlons à la fin ; pour l'instant, reprends ta place.",["pr-conflit","c-ados"],null,"À l'adolescence, le regard des pairs rend la correction publique plus coûteuse."],
+ ["23","Réparer et réintégrer","Après l'incident, écouter, expliciter l'impact, chercher une réparation proportionnée.","Que s'est-il passé ? Comment peux-tu remettre les choses en ordre ?",["pr-conflit","g24"]],
+ ["24","Documenter les répétitions","Observer quand, où, avec quelle tâche et quelles conséquences le problème survient.","Repérer un schéma avant de décider d'un soutien individualisé.",["o-6A","pr-gradue","o-canton"],null,"Chercher la fonction possible du comportement avant de sanctionner ; ne pas l'interpréter d'emblée comme un défi intentionnel."]]]
+];
+G.forEach(([fam,m,list])=>list.forEach(([n,t,one,say,l,src2,v])=>add("gestes","g"+n,{no:n,fam,t,one,say,l,m:[m],v,src:R+", geste "+n+(src2?" ; "+src2:"")})));
+
+F.g05.how=["Choisir 2 ou 3 valeurs (par exemple respect, entraide)","Lister les contextes du quotidien : travail d'équipe, travail autonome, présentations, transitions, déplacements","Pour chaque valeur et chaque contexte : qu'est-ce que je verrai ou entendrai chez un élève qui la respecte ?","Le tableau obtenu donne les comportements attendus : les présenter, les expliquer, les afficher"];
+F.g05.src+=" ; Bissonnette & Gauthier (2024)";
+F.g18.how=["Modelage : je montre, avec des exemples et des contre-exemples","Pratique guidée : on le fait ensemble","Pratique autonome, en situation réelle (classe, couloirs, sorties)","Rappeler et réenseigner au besoin : l'ordre installé les premiers jours pèse sur toute l'année"];
+F.g18.src+=" ; Bissonnette & Gauthier (2024)";
+F.g12.v="Pas de contact physique pour corriger, en particulier avec des adolescents.";F.g12.src+=" ; IRIS Center (s. d.)";
+
+/* Protocoles */
+add("protocoles","pr-entree",{t:"Entrée en classe",one:"2 à 4 minutes pour que le cours démarre seul.",steps:["Présence au seuil","Salutation","Matériel prêt","Tâche de démarrage visible","Vérification rapide","Lancement"],l:["g01","g02","o-4A"],m:["av"],src:R+" §4"});
+add("protocoles","pr-silence",{t:"Obtenir le silence",one:"Un signal appris, puis attendre vraiment.",steps:["Signal appris","Arrêt de la parole","Attente calme","Reconnaître ceux qui répondent","Consigne courte"],v:"Si ça ne marche pas : réenseigner et entraîner le signal à un moment calme, pas en pleine tension.",say:"J'attends les regards et les voix arrêtées avant de poursuivre.",l:["g06","g08","f1"],m:["pe"],src:R+" §4, §5"});
+add("protocoles","pr-groupe",{t:"Passage au travail de groupe",one:"Tout annoncer avant le départ, puis circuler.",steps:["Objectif","Rôles et niveau sonore","Temps","Matériel","Critère de réussite","Rappel avant le départ","Circulation et feedback"],l:["g14","g20","g11","d-objets"],m:["pe"],src:R+" §4"});
+add("protocoles","pr-bavard",{t:"Bavardage diffus",one:"Réduire les temps morts avant de hausser le ton.",steps:["Réduire les temps morts","Se rapprocher","Rappeler l'attendu","Donner une tâche active","Vérifier la remise au travail"],l:["g11","g12","g16","f3"],m:["ec"],src:R+" §4"});
+add("protocoles","pr-refus",{t:"Refus de travail",one:"Vérifier d'abord la difficulté : un refus cache souvent un obstacle, ou la peur d'échouer devant les autres.",steps:["Vérifier compréhension et difficulté","Proposer un premier pas accessible","Offrir un choix limité et réel","Suivi individuel","Solliciter l'équipe si c'est récurrent"],say:"Je reprends l'exemple autrement ; montre-moi ensuite ta première étape.",v:"Éviter qu'une sortie de classe permette d'échapper à la tâche : cela peut renforcer le refus.",l:["c-motiv","d-niveaux","g24","g22","c-cible"],m:["ec"],src:R+" §4 ; "+S+" §5 ; IRIS Center (s. d.)"});
+add("protocoles","pr-conflit",{t:"Conflit ou montée émotionnelle",one:"Protéger, ralentir, différer la discussion.",steps:["Protéger et séparer si nécessaire","Parler lentement","Limiter le public","Différer la discussion","Écouter les versions","Réparation et suivi"],say:"Je vois que c'est difficile. On se parle à l'écart dans un instant.",v:"Appliquer les protocoles de sécurité de l'établissement. Pour la crise d'un élève (escalade, sécurité, retour au calme), voir le document cantonal.",l:["g22","g23","f4","o-canton"],m:["ec"],src:R+" §4, §5"});
+add("protocoles","pr-fin",{t:"Fin de cours",one:"Une sortie prévisible, avec un acquis nommé.",steps:["Annoncer la fin","Faire expliciter un acquis","Donner les consignes de suite","Rangement ritualisé","Sortie organisée"],l:["p-ens","o-4A"],m:["pe"],src:R+" §4"});
+add("protocoles","pr-gradue",{t:"Réponse graduée",one:"Commencer au plus bas niveau efficace. Ce n'est pas une échelle automatique : chacun la remplit pour sa classe dans le canevas 4.A.",tbl:[["Niveau","Exemple","Geste"],["1","Regard, signe discret, rapprochement","12"],["2","Rappel bref et privé de la règle ou de la consigne","21"],["3","Choix limité, changement de place, pause courte","22"],["4","Sortie temporaire ou personne ressource, selon la procédure","Protocole conflit"]],v:"Conséquences proportionnées, non humiliantes, conformes aux règles du CO. Ignorer un comportement ne fonctionne que s'il vise l'attention ; sortir l'élève peut renforcer un comportement qui vise à éviter la tâche. Écarts répétés ou majeurs, sanctions : voir le document cantonal.",l:["g12","g21","g22","pr-conflit","o-4A","o-canton"],m:["ec"],src:D+" 4.A partie 2 ; "+R+" §8"});
+
+/* Formulations */
+[["Arrêtez de parler !","J'attends les regards et les voix arrêtées avant de poursuivre.",["pr-silence","g08"]],
+ ["Tu es insupportable.","Tu interromps les autres ; je te demande de reprendre la consigne.",["g21","g22"]],
+ ["Combien de fois faut-il le dire ?","La routine est : cahier ouvert, date, première question. On reprend.",["g18","pr-bavard"]],
+ ["Calme-toi immédiatement !","Je vois que c'est difficile. On se parle à l'écart dans un instant.",["pr-conflit","g22"]],
+ ["Vous n'avez rien compris.","Je reprends l'exemple autrement ; montrez-moi ensuite votre première étape.",["g15","pr-refus"]]
+].forEach(([a,b,l],i)=>add("formulations","f"+(i+1),{t:"Plutôt que « "+a+" »",one:"Décrire le comportement ou la tâche, pas la personne.",avoid:a,say:b,l,m:["ec"],src:R+" §5 (propositions pratiques, pas des citations de recherche)"}));
+
+/* Différencier */
+add("differencier","d-objets",{t:"Les 4 objets à différencier",one:"On change le chemin, pas l'objectif ni les critères de réussite.",tbl:[["Objet","La question","Exemples"],["Contenus","Avec quoi l'élève travaille ?","Textes au choix ; texte raccourci avec glossaire ; sources papier, audio, vidéo"],["Processus","Comment il apprend ?","Modelage, étayage plus ou moins fort, supports visuels, retour au concret"],["Structures","Dans quelle organisation ?","Seul, en dyade, groupes homogènes ou hétérogènes ; cercles de lecture"],["Productions","Comment il montre ce qu'il sait ?","Affiche, oral, carte mentale, texte, enregistrement"]],v:"Commencer par un seul objet par séquence.",l:["d-niveaux","d-moments","o-9A"],m:["av"],src:S+" §2 ; outil 9.A"});
+add("differencier","d-niveaux",{t:"Trois niveaux sur une même tâche",one:"Chaque chemin mène au même sommet.",tbl:[["Niveau","Ce que reçoit l'élève"],["Socle","Cadre fourni, amorce, banque de mots, questions fermées, exemple résolu"],["Attendu","La consigne de référence, avec les critères de réussite"],["Approfondissement","Une contrainte de plus, une mise en lien, justifier ses choix"]],how:["Annoncer les trois niveaux dès le début","Laisser l'élève choisir après explication","Permettre de changer de niveau en cours de route"],v:"Ne jamais présenter le socle comme « le niveau des faibles ».",say:"Aujourd'hui tu as réussi le socle ; la prochaine fois, on tente l'attendu ?",l:["g17","c-etiquette","d-objets"],m:["av","pe"],src:S+" §2 (Mémo « Différenciation en 5 minutes »)"});
+add("differencier","d-moments",{t:"Ajuster avant, pendant, après",one:"Trois moments de régulation, et le but final : que l'élève pilote lui-même son apprentissage.",tbl:[["Moment","Ce que fait l'enseignant"],["Avant","Vérifie les prérequis, planifie des tâches à la portée de chacun"],["Pendant","Circule, observe, donne des rétroactions orales"],["Après","Analyse réussites et erreurs ; remédiation, consolidation ou enrichissement"]],l:["d-retro","o-9B","o-6A"],m:["av","pe","ap"],src:S+" §2"});
+add("differencier","d-meta",{t:"Questions métacognitives",one:"Questionner pour que l'élève apprenne à se réguler, plutôt que faire à sa place.",tbl:[["Moment","Questions types"],["Avant","Que penses-tu devoir faire ? Peux-tu redire la consigne avec tes mots ? Qu'est-ce qui pourrait être difficile ?"],["Pendant","Est-ce que tout te semble correct pour l'instant ? Pourquoi fais-tu ça ?"],["Après","Quelles stratégies as-tu utilisées ? Que ferais-tu autrement ? Qu'est-ce qui reste difficile ?"]],how:["Modelage : faire la tâche à voix haute en montrant sa stratégie","Montrer que la stratégie aide vraiment, sinon l'élève ne l'utilise pas","Aide-mémoire visuel des stratégies","Autoévaluation en fin de séance : pouce vert, orange ou rouge"],v:"Travailler sur de vraies tâches scolaires et sur la durée : c'est ce qui favorise le transfert.",l:["p-contre","p-accomp","c-assist"],m:["pe","ap"],src:S+" §6 ; Hessels & Hessels-Schlatter (référence à compléter)"});
+add("differencier","d-retro",{t:"Évaluer pour apprendre",one:"Une rétroaction utile propose une piste ; un simple « bravo » ne dit pas comment progresser.",how:["Cognitif : sur le contenu","Métacognitif : « Comment es-tu arrivé à ce résultat ? »","Méthodologique : sur la démarche","Affectif : sur l'engagement et les progrès"],v:"Égalité = la même chose pour tous ; équité = à chacun ce dont il a besoin pour atteindre le même but.",l:["g13","d-moments"],m:["pe","ap"],src:S+" §2, §4 (Rodet)"});
+add("differencier","d-universelle",{t:"Pédagogie universelle",one:"Beaucoup de mesures pensées pour un trouble servent à toute la classe.",how:["Consigne dite et écrite au tableau","Temps visible, minuteur","Tâches longues découpées, priorités indiquées","Annoncer le déroulement et les transitions"],v:"Partir de ces mesures pour tous réduit le besoin d'aménagements individuels.",l:["c-suisse","g07","g03"],m:["av"],src:S+" §3, §7"});
+
+/* Comprendre */
+add("comprendre","c-ados",{t:"Ce qui caractérise les ados",one:"Une attitude compréhensive, souple et proactive.",how:["Passage progressif à la pensée abstraite : l'âge du « semi-abstrait »","Image de soi qui varie selon les situations ; le regard des pairs compte beaucoup","Besoin d'appartenir à un groupe et de s'affirmer","Besoin d'être reconnu dans son unicité et accepté par l'enseignant","Émotions et comportements variables ; chacun mûrit à son rythme"],v:"Formule de la synthèse : exigeante sur le savoir, bienveillante avec la personne, claire sur le cadre.",l:["g22","c-motiv","c-normes"],m:[],src:S+" §6 (guide ontarien)"});
+add("comprendre","c-motiv",{t:"Motivation : trois buts",one:"La motivation dépend du contexte et des perceptions, ce n'est pas un trait fixe de l'élève.",tbl:[["But","Ce que pense l'élève","Ce qu'on vise"],["Maîtrise","« Je veux surtout comprendre. »","À encourager"],["Performance-approche","« L'important, c'est d'être parmi les meilleurs. »","Réorienter vers les progrès"],["Performance-évitement","« Le principal, c'est qu'on ne se moque pas de moi. »","Désamorcer : fréquent chez les ados en difficulté"]],how:["Des défis un peu au-dessus, mais réalisables","Relier la tâche au vécu et à l'orientation","Offrir des choix","Valoriser les progrès plutôt que le classement"],l:["pr-refus","d-niveaux","p-aelterman"],m:[],src:S+" §5"});
+add("comprendre","c-malentendu",{t:"Le malentendu sociocognitif",one:"Certains élèves font la tâche sans voir ce qu'il y a à apprendre derrière.",how:["Face à un support composite (manuel, images, encadrés), ils traitent chaque document séparément","La difficulté se co-construit entre l'élève et l'enseignant","Remède : enseigner explicitement comment lire ces supports et relier les documents"],v:"Sans explicitation, la différenciation peut creuser les écarts.",l:["d-objets","o-9B"],m:[],src:S+" §4 ; Bautier et al. (2012)"});
+add("comprendre","c-assist",{t:"Le contrat d'assistance",one:"À compétences égales, les élèves habitués à une aide permanente se mobilisent et s'autorégulent moins.",how:["On croit qu'ils manquent de confiance et on leur donne des tâches faciles","Ils attendent qu'on croie en leur capacité à progresser","On produit des expériences de réussite plutôt que des apprentissages réussis"],v:"Annoncer clairement les décisions qui concernent l'élève : la « loi du silence » autour des orientations insécurise durablement.",l:["p-contre","d-meta","c-etiquette"],m:[],src:S+" §4 ; Pelgrims (2019)"});
+add("comprendre","c-etiquette",{t:"Étiquetage et décrochage",one:"Chez les 12-16 ans, le climat scolaire est le premier facteur scolaire du décrochage.",how:["Facteurs, par ordre d'importance : climat scolaire, faible soutien perçu des enseignants, faible engagement, enseignants perçus comme peu innovants, règles peu claires","L'étiquette de « mauvais élève » fait partie des facteurs prédominants","Relations de soutien et activités réussies restaurent l'estime de soi"],v:"Faire tourner les groupes ; éviter le « faible partout ».",l:["d-niveaux","g05","c-assist"],m:[],src:S+" §4 ; Blaya et al. (2011)"});
+add("comprendre","c-allo",{t:"Élèves allophones, diversité culturelle",one:"Considérer les langues premières comme une richesse.",how:["S'informer sur les familles sans stéréotypes","Évaluer équitablement les élèves allophones","Contrer les pratiques discriminantes, directes ou systémiques"],l:["d-universelle","d-objets"],m:[],src:S+" §4 ; Armand (2013)"});
+add("comprendre","c-suisse",{t:"Cadre suisse : du plus léger au plus lourd",one:"En Suisse, les mesures intégratives sont préférées aux mesures séparatives (LHand, 2002 ; Concordat sur la pédagogie spécialisée, 2007).",tbl:[["Forme","Pour qui","Ce qui change","Décision officielle"],["Flexibilité pédagogique","Toute la classe","Des choix planifiés ; ni difficulté ni critères","Non"],["Compensation des désavantages","Un élève","Conditions d'apprentissage ou d'examen ; mêmes objectifs","Oui"],["Modifications du plan d'études","Un élève à BEP","Objectifs, critères, exigences","Oui"]],v:"La compensation exige un diagnostic, mais un diagnostic ne suffit pas : il faut que le trouble entrave l'élève dans la situation. Procédure : service de l'enseignement du Valais.",l:["d-universelle","pi8"],m:[],src:S+" §3 ; CSPS (2018)"});
+add("comprendre","c-normes",{t:"Ce qui se négocie, ce qui ne se négocie pas",one:"Les ados veulent tantôt être traités comme des personnes, tantôt selon des règles impersonnelles et justes.",how:["Dire clairement ce qui est non négociable","Dire ce qui peut se discuter","Expliquer le sens des règles plutôt que les imposer"],v:"Les conflits naissent quand on ne sait pas quelle norme s'applique.",l:["g05","p-robbes","c-ados"],m:[],src:S+" §4 ; de Singly (2003)"});
+
+add("comprendre","c-niveaux",{t:"Trois niveaux de soutien",one:"Le niveau universel est la condition des deux autres : il se met en place d'abord, pour tous.",tbl:[["Niveau","Pour qui","Quoi","Où"],["Universel","Tous les élèves (environ 80 %)","Aménagement, routines, règles claires, relation positive, compétences socio-émotionnelles, réponses aux écarts","Tout ce site"],["Ciblé","Élèves à risque (environ 15 %)","Facteurs de protection en plus, suivi plus soutenu, plusieurs adultes et les parents","Fiche « Soutien ciblé »"],["Spécifique et intensif","Élèves à haut risque (environ 3 à 5 %)","Plan individualisé et multidisciplinaire, fondé sur une évaluation fonctionnelle du comportement","Document cantonal, réseau"]],v:"Les pourcentages sont des ordres de grandeur du modèle, pas des seuils.",l:["c-cible","o-canton","g24"],m:[],src:"Schürch et al. (2024), Fiche E du CSPS ; modèle de réponse à l'intervention (Sugai & Horner, 2002) ; Bissonnette et al. (2020)"});
+add("comprendre","c-cible",{t:"Soutien ciblé : les outils",one:"Pour les élèves que le niveau universel ne suffit pas à soutenir. Toujours en plus du niveau universel, jamais à sa place.",tbl:[["Outil","Principe","Rythme"],["Contrat de comportement","Accord écrit élève-enseignant : durée, 3 objectifs positifs et mesurables au maximum, moyens, récompenses convenues avec l'élève, signatures","Durée fixée à l'avance"],["Fiche de suivi quotidienne","3 à 5 objectifs positifs notés chaque jour ou chaque période (oui, un peu, non) ; renforcement convenu avec l'élève et les parents","Chaque jour"],["Check-in / Check-out","Rencontre avec un adulte mentor à l'arrivée et au départ ; l'élève évalue chaque cours ; fiche signée à la maison ; pas de système de privilèges","1 à 10 min, deux fois par jour"],["Banking Time","Moments individuels courts, menés par l'élève ; l'adulte montre intérêt et empathie pour construire le lien","2 à 3 fois par semaine, 10 à 15 min"],["Mentorat d'élève","Un adulte de confiance, des rencontres régulières, un modèle positif ; souvent pour des élèves à risque de décrochage","Régulier"],["Groupe d'habiletés","Habiletés sociales, gestion des émotions et du stress, communication, résolution de conflits","Selon le programme"]],how:["Documenter d'abord la nature, la fréquence et l'intensité du comportement","Choisir un seul outil, avec l'élève","Impliquer les collègues concernés et les parents","Garder privilèges et sanctions séparés, pour que l'élève sache où il en est"],hl:"Avant de choisir",v:"Banking Time a surtout été étudié avec de jeunes enfants : son transfert au CO reste à vérifier. Le mentorat d'élève est distinct du mentorat entre enseignants (piste 3).",l:["c-niveaux","g24","o-canton"],m:[],src:"Schürch et al. (2024), Fiche E du CSPS ; Bowman-Perrott et al. (2015) ; Iznardo et al. (2020) ; Crone et al. (2010) ; Driscoll & Pianta (2010)"});
+add("references","refs",{t:"Références",one:"Sources des fiches ajoutées après relecture du dossier. Les autres fiches citent leur source en bas de page.",how:[
+"Bissonnette, S., Bouchard, C., St-Georges, N., Gauthier, C., & Bocquillon, M. (2020). Un modèle de réponse à l'intervention (RàI) comportementale : le soutien au comportement positif (SCP). Enfance en difficulté, 7, 131–152. https://doi.org/10.7202/1070386ar",
+"Bissonnette, S., & Gauthier, C. (2024, novembre). L'enseignement explicite des comportements attendus. Résonances, 14–15.",
+"Bissonnette, S., Gauthier, C., & Castonguay, M. (2016). L'enseignement explicite des comportements : pour une gestion efficace des élèves en classe et dans l'école. Chenelière Éducation.",
+"Bowman-Perrott, L., Burke, M. D., de Marin, S., Zhang, N., & Davis, H. (2015). A meta-analysis of single-case research on behavior contracts: Effects on behavioral and academic outcomes among children and youth. Behavior Modification, 39(2), 247–269. https://doi.org/10.1177/0145445514551383",
+"Schürch, V., Benoit, V., & Ayer, G. (2024). Difficultés de comportement à l'école régulière (Fiche E). Centre suisse de pédagogie spécialisée ; CIIP. https://edudoc.ch/record/233459",
+"Colvin, G. (2004). Managing the cycle of acting-out behavior in the classroom. Behavior Associates.",
+"Crone, D. A., Hawken, L. S., & Horner, R. H. (2010). Responding to problem behavior in schools: The Behavior Education Program (2e éd.). Guilford Press.",
+"Driscoll, K. C., & Pianta, R. C. (2010). Banking Time in Head Start: Early efficacy of an intervention designed to promote supportive teacher-child relationships. Early Education and Development, 21(1), 38–64. https://doi.org/10.1080/10409280802657449",
+"IRIS Center. (s. d.). Addressing challenging behaviors (Part 1, elementary): Understanding the acting-out cycle. Vanderbilt University. https://iris.peabody.vanderbilt.edu/module/bi1-elem/",
+"Iznardo, M., Rogers, M. A., Volpe, R. J., Labelle, P. R., & Robaey, P. (2020). The effectiveness of daily behavior report cards for children with ADHD: A meta-analysis. Journal of Attention Disorders, 24(12), 1623–1636. https://doi.org/10.1177/1087054717734646"
+],hl:"Liste (APA 7)",l:["c-niveaux","c-cible"],m:[],src:"Références vérifiées le 15 décembre 2026"});
+
+/* Veille : une fiche par mois, ajoutée après validation (le plus récent d'abord) */
+add("veille","v-methode",{t:"Comment lire la veille",one:"Une note par mois, publiée le 1er du mois pour le mois écoulé. Première note : 1er janvier 2027.",tbl:[["Niveau de preuve","Ce que ça permet de dire"],["Méta-analyse / essai contrôlé randomisé","Effet moyen probable ; vérifier l'âge des élèves et le contexte"],["Quasi-expérimental","Effet plausible, risque de biais de sélection"],["Corrélationnel / transversal","Un lien, pas une cause"],["Qualitatif","Comprendre des pratiques ; pas de généralisation"],["Théorique / opinion","Hypothèse de travail à tester"]],how:["Priorité : secondaire I, contexte romand, élèves en rupture ou à besoins particuliers","Les études sur le primaire ou sur un autre système scolaire sont signalées comme transfert incertain","Seules les références entièrement vérifiées (page source ouverte, DOI contrôlé) figurent sur le site, en APA 7 ; les autres sont écartées"],v:"Une veille repère ce qui paraît, elle ne remplace pas une revue systématique : des publications peuvent échapper à la recherche.",l:["refs","c-motiv","p-aelterman"],m:[],src:"Méthode de la veille du GT (déc. 2026)"});
+
+/* Pistes */
+[["1","Fiche de référence sur les postures","Un vocabulaire commun pour décrire sa manière de faire, observer ou analyser.",["p-controle","o-1A"],"Projet ; version d'une page à relire"],
+ ["2","Répertoire et observation entre collègues","Des volontaires décrivent leur manière de travailler ; chacun choisit qui aller voir.",["o-2A","o-2C"],"Projet ; répertoire à constituer"],
+ ["3","Mentorat","Un mentor pour chaque nouvel enseignant et chaque remplaçant de longue durée.",["o-3A","o-3D"],"Proposition à valider : seuil et temps des mentors"],
+ ["4","Canevas de fonctionnement de classe","Routines, trois règles, réponse graduée, moments à anticiper ; fiche remplaçant.",["o-4A","o-4B","pr-gradue"],"Projet à tester ; colonne des gestes à compléter"],
+ ["5","Reprise des intervisions","Un créneau mensuel fixe ; chacun peut proposer une situation.",["o-6A"],"Dispositif existant"],
+ ["6","Grille d'analyse","Relire une réussite ou un moment difficile en 10 minutes et en tirer un essai.",["o-6A"],"Projet à relire"],
+ ["7","Espace d'écoute","Déposer ce que l'on vit, ou être orienté vers une ressource. Ni thérapie ni évaluation.",["o-7C","s-souffler"],"À clarifier avant tout lancement"],
+ ["8","Tableau des besoins particuliers","Une ligne par élève, une colonne par besoin ou suivi. Hors de ce site : données d'élèves.",["c-suisse"],"À créer avec la direction (protection des données)"],
+ ["9","Différencier sans baisser l'exigence","Ajuster les chemins vers un objectif commun.",["d-objets","o-9A"],"Proposition du GT, à relire"]
+].forEach(([n,t,one,l,st])=>add("pistes","pi"+n,{no:n,t:"Piste "+n+" · "+t,one,v:"Statut : "+st+".",l,m:[],src:D}));
+
+/* Outils */
+[["1A","1.A Les postures en bref","Une page : trois modèles et cinq clés communes.","1"],
+ ["1B","1.B Fiche détaillée sur les postures","Les six postures, profils et styles en détail.","1"],
+ ["2A","2.A Observation : mode d'emploi et charte","Les étapes d'une visite et sept règles (volontariat, aucune évaluation…).","2"],
+ ["2C","2.C Grille d'observation","Noter des faits pendant la visite, sans juger.","2"],
+ ["3A","3.A Cadre du mentorat","Public, deux volets, rythme, conditions.","3"],
+ ["3D","3.D Canevas de rencontre","Météo, une réussite, une situation, une ressource, un prochain pas.","3"],
+ ["4A","4.A Canevas de fonctionnement de classe","À remplir une fois par classe, 20 à 30 minutes.","4"],
+ ["4B","4.B Fiche remplaçant","Comment fonctionne la classe, sans nom d'élève.","4"],
+ ["6A","6.A Grille d'analyse (ALACT)","Les faits, regarder en arrière, l'essentiel, d'autres façons d'agir, essayer.","6"],
+ ["7C","7.C Repères d'orientation","Quand écouter, quand encourager une aide professionnelle, quand appliquer la procédure d'urgence.","7"],
+ ["9A","9.A La différenciation en bref","4 objets, 3 niveaux, 3 moments.","9"],
+ ["9B","9.B Checklist de séquence","Avant, expliciter, pendant, après.","9"],
+ ["AO","Auto-observation sur 10 minutes","10 items cotés 0-1-2. La cotation est réservée à l'auto-observation, jamais lors d'une visite.",null]
+].forEach(([k,t,one,p])=>add("outils","o-"+k,{t,one,v:"À imprimer : PDF à ajouter après validation.",l:p?["pi"+p]:["o-2C"],m:[],src:p?D+", piste "+p:R+" §6"}));
+
+add("outils","o-canton",{t:"Document cantonal « Comportement-défi »",one:"Fiches du Service de l'enseignement du Valais pour prévenir, encadrer et gérer les comportements-défis. Document en préparation : lien à ajouter dès sa diffusion.",hl:"Ce qu'on y trouvera",how:["Comportements qui persistent malgré la prévention en classe","Sanctions éducatives","Crise d'un élève","Rencontre avec les parents","Ressources et démarches cantonales"],v:"Ce site n'en reprend pas le contenu : il y renvoie, pour ne pas créer de doublon.",l:["pr-gradue","pr-conflit","g24"],m:[],src:"Service de l'enseignement du canton du Valais (version de travail, non diffusée)"});
+
+/* Situations */
+const SIT=[
+ ["s-debut","Démarrer le cours","Les premières minutes décident souvent du reste.",["pr-entree","g01","g02","g06","p-controle"]],
+ ["s-silence","Obtenir le silence","Un signal appris vaut mieux qu'une voix plus forte.",["pr-silence","g06","g08","g09","f1"]],
+ ["s-lancer","Lancer une activité","Une tâche vérifiable, comprise avant le départ.",["g07","g14","g15","g03","d-niveaux"]],
+ ["s-bavard","Bavardage","Réduire les temps morts avant de hausser le ton.",["pr-bavard","g11","g12","g21","f3"]],
+ ["s-refus","Refus de travail","Vérifier d'abord la difficulté et ce que l'élève risque devant les autres.",["pr-refus","c-motiv","g21","pr-gradue","g24"]],
+ ["s-conflit","Conflit","Protéger, ralentir, différer la discussion.",["pr-conflit","g22","g23","f4","pr-gradue"]],
+ ["s-crise","Crise d'un élève","La sécurité d'abord. La démarche complète est dans le document cantonal.",["o-canton","pr-conflit","g22","g23"]],
+ ["s-parents","Rencontrer des parents","Préparer l'entretien avec des faits. La démarche est dans le document cantonal.",["o-canton","g24","o-6A"]],
+ ["s-sequence","Préparer une séquence","Même objectif, chemins différents.",["d-objets","d-niveaux","d-moments","o-9B","o-4A"]],
+ ["s-remplacant","Accueillir un remplaçant","Une classe lisible pour quelqu'un qui ne la connaît pas.",["o-4B","o-4A","pi3"]],
+ ["s-souffler","Besoin de souffler","Vous n'avez pas à porter ça seul·e.",["pi7","pi5","o-6A","o-7C"]]
+];
+SIT.forEach(([id,t,one,l])=>add("situations",id,{t,one,l,sit:1}));
+F["s-souffler"].urgent=true;
+
+/* Rendering */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":CATS[f.cat].t;return c};
+$("#tiles").innerHTML=["postures","gestes","protocoles","formulations","differencier","comprendre"].map(k=>{const c=CATS[k];return`<button class="tile" data-cat="${k}"><span class="n">${c.n}</span><b>${c.t}</b><span>${c.d}</span></button>`}).join("");
+$("#sits").innerHTML=SIT.map(s=>`<button class="chip${s[0]=="s-souffler"?" calm":""}" data-id="${s[0]}">${esc(s[1])}</button>`).join("");
+
+const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
+const lk=id=>F[id]?`<button class="lk" data-id="${id}"><em>${esc(label(id))}</em>${esc(F[id].t)}</button>`:"";
+
+let stack=[];let filt="all";
+function viewCat(k){
+  const c=CATS[k];const ids=Object.values(F).filter(f=>f.cat==k).map(f=>f.id);
+  const ms=[...new Set(ids.flatMap(i=>F[i].m||[]))];
+  let h=`<p class="kicker">${ids.length} ${esc(c.u)}</p><h2 id="ptitle">${esc(c.t)}</h2><p class="one">${esc(c.d)}</p>`;
+  if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button class="chip" data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
+  const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
+  if(k=="gestes"){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
+  else h+=`<div class="cards">${shown.map(card).join("")}</div>`;
+  return{h,crumb:c.t};
+}
+function viewFiche(id){
+  const f=F[id];let h="";
+  if(f.sit){
+    h=`<p class="kicker">Situation</p><h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
+    h+=`<h4>${f.urgent?"Dans l'établissement":"Dans cet ordre"}</h4>`;
+    h+=`<div class="cards">${f.l.map((i,n)=>F[i]?`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`:"").join("")}</div>`;
+    if(f.urgent)h+=`<div class="warn" style="margin-top:20px"><b>En cas d'urgence</b><br>Danger immédiat : 144 (urgences sanitaires) ou 117 (police). Soutien 24 h sur 24 : 143 (La Main Tendue). Violence subie : 142 (aide aux victimes, 24 h sur 24, pas un numéro d'urgence).</div>`;
+    return{h,crumb:"Situation"};
+  }
+  const c=CATS[f.cat];
+  h=`<p class="kicker">${esc(c.t)}${f.no&&f.cat=="gestes"?" · geste "+f.no:""}${f.fam?" · "+esc(f.fam):""}</p><h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
+  if(f.m&&f.m.length)h+=`<p class="kicker" style="color:var(--muted);font-weight:500">${f.m.map(m=>MOM[m]).join(" · ")}</p>`;
+  if(f.q)h+=`<h4>Quand</h4><p style="margin:0">${esc(f.q)}</p>`;
+  if(f.steps)h+=`<h4>Pas à pas</h4><div class="cards" style="gap:6px">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${esc(s)}</span></div>`).join("")}</div>`;
+  if(f.tbl)h+=`<h4>En bref</h4><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if(f.how)h+=`<h4>${f.hl||(f.cat=="comprendre"?"Ce qu'on sait":"Comment")}</h4><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(f.avoid)h+=`<h4>Éviter</h4><p style="margin:0;text-decoration:line-through;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
+  if(f.say)h+=`<h4>${f.avoid?"Préférer":f.cat=="gestes"?"Exemple":"À dire"}</h4><p class="say">${f.cat=="gestes"&&!/\?|\.$/.test(f.say)?esc(f.say):"« "+esc(f.say)+" »"}</p>`;
+  if(f.v)h+=`<h4>Vigilance</h4><p style="margin:0">${esc(f.v)}</p>`;
+  if(f.l&&f.l.length)h+=`<h4>Voir aussi</h4><div class="links">${f.l.map(lk).join("")}</div>`;
+  h+=`<p class="src">Source : ${esc(f.src)}</p>`;
+  return{h,crumb:c.t};
+}
+function render(){
+  const top=stack[stack.length-1];
+  if(!top){$("#panel").classList.remove("on");$("#scrim").classList.remove("on");$("#panel").setAttribute("aria-hidden","true");return}
+  const v=top.cat?viewCat(top.cat):viewFiche(top.id);
+  $("#pbody").innerHTML=v.h;$("#crumb").textContent=v.crumb;
+  $("#back").style.visibility=stack.length>1?"visible":"hidden";
+  $("#panel").classList.add("on");$("#scrim").classList.add("on");$("#panel").setAttribute("aria-hidden","false");
+  $("#pbody").scrollTop=0;
+  const name=top.cat||top.id;if(location.hash.slice(1)!==name)history.replaceState(null,"","#"+name);
+}
+function open(o,reset){if(reset)stack=[];if(o.cat)filt="all";stack.push(o);render();setTimeout(()=>$("#back").style.visibility=="visible"?$("#back").focus():$("#close").focus(),60)}
+function close(){stack=[];render();history.replaceState(null,"",location.pathname+location.search)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-cat],[data-id],[data-f]");if(!b)return;
+  if(b.dataset.f){filt=b.dataset.f;render();return}
+  const inPanel=!!b.closest("#panel");
+  if(b.dataset.cat)open({cat:b.dataset.cat},true);
+  else if(F[b.dataset.id])open({id:b.dataset.id},!inPanel);
+});
+$("#back").onclick=()=>{stack.pop();render()};
+$("#close").onclick=close;$("#scrim").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&stack.length)close()});
+
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+$("#q").addEventListener("input",e=>{
+  const q=norm(e.target.value.trim());
+  if(q.length<2){$("#results").innerHTML="";return}
+  const hits=Object.values(F).filter(f=>norm([f.t,f.one,f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q)).slice(0,8);
+  $("#results").innerHTML=hits.length?`<div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="proto">Aucune fiche pour « ${esc(e.target.value)} ».</p>`;
+});
+
+function fromHash(){const h=location.hash.slice(1);if(CATS[h])open({cat:h},true);else if(F[h])open({id:h},true)}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);const top=stack[stack.length-1];if(h&&(!top||(top.cat||top.id)!==h))fromHash()});
+fromHash();
+}
+</script>
+</body>
+</html>
