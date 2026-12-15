@@ -39,7 +39,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10
     <input id="q" type="search" placeholder="Silence, refus, remplaçant, transition…" aria-label="Rechercher une fiche" autocomplete="off">
   </div>
   <div id="results" aria-live="polite"></div>
-  <p class="proto">Prototype du GT Gestion de classe : contenus repris des trois documents de travail, à valider.</p>
+  <p class="proto">Version de travail du GT Gestion de classe, reprise des trois documents de travail et à valider en groupe. Chaque fiche indique sa source ; les notes de veille indiquent aussi le niveau de preuve.</p>
 </div></header>
 
 <style>
@@ -96,7 +96,8 @@ footer small{display:block;margin-top:28px;opacity:.8;font-size:15px}
 .bar button{border:0;background:var(--soft);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;font-weight:500}
 .bar .crumb{flex:1;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .body{overflow-y:auto;padding:22px clamp(18px,4vw,30px) 40px;flex:1}
-.kicker{font-size:15px;color:var(--acc);font-weight:700;margin:0 0 4px}
+.meta{font-size:15px;color:var(--muted);margin:-4px 0 14px}
+.hint{font-size:16px;color:var(--muted);margin:10px 0 8px}
 .body h2{font-size:clamp(26px,4vw,32px);line-height:1.08;margin:0 0 12px}
 .one{font-size:20px;line-height:1.45;margin:0 0 18px}
 .body h3{font-size:16px;margin:24px 0 6px;color:var(--muted);font-weight:700}
@@ -346,6 +347,7 @@ F["s-souffler"].urgent=true;
 /* Rendering */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const count=k=>Object.values(F).filter(f=>f.cat==k&&(k!="veille"||f.id!="v-methode")).length;
 const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":CATS[f.cat].t;return c};
 $("#tiles").innerHTML=["postures","gestes","protocoles","formulations","differencier","comprendre"].map(k=>{const c=CATS[k];return`<button class="tile" data-cat="${k}"><span class="n">${c.n}</span><b>${c.t}</b><span>${c.d}</span></button>`}).join("");
 $("#sits").innerHTML=SIT.map(s=>`<button class="chip${s[0]=="s-souffler"?" calm":""}" data-id="${s[0]}">${esc(s[1])}</button>`).join("");
@@ -354,10 +356,13 @@ const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f
 const lk=id=>F[id]?`<button class="lk" data-id="${id}"><em>${esc(label(id))}</em>${esc(F[id].t)}</button>`:"";
 
 let stack=[];let filt="all";
+/* Exemples de gestes qui décrivent une action (pas une phrase à dire) : sans guillemets */
+const ACT=new Set(["g02","g04","g06","g08","g09","g10","g11","g12","g18","g24"]);
 function viewCat(k){
   const c=CATS[k];const ids=Object.values(F).filter(f=>f.cat==k).map(f=>f.id);
   const ms=[...new Set(ids.flatMap(i=>F[i].m||[]))];
-  let h=`<p class="kicker">${ids.length} ${esc(c.u)}</p><h2 id="ptitle">${esc(c.t)}</h2><p class="one">${esc(c.d)}</p>`;
+  const n=count(k);
+  let h=`<h2 id="ptitle">${esc(c.t)}</h2>${n>1?`<p class="meta">${n} ${esc(c.u)}</p>`:""}<p class="one">${esc(c.d)}</p>`;
   if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button class="chip" data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
   const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
   if(k=="gestes"){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
@@ -367,21 +372,21 @@ function viewCat(k){
 function viewFiche(id){
   const f=F[id];let h="";
   if(f.sit){
-    h=`<p class="kicker">Situation</p><h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
+    h=`<h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
     h+=`<h3>${f.urgent?"Dans l'établissement":"Dans cet ordre"}</h3>`;
     h+=`<div class="cards">${f.l.map((i,n)=>F[i]?`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`:"").join("")}</div>`;
     if(f.urgent)h+=`<div class="warn" style="margin-top:20px"><b>En cas d'urgence</b><br>Danger immédiat : 144 (urgences sanitaires) ou 117 (police). Soutien 24 h sur 24 : 143 (La Main Tendue). Violence subie : 142 (aide aux victimes, 24 h sur 24, pas un numéro d'urgence).</div>`;
     return{h,crumb:"Situation"};
   }
   const c=CATS[f.cat];
-  h=`<p class="kicker">${esc(c.t)}${f.no&&f.cat=="gestes"?" · geste "+f.no:""}${f.fam?" · "+esc(f.fam):""}</p><h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
-  if(f.m&&f.m.length)h+=`<p class="kicker" style="color:var(--muted);font-weight:500">${f.m.map(m=>MOM[m]).join(" · ")}</p>`;
+  const meta=[f.no&&f.cat=="gestes"?"Geste "+f.no:"",f.fam||"",...(f.m||[]).map(m=>MOM[m])].filter(Boolean);
+  h=`<h2 id="ptitle">${esc(f.t)}</h2>${meta.length?`<p class="meta">${esc(meta.join(" · "))}</p>`:""}<p class="one">${esc(f.one)}</p>`;
   if(f.q)h+=`<h3>Quand</h3><p style="margin:0">${esc(f.q)}</p>`;
   if(f.steps)h+=`<h3>Pas à pas</h3><div class="cards" style="gap:6px">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${esc(s)}</span></div>`).join("")}</div>`;
   if(f.tbl)h+=`<h3>En bref</h3><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   if(f.how)h+=`<h3>${f.hl||(f.cat=="comprendre"?"Ce qu'on sait":"Comment")}</h3><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   if(f.avoid)h+=`<h3>Éviter</h3><p style="margin:0;text-decoration:line-through;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
-  if(f.say)h+=`<h3>${f.avoid?"Préférer":f.cat=="gestes"?"Exemple":"À dire"}</h3><p class="say">${f.cat=="gestes"&&!/\?|\.$/.test(f.say)?esc(f.say):"« "+esc(f.say)+" »"}</p>`;
+  if(f.say){const act=ACT.has(f.id);h+=`<h3>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h3><p class="say">${act?esc(f.say):"« "+esc(f.say)+" »"}</p>`}
   if(f.pdf)h+=`<h3>Télécharger</h3><p style="margin:0"><a class="chip dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h3 class="ap">Aperçu</h3><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l'outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
   if(f.v)h+=`<h3>Vigilance</h3><p style="margin:0">${esc(f.v)}</p>`;
   if(f.l&&f.l.length)h+=`<h3>Voir aussi</h3><div class="links">${f.l.map(lk).join("")}</div>`;
@@ -419,8 +424,10 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 $("#q").addEventListener("input",e=>{
   const q=norm(e.target.value.trim());
   if(q.length<2){$("#results").innerHTML="";return}
-  const hits=Object.values(F).filter(f=>norm([f.t,f.one,f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q)).slice(0,8);
-  $("#results").innerHTML=hits.length?`<div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="proto">Aucune fiche pour « ${esc(e.target.value)} ».</p>`;
+  const all=Object.values(F).filter(f=>norm([f.t,f.one,f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q));
+  const hits=all.slice(0,8);
+  const msg=all.length>8?`${all.length} fiches trouvées, voici les 8 premières. Ajoutez un mot pour préciser.`:`${all.length} fiche${all.length>1?"s":""} trouvée${all.length>1?"s":""}.`;
+  $("#results").innerHTML=hits.length?`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="hint">Aucune fiche pour « ${esc(e.target.value)} ». Essayez un mot plus court, ou partez d'une situation :</p><div class="chips">${SIT.slice(0,4).map(s=>`<button class="chip" data-id="${s[0]}">${esc(s[1])}</button>`).join("")}</div>`;
 });
 
 function fromHash(){const h=location.hash.slice(1);if(CATS[h])open({cat:h},true);else if(F[h])open({id:h},true)}
