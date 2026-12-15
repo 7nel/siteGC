@@ -23,7 +23,7 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - La source unique est le dépôt **`7nel/siteGC`** (public), branche `main`. Le site est publié par GitHub Pages à l'adresse **https://7nel.github.io/siteGC/** ; chaque push sur `main` le met à jour.
 - **Section Veille** : la tâche planifiée « Veille mensuelle rigoureuse » (le 1er de chaque mois, 7 h 43, Europe/Zurich) clone le dépôt, ajoute la fiche `veille` du mois écoulé et ses références vérifiées dans `index.html`, puis commit et push sur `main`. Convention : la fiche la plus récente est ajoutée juste après `v-methode` (« le plus récent d'abord »). Seules les références entièrement vérifiées y figurent. Première note (novembre 2026, `v-2026-11`) faite le 15.12.2026, à partir des résumés seulement (éditeurs inaccessibles en lecture automatique ; résumés lus via Crossref et OpenAlex).
 - Avant de travailler en local : `git pull`, pour récupérer la fiche de veille du mois. Ne pas modifier ni supprimer les fiches `veille` existantes sans demande de Pauline.
-- L'**artifact Claude** « Posture et gestion de classe » (https://claude.ai/artifact/45oXbwUZogK1dpAoaN1thE) est une copie secondaire. Il n'est plus mis à jour automatiquement ; Claude Code peut le republier depuis le dépôt (page et `outils/*.pdf`) sur demande de Pauline, avec la version en ligne comme `base_version`.
+- L'**artifact Claude** « Posture et gestion de classe » (https://claude.ai/artifact/45oXbwUZogK1dpAoaN1thE) est une copie secondaire. Pauline a décidé le 15.12.2026 de ne plus le tenir à jour : ne pas le republier sans demande explicite. Dernière version publiée : 1797362910-36aa (commit ad948b3).
 
 ## Structure du code
 
