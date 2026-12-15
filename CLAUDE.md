@@ -42,7 +42,8 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Critique n° 3 (16.12.2026, 26/40) corrigée :
   - « Imprimer » devient « Imprimer le PDF » sur une page d'outil et ouvre le PDF.
   - « Besoin de souffler » : numéros d'urgence en tête, en liens `tel:`.
-  - Les 10 situations en ligne compacte sous la recherche (`#quick`), à la place des 4 raccourcis « Fréquent ».
+  - Sous la recherche, un bouton « J’ai une situation » (`#sitbtn`) descend à la section des situations (la ligne des 10 situations a été retirée à la demande de Pauline).
+  - Sommaire : les deux colonnes partagent une sous-grille (`grid-template-rows:subgrid`), si bien que « Pour commencer » et « Les pistes / Les 24 gestes » sont à la même hauteur ; la liste des pistes s’étend sur les deux derniers blocs (`#colA2{grid-row:span 3}`).
   - Navigation par vrais liens : les `button[data-id|data-cat]` sont convertis en `<a href="#…">` par `toLink()` (MutationObserver) ; clic simple intercepté, clic avec modificateur laissé au navigateur (nouvel onglet). Fil d'Ariane en `<nav>`. DOI cliquables dans les références.
   - Le geste visé par un lien est surligné brièvement (`.gx.hit`).
   - « Document cantonal » rangé dans Références (plus dans les outils, qui sont 19).
