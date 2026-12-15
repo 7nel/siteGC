@@ -1,0 +1,37 @@
+@page{size:A4;margin:23mm 23mm 22mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;line-height:1.45;color:#2B2925}
+.kicker{font-size:9pt;font-weight:700;color:#A9582F;letter-spacing:.06em;margin:0 0 4pt}
+h1{font-family:Georgia,serif;font-weight:400;color:#1F4A3D;font-size:23pt;line-height:1.15;margin:0 0 5pt}
+.lede{font-family:Georgia,serif;color:#6E675E;font-size:11pt;line-height:1.5;margin:0 0 9pt}
+h2{font-family:Georgia,serif;font-weight:400;color:#1F4A3D;font-size:14pt;margin:13pt 0 6pt;break-after:avoid}
+table{width:100%;border-collapse:collapse}
+table.meta{border-top:1.2pt solid #1F4A3D;border-bottom:1.2pt solid #1F4A3D}
+table.meta th{width:23%;text-align:left;color:#1F4A3D;font-weight:700;vertical-align:top;padding:3.5pt 8pt 3.5pt 0}
+table.meta td{padding:3.5pt 0;vertical-align:top}
+table.meta tr+tr th,table.meta tr+tr td{border-top:.5pt solid #d9d4cc}
+.statut{font-size:8.5pt;margin:6pt 0 0;color:#6E675E;font-style:italic}
+.statut b{color:#A9582F;font-style:normal;margin-right:4pt}
+table.grid{border-top:1.2pt solid #1F4A3D;border-bottom:1.2pt solid #1F4A3D}
+table.grid th{text-align:left;color:#1F4A3D;font-size:8.5pt;padding:4pt 8pt;border-bottom:1.2pt solid #1F4A3D}
+table.grid td{padding:4pt 8pt;vertical-align:top;border-top:.5pt solid #d9d4cc}
+table.grid td:first-child{font-weight:700}
+table.grid tr{break-inside:avoid}
+ol.keys{list-style:none;padding:0;margin:0}
+ol.keys li{display:flex;gap:12pt;margin:0 0 3pt}
+ol.keys li i{font-style:normal;font-family:Georgia,serif;color:#A9582F;font-size:13pt;min-width:12pt;line-height:1.1}
+.check h3{font-size:9.5pt;color:#1F4A3D;margin:9pt 0 2pt;break-after:avoid}
+.check ul{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:8pt;padding:2.5pt 0;border-bottom:.5pt dotted #cfc9bf;break-inside:avoid}
+.box{display:inline-block;width:9pt;height:9pt;border:.8pt solid #1F4A3D;border-radius:1.5pt;flex:none;margin-top:2pt}
+table.ao td.c{width:9%;text-align:center;font-weight:400;white-space:nowrap}
+table.ao td.c .box{margin-right:3pt;vertical-align:-1pt}
+table.ao td:first-child{font-weight:400}
+.line{border-bottom:.5pt dotted #9c958b;height:19pt}
+.bilan h3{font-size:9.5pt;color:#1F4A3D;margin:10pt 0 0}
+.src{font-size:8pt;color:#6E675E;margin-top:10pt}
+
+table.ao td{padding-top:3pt;padding-bottom:3pt}
+.check li{padding:1.8pt 0}
+.check h3{margin-top:7pt}
+.bilan .line{height:17pt}
