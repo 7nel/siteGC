@@ -127,11 +127,15 @@ th{font-size:13px;color:var(--muted)}
 @media(max-width:600px){.panel{width:100%}}
 .chip.dl{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .pdfnote{font-size:15px;color:var(--muted);margin:10px 0 0}
+.apercu{display:grid;gap:12px}
+.apercu a{display:block;border:1px solid var(--line);background:#fff}
+.apercu a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.apercu img{display:block;width:100%;height:auto}
 @media print{
 :root{color-scheme:light}
 body:has(.panel.on)>:not(.panel){display:none!important}
 .panel{position:static;transform:none;width:auto;height:auto;box-shadow:none;background:#fff;color:#000;display:block}
-.panel .bar,.chip.dl,.pdfnote{display:none}
+.panel .bar,.chip.dl,.pdfnote,.apercu,.ap{display:none}
 .body{overflow:visible;padding:0}
 .body h4{break-after:avoid}
 .tbl,.step,li{break-inside:avoid}
@@ -376,7 +380,7 @@ function viewFiche(id){
   if(f.how)h+=`<h4>${f.hl||(f.cat=="comprendre"?"Ce qu'on sait":"Comment")}</h4><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   if(f.avoid)h+=`<h4>Éviter</h4><p style="margin:0;text-decoration:line-through;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
   if(f.say)h+=`<h4>${f.avoid?"Préférer":f.cat=="gestes"?"Exemple":"À dire"}</h4><p class="say">${f.cat=="gestes"&&!/\?|\.$/.test(f.say)?esc(f.say):"« "+esc(f.say)+" »"}</p>`;
-  if(f.pdf)h+=`<h4>Télécharger</h4><p style="margin:0"><a class="chip dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p>`;
+  if(f.pdf)h+=`<h4>Télécharger</h4><p style="margin:0"><a class="chip dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h4 class="ap">Aperçu</h4><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l'outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
   if(f.v)h+=`<h4>Vigilance</h4><p style="margin:0">${esc(f.v)}</p>`;
   if(f.l&&f.l.length)h+=`<h4>Voir aussi</h4><div class="links">${f.l.map(lk).join("")}</div>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`;
