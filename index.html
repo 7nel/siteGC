@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede7);--muted:light-dark(#5d5750,#b3aca3);--line:light-dark(#d3cec6,#3a3530);--acc:light-dark(#c8371e,#f0715a);--soft:light-dark(#f6f3ee,#2a2622)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede7);--muted:light-dark(#5d5750,#b3aca3);--line:light-dark(#d3cec6,#3a3530);--acc:light-dark(#c8371e,#f0715a);--soft:light-dark(#f6f3ee,#2a2622);--calm:light-dark(#22646e,#7cc6c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -58,8 +58,8 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:500}
 .chip:hover{background:var(--ink);color:var(--bg)}
-.chip.calm{border-color:var(--acc);color:var(--acc)}
-.chip.calm:hover{background:var(--acc);color:#fff}
+.chip.calm{border-color:var(--calm);color:var(--calm)}
+.chip.calm:hover{background:var(--calm);color:var(--bg)}
 </style>
 <section class="band sit"><div class="wrap">
   <h2>J'ai une situation</h2>
@@ -106,7 +106,7 @@ footer small{display:block;margin-top:28px;opacity:.8;font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .lk{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left;font-size:16px}
 .lk:hover{border-color:var(--ink)}
-.lk em{display:block;font-style:normal;font-size:14px;color:var(--muted)}
+.lk em{display:block;font-style:normal;font-size:15px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .filters .chip{padding:6px 14px;font-size:16px}
 .filters .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
