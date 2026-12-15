@@ -44,11 +44,17 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 
 ## Références : zones floues connues (au 15.12.2026)
 
-- DOI vérifiés via Crossref le 15.12.2026.
-- Numéro de *Résonances* (nov. 2024) inconnu.
-- Sous-titre de la Fiche E (Schürch et al., 2024) tronqué.
+- Liste `refs` complétée le 15.12.2026 : toutes les sources datées citées dans les fiches y figurent, sauf celles ci-dessous. DOI vérifiés via Crossref ; ouvrages vérifiés par notices de bibliothèque ou d'éditeur.
+- *Résonances* (nov. 2024) : n° 3, p. 14–15 (notice r-libre TÉLUQ) ; volume ou année scolaire non vérifiés.
+- Fiche E (Schürch et al., 2024) : sous-titre tronqué et liste d'auteurs non revérifiés (edudoc.ch refuse les lectures automatiques ; à contrôler dans un navigateur).
+- CSPS (2018), cité dans `c-suisse` : absent de la liste. Probablement le dossier CSPS « Différenciation pédagogique et compensation des désavantages » (oct. 2018, mis à jour en déc. 2024, edudoc record 132786), auteurs non vérifiés.
+- Guide ontarien : non identifié avec certitude (« À l'écoute de chaque élève grâce à la différenciation pédagogique » ou « L'apprentissage pour tous », 2013). Absent de la liste ; à préciser d'après la source de la synthèse.
+- Rodet (`d-retro`) : auteur, année et titre inconnus ; ne figure pas dans la synthèse du GT. Absent de la liste.
+- Hessels & Hessels-Schlatter (2010) : ouvrage collectif cité en entier (Peter Lang, DOI 10.3726/978-3-0352-0000-3) ; la synthèse vise aussi le chap. 7 (Hessels-Schlatter, « Les jeux comme outils d'intervention métacognitive », p. 99 et suiv.). Le site de l'éditeur mentionne une 2e édition (2013).
+- Blaya et al. (2011) : Crossref date la mise en ligne de 2012 ; le numéro est celui de l'automne 2011. Les « cinq facteurs » et l'étiquette de « mauvais élève » (`c-etiquette`) n'ont pas été contrôlés dans le texte intégral.
+- Pelgrims (2019) : le « contrat implicite d'assistance » (`c-assist`) n'a pas été contrôlé dans le texte intégral.
 - Colvin (2004) figure dans la liste mais n'est cité nulle part.
-- Liste partielle : Bucheton et Soulé, Wubbels et Brekelmans, Rodet (sans année), Hessels (« à compléter »).
+- Typographie : les titres français de la liste ont une espace fine insécable avant `:` et `?` ; les titres anglais suivent l'usage anglais.
 
 ## GitHub
 
