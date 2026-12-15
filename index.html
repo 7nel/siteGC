@@ -38,7 +38,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
     <input id="q" type="search" placeholder="Silence, refus, remplaçant, transition…" aria-label="Rechercher une fiche" autocomplete="off">
   </div>
-  <div id="results"></div>
+  <div id="results" aria-live="polite"></div>
   <p class="proto">Prototype du GT Gestion de classe : contenus repris des trois documents de travail, à valider.</p>
 </div></header>
 
@@ -50,6 +50,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10
 .tile b{font-size:21px;line-height:1.2}
 .tile span{color:var(--muted);font-size:16px;line-height:1.45}
 </style>
+<main id="main">
 <section class="band" aria-label="Familles de fiches"><div class="wrap tiles" id="tiles"></div></section>
 
 <style>
@@ -65,6 +66,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px}
   <h2>J'ai une situation</h2>
   <div class="chips" id="sits"></div>
 </div></section>
+</main>
 
 <style>
 footer{background:var(--ink);color:var(--bg);padding-top:32px;padding-bottom:40px}
@@ -97,7 +99,7 @@ footer small{display:block;margin-top:28px;opacity:.8;font-size:15px}
 .kicker{font-size:15px;color:var(--acc);font-weight:700;margin:0 0 4px}
 .body h2{font-size:clamp(26px,4vw,32px);line-height:1.08;margin:0 0 12px}
 .one{font-size:20px;line-height:1.45;margin:0 0 18px}
-.body h4{font-size:16px;margin:24px 0 6px;color:var(--muted);font-weight:700}
+.body h3{font-size:16px;margin:24px 0 6px;color:var(--muted);font-weight:700}
 .body ol,.body ul{margin:0;padding-left:22px}
 .body li{margin:4px 0}
 .say{background:var(--soft);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;margin:0;font-size:18px}
@@ -137,12 +139,12 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .panel{position:static;transform:none;width:auto;height:auto;box-shadow:none;background:#fff;color:#000;display:block}
 .panel .bar,.chip.dl,.pdfnote,.apercu,.ap{display:none}
 .body{overflow:visible;padding:0}
-.body h4{break-after:avoid}
+.body h3{break-after:avoid}
 .tbl,.step,li{break-inside:avoid}
 }
 </style>
 <div class="scrim" id="scrim"></div>
-<aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+<aside class="panel" id="panel" inert role="dialog" aria-modal="true" aria-labelledby="ptitle">
   <div class="bar"><button id="back" aria-label="Retour">← Retour</button><span class="crumb" id="crumb"></span><button id="print" aria-label="Imprimer cette fiche ou l'enregistrer en PDF">Imprimer</button><button id="close" aria-label="Fermer">✕</button></div>
   <div class="body" id="pbody"></div>
 </aside>
@@ -366,7 +368,7 @@ function viewFiche(id){
   const f=F[id];let h="";
   if(f.sit){
     h=`<p class="kicker">Situation</p><h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
-    h+=`<h4>${f.urgent?"Dans l'établissement":"Dans cet ordre"}</h4>`;
+    h+=`<h3>${f.urgent?"Dans l'établissement":"Dans cet ordre"}</h3>`;
     h+=`<div class="cards">${f.l.map((i,n)=>F[i]?`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`:"").join("")}</div>`;
     if(f.urgent)h+=`<div class="warn" style="margin-top:20px"><b>En cas d'urgence</b><br>Danger immédiat : 144 (urgences sanitaires) ou 117 (police). Soutien 24 h sur 24 : 143 (La Main Tendue). Violence subie : 142 (aide aux victimes, 24 h sur 24, pas un numéro d'urgence).</div>`;
     return{h,crumb:"Situation"};
@@ -374,30 +376,33 @@ function viewFiche(id){
   const c=CATS[f.cat];
   h=`<p class="kicker">${esc(c.t)}${f.no&&f.cat=="gestes"?" · geste "+f.no:""}${f.fam?" · "+esc(f.fam):""}</p><h2 id="ptitle">${esc(f.t)}</h2><p class="one">${esc(f.one)}</p>`;
   if(f.m&&f.m.length)h+=`<p class="kicker" style="color:var(--muted);font-weight:500">${f.m.map(m=>MOM[m]).join(" · ")}</p>`;
-  if(f.q)h+=`<h4>Quand</h4><p style="margin:0">${esc(f.q)}</p>`;
-  if(f.steps)h+=`<h4>Pas à pas</h4><div class="cards" style="gap:6px">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${esc(s)}</span></div>`).join("")}</div>`;
-  if(f.tbl)h+=`<h4>En bref</h4><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  if(f.how)h+=`<h4>${f.hl||(f.cat=="comprendre"?"Ce qu'on sait":"Comment")}</h4><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  if(f.avoid)h+=`<h4>Éviter</h4><p style="margin:0;text-decoration:line-through;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
-  if(f.say)h+=`<h4>${f.avoid?"Préférer":f.cat=="gestes"?"Exemple":"À dire"}</h4><p class="say">${f.cat=="gestes"&&!/\?|\.$/.test(f.say)?esc(f.say):"« "+esc(f.say)+" »"}</p>`;
-  if(f.pdf)h+=`<h4>Télécharger</h4><p style="margin:0"><a class="chip dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h4 class="ap">Aperçu</h4><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l'outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
-  if(f.v)h+=`<h4>Vigilance</h4><p style="margin:0">${esc(f.v)}</p>`;
-  if(f.l&&f.l.length)h+=`<h4>Voir aussi</h4><div class="links">${f.l.map(lk).join("")}</div>`;
+  if(f.q)h+=`<h3>Quand</h3><p style="margin:0">${esc(f.q)}</p>`;
+  if(f.steps)h+=`<h3>Pas à pas</h3><div class="cards" style="gap:6px">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${esc(s)}</span></div>`).join("")}</div>`;
+  if(f.tbl)h+=`<h3>En bref</h3><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if(f.how)h+=`<h3>${f.hl||(f.cat=="comprendre"?"Ce qu'on sait":"Comment")}</h3><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(f.avoid)h+=`<h3>Éviter</h3><p style="margin:0;text-decoration:line-through;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
+  if(f.say)h+=`<h3>${f.avoid?"Préférer":f.cat=="gestes"?"Exemple":"À dire"}</h3><p class="say">${f.cat=="gestes"&&!/\?|\.$/.test(f.say)?esc(f.say):"« "+esc(f.say)+" »"}</p>`;
+  if(f.pdf)h+=`<h3>Télécharger</h3><p style="margin:0"><a class="chip dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h3 class="ap">Aperçu</h3><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l'outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
+  if(f.v)h+=`<h3>Vigilance</h3><p style="margin:0">${esc(f.v)}</p>`;
+  if(f.l&&f.l.length)h+=`<h3>Voir aussi</h3><div class="links">${f.l.map(lk).join("")}</div>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`;
   return{h,crumb:c.t};
 }
 function render(){
   const top=stack[stack.length-1];
-  if(!top){$("#panel").classList.remove("on");$("#scrim").classList.remove("on");$("#panel").setAttribute("aria-hidden","true");return}
+  if(!top){$("#panel").classList.remove("on");$("#scrim").classList.remove("on");setInert(false);return}
   const v=top.cat?viewCat(top.cat):viewFiche(top.id);
   $("#pbody").innerHTML=v.h;$("#crumb").textContent=v.crumb;
-  $("#back").style.visibility=stack.length>1?"visible":"hidden";
-  $("#panel").classList.add("on");$("#scrim").classList.add("on");$("#panel").setAttribute("aria-hidden","false");
+  $("#back").hidden=stack.length<2;
+  $("#panel").classList.add("on");$("#scrim").classList.add("on");setInert(true);
   $("#pbody").scrollTop=0;
   const name=top.cat||top.id;if(location.hash.slice(1)!==name)history.replaceState(null,"","#"+name);
 }
-function open(o,reset){if(reset)stack=[];if(o.cat)filt="all";stack.push(o);render();setTimeout(()=>$("#back").style.visibility=="visible"?$("#back").focus():$("#close").focus(),60)}
-function close(){stack=[];render();history.replaceState(null,"",location.pathname+location.search)}
+const bg=()=>document.querySelectorAll("body>header,body>main,body>footer");
+function setInert(on){$("#panel").inert=!on;bg().forEach(el=>el.inert=on)}
+let opener=null;
+function open(o,reset){if(!stack.length)opener=document.activeElement;if(reset)stack=[];if(o.cat)filt="all";stack.push(o);render();setTimeout(()=>(stack.length>1?$("#back"):$("#close")).focus(),60)}
+function close(){stack=[];render();history.replaceState(null,"",location.pathname+location.search);if(opener&&document.contains(opener)&&opener!==document.body)opener.focus();opener=null}
 
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-cat],[data-id],[data-f]");if(!b)return;
