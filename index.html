@@ -83,13 +83,17 @@ body.reading>header,body.reading>main,body.reading>footer{display:none}
 .body h1:focus{outline:none}
 .body h1{font:400 clamp(32px,5vw,46px)/1.1 var(--serif);color:var(--green);margin:0 0 8px;text-wrap:balance}
 .meta{font-size:15px;color:var(--muted);margin:0 0 14px}
-.one{font:20px/1.5 var(--serif);color:var(--muted);margin:0 0 6px}
+.one{font:21px/1.45 var(--serif);color:var(--ink);margin:0 0 8px;max-width:60ch}
+h1+.one{margin-top:10px}
 .body h2{font:400 21px/1.25 var(--serif);color:var(--green);margin:28px 0 8px}
 .body ol,.body ul{margin:0;padding-left:22px}
 .body li{margin:5px 0}
 .body li::marker{color:var(--rust)}
 .say{background:var(--tint);border-radius:3px;padding:14px 18px;margin:0;font:19px/1.5 var(--serif)}
-.warn{background:var(--warm);border-radius:3px;padding:14px 18px}
+.warn{background:var(--warm);border-radius:3px;padding:14px 18px;margin:22px 0 0}
+.warn>b:first-child{color:var(--rust);margin-right:8px}
+.warn.st{margin:6px 0 20px}
+li b,.step b{font-weight:700;color:var(--ink)}
 .src{font-size:15px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));column-gap:24px;border-top:1px solid var(--rule)}
 .lk{display:block;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 0;min-height:44px;cursor:pointer;text-align:left;font-size:17px;color:var(--green)}
@@ -262,7 +266,7 @@ const CATS={
  cadre:{t:"Le cadre suisse",u:"mesures et soutien",d:"Du plus léger au plus lourd : flexibilité, aménagements, mesures renforcées, et les trois niveaux de soutien."},
  veille:{t:"Veille",u:"notes mensuelles",td:"Une note par mois : publications récentes, niveau de preuve, zones floues.",d:"Ce qui paraît chaque mois sur la relation enseignant-élève, le soutien à l’autonomie et la gestion de classe au secondaire. Chaque note indique le niveau de preuve et ses limites."},
  references:{t:"Références",u:"sources",d:"Les sources vérifiées des fiches ajoutées."},
- pistes:{t:"Le dispositif du GT",u:"pistes du GT",d:"La posture de leader et les 9 pistes proposées par le GT Gestion de classe."},
+ pistes:{t:"Posture de leader",u:"pistes du GT",d:"La posture de leader et les 9 pistes proposées par le GT Gestion de classe."},
  outils:{t:"Outils à imprimer",u:"fiches à remplir",td:"Canevas, grilles et fiches à remplir, avec aperçu et PDF.",d:"Les outils du dispositif. Chaque outil est en PDF, avec son statut (projet ou proposition) en haut de la fiche. Le tableau des besoins particuliers (8.A) n’est volontairement pas sur ce site : il contient des données d’élèves."}
 };
 const MOM={av:"Avant",pe:"Pendant",ec:"Face aux écarts",ap:"Après"};
@@ -479,6 +483,7 @@ const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}<
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${+f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
+const emph=x=>{const m=String(x).match(/^([^:;.«»()]{3,70}?)\u202f?:\s([\s\S]+)$/);return m?`<b>${esc(m[1])}</b>\u202f: ${esc(m[2])}`:esc(x)};
 const lk=id=>F[id]?`<button class="lk" data-id="${id}"><em>${esc(label(id))}</em>${esc(F[id].t)}</button>`:"";
 
 let stack=[];let filt="all";
@@ -491,7 +496,7 @@ function viewCat(k){
   let h=`<h1 id="ptitle">${esc(c.t)}</h1>${n>1?`<p class="meta">${n} ${esc(c.u)}</p>`:""}<p class="one">${esc(c.d)}</p>`;
   if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
   const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
-  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=ids.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p><p class="say">${act?esc(f.say):"« "+esc(f.say)+" »"}</p>`:""}${f.v?`<p class="gv"><b>Vigilance :</b> ${esc(f.v)}</p>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
+  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=ids.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p><p class="say">${act?esc(f.say):"« "+esc(f.say)+" »"}</p>`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
   if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p>`;return{h,crumb:c.t}}
   if(k=="gestes"&&!c.fam){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
   else h+=`<div class="cards">${shown.map(card).join("")}</div>`;
@@ -502,9 +507,9 @@ const tcell=(h,x)=>h=="Geste"&&/^\d+$/.test(x)&&F[gid(x)]?`<button class="tg" da
 
 const COND=[["Sécurité","Faire face à des comportements-défis sans se sentir visé ; parler de ses difficultés sans être jugé","Sécurité psychologique (Edmondson, 1999), concept d’équipe transposé à l’enseignant"],["Compétence","Dans sa matière et dans la conduite de la classe","Théorie de l’autodétermination (Ryan & Deci, 2000) ; sentiment d’efficacité personnelle (Bandura, 1997)"],["Autonomie","Dans sa démarche et dans ses choix","Théorie de l’autodétermination (Ryan & Deci, 2000)"],["Appartenance","Relié à ses élèves comme à ses collègues","Théorie de l’autodétermination (Ryan & Deci, 2000)"]];
 function viewPiste(f){
-  if(f.depart){let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Le dispositif du GT</p><p class="lead">${esc(f.one)}</p><p>Être leader ne signifie pas tout contrôler : c’est être responsable du cadre, de la direction donnée au groupe et des conditions dans lesquelles chacun peut travailler.</p><h2>Une base personnelle solide</h2><p>Une posture solide repose sur une base personnelle solide. Un enseignant a besoin de se sentir :</p><div class="conds">${COND.map(c=>`<div class="cond"><b>${c[0]}</b><span>${esc(c[1])}</span><small>${esc(c[2])}</small></div>`).join("")}</div><h2>Les 9 pistes</h2><div class="cards">${PISTES.map(p=>`<button class="card" data-id="pi${p.n}"><b><span class="no">${p.n}</span>${esc(p.t)}</b><span>${esc(p.one)}</span></button>`).join("")}</div><p class="src">Source : ${esc(f.src)}</p>`;return{h,crumb:"Le dispositif du GT"}}
+  if(f.depart){let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Posture de leader</p><p class="one">${esc(f.one)}</p><p>Être leader ne signifie pas tout contrôler : c’est être responsable du cadre, de la direction donnée au groupe et des conditions dans lesquelles chacun peut travailler.</p><h2>Une base personnelle solide</h2><p>Une posture solide repose sur une base personnelle solide. Un enseignant a besoin de se sentir :</p><div class="conds">${COND.map(c=>`<div class="cond"><b>${c[0]}</b><span>${esc(c[1])}</span><small>${esc(c[2])}</small></div>`).join("")}</div><h2>Les 9 pistes</h2><div class="cards">${PISTES.map(p=>`<button class="card" data-id="pi${p.n}"><b><span class="no">${p.n}</span>${esc(p.t)}</b><span>${esc(p.one)}</span></button>`).join("")}</div><p class="src">Source : ${esc(f.src)}</p>`;return{h,crumb:"Posture de leader"}}
   const i=PISTES.findIndex(p=>p.n==f.n),pv=PISTES[i-1],nx=PISTES[i+1];
-  let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Piste ${f.n}</p><p class="status"><b>Statut</b>${esc(f.st)}</p>`;
+  let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Piste ${f.n}</p><p class="one">${esc(f.one)}</p><div class="warn st"><b>Statut</b>${esc(f.st)}</div>`;
   h+=`<p class="lead">${esc(f.idee)}</p>`;
   h+=`<h2>Ce qu’elle apporte</h2><p class="say">${esc(f.apporte)}</p>`;
   if(f.limite)h+=`<h2>Limite</h2><p style="margin:0">${esc(f.limite)}</p>`;
@@ -518,7 +523,7 @@ function viewPiste(f){
   if(voir.length)h+=`<h2>Voir aussi</h2><div class="links">${voir.map(k=>CATS[k]?`<button class="lk" data-cat="${k}"><em>Famille</em>${esc(CATS[k].t)}</button>`:lk(k)).join("")}</div>`;
   h+=`<nav class="pn" aria-label="Autres pistes">${pv?`<button class="lk" data-id="pi${pv.n}"><em>Piste précédente</em>${pv.n}. ${esc(pv.t)}</button>`:`<button class="lk" data-id="pi0"><em>Avant les pistes</em>Notre point de départ</button>`}${nx?`<button class="lk nx" data-id="pi${nx.n}"><em>Piste suivante</em>${nx.n}. ${esc(nx.t)}</button>`:""}</nav>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`;
-  return{h,crumb:"Le dispositif du GT"};
+  return{h,crumb:"Posture de leader"};
 }
 function viewFiche(id){
   const f=F[id];let h="";
@@ -534,13 +539,13 @@ function viewFiche(id){
   const meta=[f.no&&f.cat=="gestes"?"Geste "+(+f.no):"",f.fam||"",...(f.m||[]).map(m=>MOM[m])].filter(Boolean);
   h=`<h1 id="ptitle">${esc(f.t)}</h1>${meta.length?`<p class="meta">${esc(meta.join(" · "))}</p>`:""}<p class="one">${esc(f.one)}</p>`;
   if(f.q)h+=`<h2>Quand</h2><p style="margin:0">${esc(f.q)}</p>`;
-  if(f.steps)h+=`<h2>Pas à pas</h2><div class="steps">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${esc(s)}</span></div>`).join("")}</div>`;
+  if(f.steps)h+=`<h2>${f.cat=="protocoles"?"Pas à pas":f.cat=="reperes"?"Semaine par semaine":"Les dix attitudes"}</h2><div class="steps">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${emph(s)}</span></div>`).join("")}</div>`;
   if(f.tbl)h+=`<h2>En bref</h2><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map((x,j)=>`<td>${tcell(f.tbl[0][j],x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  if(f.how)h+=`<h2>${f.hl||(f.cat=="comprendre"?"Ce qu’on sait":"Comment")}</h2><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(f.how)h+=`<h2>${f.hl||(f.cat=="comprendre"?"Ce qu’on sait":"Comment")}</h2><ul>${f.how.map(x=>`<li>${emph(x)}</li>`).join("")}</ul>`;
   if(f.avoid)h+=`<h2>Éviter</h2><p style="margin:0;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
   if(f.say){const act=ACT.has(f.id);h+=`<h2>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h2><p class="say">${act?esc(f.say):"« "+esc(f.say)+" »"}</p>`}
   if(f.pdf)h+=`<h2>Télécharger</h2><p style="margin:0"><a class="dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h2 class="ap">Aperçu</h2><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l’outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
-  if(f.v)h+=`<h2>Vigilance</h2><p style="margin:0">${esc(f.v)}</p>`;
+  if(f.v)h+=`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`;
   if(f.l&&f.l.length)h+=`<h2>Voir aussi</h2><div class="links">${f.l.map(lk).join("")}</div>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`;
   return{h,crumb:c.t};
