@@ -2,7 +2,7 @@
 
 Boîte à outils sur la posture enseignante et la gestion de classe au secondaire I, préparée pour le **groupe de travail (GT) « Gestion de classe »** d'un Cycle d'orientation (CO, 9e–11e HarmoS, Valais). Le sous-groupe « posture de leader » y traite le leadership **en classe** (face aux élèves), pas auprès des collègues.
 
-Le site tient dans un seul fichier, `index.html` (HTML, CSS et JS sans framework ni étape de build). Il présente des fiches courtes (postures, gestes professionnels, protocoles, formulations, différenciation, repères pour comprendre les élèves), des raccourcis par situation, une section **Références** en APA 7 et une section **Veille**.
+Le site tient dans `index.html` (HTML, CSS et JS sans framework ni étape de build), plus les PDF des outils dans `outils/`, découpés dans le dossier des pistes (version du 14.12.2026). Il présente des fiches courtes (postures, gestes professionnels, protocoles, formulations, différenciation, repères pour comprendre les élèves), des raccourcis par situation, une section **Références** en APA 7 et une section **Veille**.
 
 ## Où vit le site
 

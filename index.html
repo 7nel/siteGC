@@ -78,7 +78,7 @@ footer small{display:block;margin-top:28px;opacity:.65;font-size:13px}
 <footer class="band"><div class="wrap">
   <div class="cols">
     <div><h3>Le dispositif</h3><p>Les 9 pistes du GT : idée, appuis, outils, statut. Pour le GT et la direction.</p><button class="chip" data-cat="pistes">Voir les 9 pistes</button></div>
-    <div><h3>Outils à imprimer</h3><p>Canevas, grilles et fiches à remplir. Les PDF seront ajoutés après validation.</p><button class="chip" data-cat="outils">Voir les outils</button></div>
+    <div><h3>Outils à imprimer</h3><p>Canevas, grilles et fiches à remplir, en PDF à télécharger ou à imprimer.</p><button class="chip" data-cat="outils">Voir les outils</button></div>
     <div><h3>Veille</h3><p>Une note par mois : nouvelles publications, niveau de preuve, zones floues.</p><button class="chip" data-cat="veille">Voir la veille</button></div>
     <div><h3>Références</h3><p>Les sources citées dans les fiches, en APA.</p><button class="chip" data-id="refs">Voir les références</button></div>
   </div>
@@ -125,10 +125,21 @@ td,th{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;
 th{font-size:13px;color:var(--muted)}
 #results .cards{margin-top:10px;max-width:640px}
 @media(max-width:600px){.panel{width:100%}}
+.chip.dl{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.pdfnote{font-size:15px;color:var(--muted);margin:10px 0 0}
+@media print{
+:root{color-scheme:light}
+body:has(.panel.on)>:not(.panel){display:none!important}
+.panel{position:static;transform:none;width:auto;height:auto;box-shadow:none;background:#fff;color:#000;display:block}
+.panel .bar,.chip.dl,.pdfnote{display:none}
+.body{overflow:visible;padding:0}
+.body h4{break-after:avoid}
+.tbl,.step,li{break-inside:avoid}
+}
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ptitle">
-  <div class="bar"><button id="back" aria-label="Retour">← Retour</button><span class="crumb" id="crumb"></span><button id="close" aria-label="Fermer">✕</button></div>
+  <div class="bar"><button id="back" aria-label="Retour">← Retour</button><span class="crumb" id="crumb"></span><button id="print" aria-label="Imprimer cette fiche ou l'enregistrer en PDF">Imprimer</button><button id="close" aria-label="Fermer">✕</button></div>
   <div class="body" id="pbody"></div>
 </aside>
 
@@ -144,7 +155,7 @@ const CATS={
  veille:{t:"Veille",u:"notes mensuelles",d:"Ce qui paraît chaque mois sur la relation enseignant-élève, le soutien à l'autonomie et la gestion de classe au secondaire. Chaque note indique le niveau de preuve et ses limites."},
  references:{t:"Références",u:"sources",d:"Les sources vérifiées des fiches ajoutées."},
  pistes:{t:"Le dispositif",u:"pistes du GT",d:"Les 9 pistes proposées par le GT Gestion de classe."},
- outils:{t:"Outils à imprimer",u:"fiches à remplir",d:"Les outils du dispositif. Les fiches à remplir restent sur papier ou en Word ; les PDF seront ajoutés après validation. Le tableau des besoins particuliers (8.A) n'est volontairement pas sur ce site : il contient des données d'élèves."}
+ outils:{t:"Outils à imprimer",u:"fiches à remplir",d:"Les outils du dispositif. Dix outils sont en PDF (version du dossier des pistes du 14 décembre 2026, statut indiqué sur chaque fiche) ; 9.A, 9.B et l'auto-observation suivront. Le tableau des besoins particuliers (8.A) n'est volontairement pas sur ce site : il contient des données d'élèves."}
 };
 const MOM={av:"Avant",pe:"Pendant",ec:"Face aux écarts",ap:"Après"};
 const F={};
@@ -281,6 +292,7 @@ add("veille","v-methode",{t:"Comment lire la veille",one:"Une note par mois, pub
 ].forEach(([n,t,one,l,st])=>add("pistes","pi"+n,{no:n,t:"Piste "+n+" · "+t,one,v:"Statut : "+st+".",l,m:[],src:D}));
 
 /* Outils */
+const PDF={"1A":["1a-postures-en-bref.pdf",1],"1B":["1b-fiche-detaillee-postures.pdf",3],"2A":["2a-observation-mode-emploi-charte.pdf",2],"2C":["2c-grille-observation.pdf",1],"3A":["3a-cadre-mentorat.pdf",1],"3D":["3d-canevas-rencontre.pdf",1],"4A":["4a-canevas-fonctionnement-classe.pdf",3],"4B":["4b-fiche-remplacant.pdf",1],"6A":["6a-grille-analyse.pdf",2],"7C":["7c-reperes-orientation.pdf",1]};
 [["1A","1.A Les postures en bref","Une page : trois modèles et cinq clés communes.","1"],
  ["1B","1.B Fiche détaillée sur les postures","Les six postures, profils et styles en détail.","1"],
  ["2A","2.A Observation : mode d'emploi et charte","Les étapes d'une visite et sept règles (volontariat, aucune évaluation…).","2"],
@@ -294,7 +306,7 @@ add("veille","v-methode",{t:"Comment lire la veille",one:"Une note par mois, pub
  ["9A","9.A La différenciation en bref","4 objets, 3 niveaux, 3 moments.","9"],
  ["9B","9.B Checklist de séquence","Avant, expliciter, pendant, après.","9"],
  ["AO","Auto-observation sur 10 minutes","10 items cotés 0-1-2. La cotation est réservée à l'auto-observation, jamais lors d'une visite.",null]
-].forEach(([k,t,one,p])=>add("outils","o-"+k,{t,one,v:"À imprimer : PDF à ajouter après validation.",l:p?["pi"+p]:["o-2C"],m:[],src:p?D+", piste "+p:R+" §6"}));
+].forEach(([k,t,one,p])=>{const pdf=PDF[k];add("outils","o-"+k,{t,one,pdf,v:pdf?undefined:"PDF à ajouter après validation.",l:p?["pi"+p]:["o-2C"],m:[],src:p?D+", piste "+p:R+" §6"})});
 
 add("outils","o-canton",{t:"Document cantonal « Comportement-défi »",one:"Fiches du Service de l'enseignement du Valais pour prévenir, encadrer et gérer les comportements-défis. Document en préparation : lien à ajouter dès sa diffusion.",hl:"Ce qu'on y trouvera",how:["Comportements qui persistent malgré la prévention en classe","Sanctions éducatives","Crise d'un élève","Rencontre avec les parents","Ressources et démarches cantonales"],v:"Ce site n'en reprend pas le contenu : il y renvoie, pour ne pas créer de doublon.",l:["pr-gradue","pr-conflit","g24"],m:[],src:"Service de l'enseignement du canton du Valais (version de travail, non diffusée)"});
 
@@ -354,6 +366,7 @@ function viewFiche(id){
   if(f.how)h+=`<h4>${f.hl||(f.cat=="comprendre"?"Ce qu'on sait":"Comment")}</h4><ul>${f.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   if(f.avoid)h+=`<h4>Éviter</h4><p style="margin:0;text-decoration:line-through;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
   if(f.say)h+=`<h4>${f.avoid?"Préférer":f.cat=="gestes"?"Exemple":"À dire"}</h4><p class="say">${f.cat=="gestes"&&!/\?|\.$/.test(f.say)?esc(f.say):"« "+esc(f.say)+" »"}</p>`;
+  if(f.pdf)h+=`<h4>Télécharger</h4><p style="margin:0"><a class="chip dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">Version du dossier des pistes du 14 décembre 2026. Le statut (projet ou proposition) figure en haut du PDF.</p>`;
   if(f.v)h+=`<h4>Vigilance</h4><p style="margin:0">${esc(f.v)}</p>`;
   if(f.l&&f.l.length)h+=`<h4>Voir aussi</h4><div class="links">${f.l.map(lk).join("")}</div>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`;
@@ -380,7 +393,7 @@ document.addEventListener("click",e=>{
   else if(F[b.dataset.id])open({id:b.dataset.id},!inPanel);
 });
 $("#back").onclick=()=>{stack.pop();render()};
-$("#close").onclick=close;$("#scrim").onclick=close;
+$("#close").onclick=close;$("#print").onclick=()=>window.print();$("#scrim").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&stack.length)close()});
 
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();

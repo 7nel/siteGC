@@ -23,12 +23,15 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - La version partagée avec le GT est l'**artifact Claude** « Posture et gestion de classe » (https://claude.ai/artifact/45oXbwUZogK1dpAoaN1thE). Ce dossier est une copie de travail. Au 15.12.2026, l'artifact n'est visible que par Pauline : le partage avec le GT se règle dans claude.ai, pas depuis Claude Code.
 - Claude Code a accès aux outils d'artifacts depuis le terminal (vérifié le 15.12.2026) : la récupération et la republication peuvent se faire d'ici, toujours avec la version en ligne comme `base_version`, et seulement sur demande de Pauline.
 - **Section Veille** : une tâche planifiée publie le 1er de chaque mois (dès le 1.1.2027) une fiche `veille` **directement dans l'artifact**, pas dans ce dépôt. Convention : la fiche la plus récente est ajoutée juste après `v-methode` (« le plus récent d'abord »). Seules les références entièrement vérifiées y figurent.
+- L'artifact doit maintenant être publié avec ses fichiers (`index.html` et `outils/*.pdf`), pas seulement la page.
 - Conséquence : avant toute republication de ce fichier sur l'artifact, récupérer la version en ligne et fusionner, pour ne pas effacer une note de veille. Ne pas modifier ni supprimer les fiches `veille` existantes sans demande de Pauline.
 - Après chaque resynchronisation, noter dans le README la version de l'artifact et la date.
 
 ## Structure du code
 
-- Un seul fichier `index.html`. Les fiches sont déclarées par des appels `add(famille, id, {...})` dans le script (`t` titre, `one` résumé, `how` points, `l` liens vers d'autres fiches, `src` source). Thème clair et sombre suivant le système (`light-dark()`).
+- `index.html` contient tout le site. Les fiches sont déclarées par des appels `add(famille, id, {...})` dans le script (`t` titre, `one` résumé, `how` points, `l` liens vers d'autres fiches, `src` source). Thème clair et sombre suivant le système (`light-dark()`).
+- `outils/*.pdf` : un PDF par outil, découpé sans retouche dans `Dossier_des_pistes.pdf` (version 4, 14.12.2026, dossier GT de Pauline). Pages : 1.A p. 7 ; 1.B p. 8–10 ; 2.A p. 11–12 ; 2.C p. 14 ; 3.A p. 15 ; 3.D p. 18 ; 4.A p. 19–21 ; 4.B p. 22 ; 6.A p. 23–24 ; 7.C p. 27. La table `PDF` du script fait le lien (nom de fichier, nombre de pages). Si le dossier change, redécouper les pages et mettre à jour cette table. Pas encore de PDF pour 9.A, 9.B et l'auto-observation (absents du dossier). Aucun nom d'élève ni de collègue dans ces PDF (vérifié le 15.12.2026) ; le tableau 8.A reste hors du site.
+- Bouton « Imprimer » dans le panneau : `window.print()` avec une feuille `@media print` qui n'imprime que la fiche ouverte, en clair.
 - Modifier de façon ciblée (Edit), ne pas réécrire le fichier.
 - Après modification : vérifier avec `open index.html`, en clair et en sombre, à large et à étroite largeur, et contrôler qu'aucun lien interne (`l: [...]`) ne pointe vers un id inexistant.
 
