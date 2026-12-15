@@ -9,6 +9,8 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Ce n'est pas un outil de la suite PL : pas de préfixe `PL-`.
 - Dossier local : `~/Sites/siteGC` (renommé le 15.12.2026, anciennement `PL-GC`). Dépôt GitHub : `7nel/siteGC`, même nom et même casse que le dossier (GitHub Pages distingue majuscules et minuscules).
 
+- `PRODUCT.md` (public, objectifs, principes) et `DESIGN.md` (style visuel, « le classeur de salle des maîtres ») décrivent le site pour les retouches et les critiques Impeccable (15.12.2026). Les tenir à jour quand le public ou le style change. Le fichier `.impeccable/design.json` est généré et n'est pas suivi par git.
+
 ## Exigences (règles du projet)
 
 - **Rigueur absolue** : c'est un travail professionnel, partagé avec des collègues.
