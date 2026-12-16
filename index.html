@@ -31,7 +31,9 @@ h1{font:400 clamp(32px,3.8vw,44px)/1.1 var(--serif);color:#fff;margin:0 0 8px;le
 .lede{font-family:var(--serif);font-size:18px;line-height:1.5;color:#d6e2dc;margin:0;max-width:58ch}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:16px 56px;align-items:start}
 .finder{padding-top:clamp(4px,1.2vw,14px)}
-@media(max-width:860px){.head{grid-template-columns:1fr}.finder{padding-top:0;max-width:440px}}
+/* Recherche toujours à côté du titre ; sous 860 px, les résultats passent sous les deux */
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr) minmax(160px,40%);gap:0 16px;align-items:center}.head h1{margin:0}.finder{display:contents}.search{grid-column:2;grid-row:1}#results{grid-column:1/-1}}
+@media(max-width:520px){.head h1{font-size:clamp(22px,6.4vw,30px)}.search input{padding-left:34px;padding-right:8px}.search svg{left:11px}}
 .search{position:relative}
 .search input{width:100%;font:inherit;font-size:16px;padding:10px 14px 10px 40px;border:1px solid light-dark(transparent,#8fb5a6);border-radius:3px;background:var(--paper);color:var(--ink);min-height:46px}
 .search input::placeholder{color:var(--muted)}
@@ -706,6 +708,8 @@ bg.addEventListener("click",()=>{const o=!mb.classList.contains("open");close();
 document.addEventListener("click",e=>{if(!e.target.closest(".menubar"))close()});
 document.addEventListener("keydown",e=>{if(e.key!="Escape")return;const b=nav.querySelector(".en-b[aria-expanded=true]")||(mb.classList.contains("open")&&bg);if(b){close();b.focus()}});
 })();
+// Texte d’exemple raccourci quand la recherche est étroite
+(()=>{const q=$("#q"),long=q.placeholder,mq=matchMedia("(max-width:860px)"),f=()=>q.placeholder=mq.matches?"Rechercher":long;mq.addEventListener("change",f);f()})();
 new MutationObserver(()=>toLink(document.body)).observe(document.body,{childList:true,subtree:true});toLink(document.body);
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,50)};
 const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
