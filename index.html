@@ -564,7 +564,7 @@ $("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data
 const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}</button></li>`;
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
-const toSits=e=>{e.preventDefault();$("#q").value="";$("#results").innerHTML="";const h=$("#sit-t");h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});h.tabIndex=-1;h.focus({preventScroll:true})};
+const toSits=e=>{e.preventDefault();if(document.body.classList.contains("reading")){goHome();return setTimeout(()=>toSits({preventDefault(){}}),60)}$("#q").value="";$("#results").innerHTML="";const h=$("#sit-t");h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});h.tabIndex=-1;h.focus({preventScroll:true})};
 document.addEventListener("click",e=>{if(e.target.closest(".allsit"))toSits(e)});
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${+f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
@@ -617,8 +617,12 @@ function viewFiche(id){
     h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="one">${esc(f.one)}</p>`;
     const tel=(n,l)=>`<li><a class="tel" href="tel:${n}"><span class="tn">${n}</span><span>${l}</span></a></li>`;
     if(f.urgent)h+=`<div class="urg"><h2>En cas d’urgence</h2><ul class="tels">${tel("144","Urgences sanitaires, danger immédiat")}${tel("117","Police")}${tel("143","La Main Tendue, écoute 24 h sur 24")}${tel("142","Aide aux victimes de violence, 24 h sur 24 (pas un numéro d’urgence)")}</ul></div>`;
-    h+=`<h2>${f.urgent?"Dans l’établissement":"Dans cet ordre"}</h2>`;
+    const pr=!f.urgent&&f.l.map(i=>F[i]).find(x=>x&&x.cat=="protocoles"&&x.steps);
+    if(pr)h+=`<h2>Pas à pas : ${esc(pr.t)}</h2><div class="steps">${pr.steps.map((x,i)=>`<div class="step"><i>${i+1}</i><span>${emph(x)}</span></div>`).join("")}</div>`;
+    h+=`<h2>${f.urgent?"Dans l’établissement":pr?"Les fiches, dans l’ordre":"Dans cet ordre"}</h2>`;
     h+=`<div class="cards">${f.l.map((i,n)=>F[i]?`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`:"").join("")}</div>`;
+    const ss=SIT.filter(x=>x[0]!="s-souffler"),si=ss.findIndex(x=>x[0]==f.id),nx=si>=0?ss[(si+1)%ss.length]:null;
+    if(nx)h+=`<nav class="pn" aria-label="Autres situations"><a class="lk allsit" href="#sit-t"><em>Retour</em>Toutes les situations</a><button class="lk nx" data-id="${nx[0]}"><em>Situation suivante</em>${esc(nx[1])}</button></nav>`;
     return{h,crumb:"Situation"};
   }
   const c=CATS[f.cat];
