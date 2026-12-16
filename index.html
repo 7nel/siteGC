@@ -263,15 +263,6 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .menubar[data-m=burger] .en-l{flex-wrap:wrap}
 .menubar[data-m=burger] .en-l{gap:0 18px}
 .menubar[data-m=burger] .en-l a{padding:0}
-.mobsit{display:none}
-@media(max-width:860px){
-.mobsit{display:block;margin-top:14px}
-.ms-t{margin:0 0 4px;font-size:15px;font-weight:700;color:#d6e2dc}
-.mobsit ul{list-style:none;margin:0;padding:0;border-top:1px solid rgb(255 255 255/.3)}
-.mobsit li a{display:flex;align-items:center;min-height:44px;color:#fff;font-size:17px;text-decoration:none;border-bottom:1px solid rgb(255 255 255/.3)}
-.mobsit li a::after{content:"→";margin-left:auto;color:#d6e2dc}
-.ms-all{margin:6px 0 0}
-.ms-all a{display:inline-block;padding:10px 0;color:#fff;text-decoration:underline;text-underline-offset:3px}
 }
 </style>
 </head>
@@ -286,7 +277,6 @@ body:has(.panel.on)>:not(.panel){display:none!important}
     <input id="q" type="search" placeholder="Silence, refus, remplaçant…" aria-label="Rechercher une fiche" autocomplete="off">
   </div>
   <div id="results"></div>
-  <div class="mobsit"><p class="ms-t">Situations fréquentes</p><ul><li><button data-id="s-debut">Démarrer le cours</button></li><li><button data-id="s-silence">Obtenir le silence</button></li><li><button data-id="s-lancer">Lancer une activité</button></li><li><button data-id="s-bavard">Bavardage</button></li><li><button data-id="s-refus">Refus de travail</button></li><li><button data-id="s-conflit">Conflit</button></li></ul><p class="ms-all"><a href="#sit-t" class="allsit">Toutes les situations</a></p></div>
   </div>
 </div>
 <div class="menubar" data-m="full"><div class="wrap">
@@ -722,7 +712,6 @@ const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLo
 const STOP=/^(eleve|class|cours|ensei|prof|des|les|une|pour|avec|qui|que|pas|est|son|ses|aux|dans|sur)/;
 const words=q=>q.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.test(w)).map(w=>w.slice(0,Math.min(w.length,6)));
 const reW=w=>new RegExp("(^|[^a-z0-9])"+w);
-const FREQ=["s-silence","s-bavard","s-refus","s-debut"];
 const sugg=q=>{const ws=words(q).map(reW);if(!ws.length)return[];return SIT.filter(x=>x[0]!="s-souffler").map(x=>{const f=F[x[0]],hay=norm([x[1],f.one,...f.l.map(i=>F[i]?F[i].t+" "+F[i].one+" "+(F[i].how||[]).join(" ")+" "+(F[i].say||""):"")].join(" "));return[x,ws.reduce((n,r)=>n+(r.test(hay)?1:0),0)]}).filter(y=>y[1]>0).sort((a,b)=>b[1]-a[1]).map(y=>y[0]).slice(0,4)};
 $("#q").addEventListener("input",e=>{
   const q=norm(e.target.value.trim());
@@ -734,9 +723,9 @@ $("#q").addEventListener("input",e=>{
   const all=scored.map(x=>x[0]),hits=all.slice(0,8);
   const msg=all.length>8?`${all.length} fiches trouvées, voici les 8 plus proches. Ajoutez un mot pour préciser.`:`${all.length} fiche${all.length>1?"s":""} trouvée${all.length>1?"s":""}.`;
   if(hits.length){say(msg);$("#results").innerHTML=`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`;return}
-  const sg=sugg(q),fr=SIT.filter(x=>FREQ.includes(x[0])&&!sg.includes(x)).slice(0,4-sg.length);
+  const sg=sugg(q);
   say("Aucune fiche trouvée");
-  $("#results").innerHTML=`<p class="hint">${ws.length>1?"Aucune fiche ne contient tous ces mots. Retirez un mot, ou partez d’une situation :":`Aucune fiche ne contient « ${esc(e.target.value.trim())} ». Essayez un autre mot, ou partez d’une situation :`}</p>${sg.length?`<p class="hint sm">Situations proches</p><ul class="sits">${sg.map(sitItem).join("")}</ul>`:""}${fr.length?`<p class="hint sm">Situations fréquentes</p><ul class="sits">${fr.map(sitItem).join("")}</ul>`:""}<p class="hint"><a href="#sit-t" class="allsit">Toutes les situations</a></p>`;
+  $("#results").innerHTML=`<p class="hint">${ws.length>1?"Aucune fiche ne contient tous ces mots. Retirez un mot, ou partez d’une situation :":`Aucune fiche ne contient « ${esc(e.target.value.trim())} ». Essayez un autre mot, ou partez d’une situation :`}</p>${sg.length?`<p class="hint sm">Situations proches</p><ul class="sits">${sg.map(sitItem).join("")}</ul>`:""}<p class="hint"><a href="#sit-t" class="allsit">Toutes les situations</a></p>`;
 });
 
 {const o=parse(location.hash.slice(1));if(o){stack=[o];render();show()}}
