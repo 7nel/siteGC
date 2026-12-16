@@ -31,9 +31,6 @@ h1{font:400 clamp(38px,5.4vw,60px)/1.06 var(--serif);color:#fff;margin:0 0 14px;
 .finder{padding-top:clamp(4px,1.2vw,14px)}
 @media(max-width:860px){.head{grid-template-columns:1fr}.finder{padding-top:0;max-width:440px}}
 .search{position:relative}
-.sitbtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border:1px solid rgb(255 255 255/.55);border-radius:3px;color:#fff;text-decoration:none;font-size:16px;transition:background-color .15s,border-color .15s}
-.sitbtn svg{width:16px;height:16px}
-.sitbtn:hover{background:rgb(255 255 255/.1);border-color:#fff}
 .search input{width:100%;font:inherit;font-size:16px;padding:10px 14px 10px 40px;border:1px solid light-dark(transparent,#8fb5a6);border-radius:3px;background:var(--paper);color:var(--ink);min-height:46px}
 .search input::placeholder{color:var(--muted)}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--green)}
@@ -239,6 +236,18 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .en-l a{color:#fff;text-decoration:underline;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:3px;padding:4px 0}
 .en-l a:hover{text-decoration-color:#fff}
 @media(max-width:640px){.entry{grid-template-columns:1fr}}
+.mobsit{display:none}
+@media(max-width:860px){
+.lede .lm{display:none}
+.mobsit{display:block;margin-top:14px}
+.ms-t{margin:0 0 4px;font-size:15px;font-weight:700;color:#d6e2dc}
+.mobsit ul{list-style:none;margin:0;padding:0;border-top:1px solid rgb(255 255 255/.3)}
+.mobsit li a{display:flex;align-items:center;min-height:44px;color:#fff;font-size:17px;text-decoration:none;border-bottom:1px solid rgb(255 255 255/.3)}
+.mobsit li a::after{content:"→";margin-left:auto;color:#d6e2dc}
+.ms-all{margin:6px 0 0}
+.ms-all a{display:inline-block;padding:10px 0;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.entry.e-sit{display:none}
+}
 </style>
 </head>
 <body>
@@ -246,17 +255,17 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 
 <header class="band"><div class="wrap head">
   <div class="intro"><h1>Posture et gestion de classe</h1>
-  <p class="lede">Le site du groupe de travail « Gestion de classe » du CO : des gestes concrets pour la classe, des repères tirés de la recherche et des outils à imprimer, en fiches courtes qui indiquent toutes leur source.</p></div>
+  <p class="lede">Le site du groupe de travail « Gestion de classe » du CO<span class="lm"> : des gestes concrets pour la classe, des repères tirés de la recherche et des outils à imprimer, en fiches courtes qui indiquent toutes leur source</span>.</p></div>
   <div class="finder">
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
     <input id="q" type="search" placeholder="Silence, refus, remplaçant…" aria-label="Rechercher une fiche" autocomplete="off">
   </div>
   <div id="results"></div>
-  <a class="sitbtn" href="#sit-t" id="sitbtn">J’ai une situation<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></a>
+  <div class="mobsit"><p class="ms-t">Situations fréquentes</p><ul><li><button data-id="s-debut">Démarrer le cours</button></li><li><button data-id="s-silence">Obtenir le silence</button></li><li><button data-id="s-lancer">Lancer une activité</button></li><li><button data-id="s-bavard">Bavardage</button></li><li><button data-id="s-refus">Refus de travail</button></li><li><button data-id="s-conflit">Conflit</button></li></ul><p class="ms-all"><a href="#sit-t" class="allsit">Toutes les situations</a></p></div>
   </div>
   <nav class="entries" aria-label="Par où commencer">
-    <div class="entry"><p class="en-t">Je vis une situation</p><p class="en-l"><a href="#sit-t" class="allsit">Les situations courantes</a></p></div>
+    <div class="entry e-sit"><p class="en-t">Je vis une situation</p><p class="en-l"><a href="#sit-t" class="allsit">Les situations courantes</a></p></div>
     <div class="entry"><p class="en-t">Je cherche un geste ou un outil</p><p class="en-l"><button data-cat="gestes">Les 24 gestes</button> · <button data-cat="outils">Outils à imprimer</button></p></div>
     <div class="entry"><p class="en-t">Je veux approfondir</p><p class="en-l"><button data-id="pi0">Posture de leader</button> · <button data-cat="differencier">Repères pour la différenciation</button> · <button data-id="refs">Références</button></p></div>
   </nav>
@@ -549,9 +558,8 @@ $("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data
 const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}</button></li>`;
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
-const toSits=e=>{e.preventDefault();$("#q").value="";$("#results").innerHTML="";const h=$("#sit-t");h.scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})};
+const toSits=e=>{e.preventDefault();$("#q").value="";$("#results").innerHTML="";const h=$("#sit-t");h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});h.tabIndex=-1;h.focus({preventScroll:true})};
 document.addEventListener("click",e=>{if(e.target.closest(".allsit"))toSits(e)});
-$("#sitbtn").onclick=e=>{e.preventDefault();const h=$("#sit-t");h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});h.tabIndex=-1;h.focus({preventScroll:true})};
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${+f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
 const emph=x=>{const m=String(x).match(/^([^:;.«»()]{3,70}?)\u202f?:\s([\s\S]+)$/);return m?`<b>${esc(m[1])}</b>\u202f: ${esc(m[2])}`:esc(x)};
