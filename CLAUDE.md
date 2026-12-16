@@ -109,3 +109,8 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
   - Le compte de la catégorie « Posture de leader » n’inclut plus « Notre point de départ » (9 pistes, plus 10).
   - Laissés tels quels : l’écart entre « Postures » et « Les pistes » (effet voulu de la sous-grille), le lien « Posture de leader » du menu vers `pi0`, les tailles hors échelle (17, 19, 23 px).
 - Pistes (16.12.2026, demande de Pauline) : sous le titre, un statut public (`pub` : Dispositif existant, Projet, Projet à tester, Proposition à valider) ; le statut interne du GT (`st`, avec ses notes de travail) reste dans les données mais ne s’affiche plus. Doublons retirés : « Ce qu’elle apporte » ne répète plus la phrase-clé (pistes 1 et 9), et la note d’origine de la piste 9 ne redit plus « À valider en GT ».
+- Suites de la critique n° 5 (16.12.2026, demandes de Pauline) :
+  - Accueil allégé : section « Ressources » (`#tocD`) retirée ; « Veille » passe dans le menu (Approfondir) ; la colonne « Références » du pied de page est retirée (le pied de page garde « Le GT », en `h2`, et la ligne des sources).
+  - Le menu reste visible sur les pages (l’en-tête perd alors titre et recherche) ; `markMenu()` marque la rubrique en cours (`aria-current="page"`, souligné épais ; en mode titres, le titre du groupe est souligné).
+  - Champ de recherche blanc dans les deux thèmes.
+  - Sommaire : « Notre point de départ » porte « à lire d’abord » à droite ; liens `.tg` d’au moins 24 px de haut.

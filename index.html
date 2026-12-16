@@ -36,9 +36,9 @@ h1{font:400 clamp(32px,3.8vw,44px)/1.1 var(--serif);color:#fff;margin:0 0 8px;le
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr) minmax(160px,40%);gap:0 16px;align-items:center}.head h1{margin:0}.finder{display:contents}.search{grid-column:2;grid-row:1}#results{grid-column:1/-1}}
 @media(max-width:520px){.head h1{font-size:clamp(22px,6.4vw,30px)}.search input{padding-left:34px;padding-right:8px}.search svg{left:11px}}
 .search{position:relative}
-.search input{width:100%;font:inherit;font-size:16px;padding:10px 14px 10px 40px;border:1px solid light-dark(transparent,#8fb5a6);border-radius:3px;background:var(--paper);color:var(--ink);min-height:46px}
-.search input::placeholder{color:var(--muted)}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--green)}
+.search input{width:100%;font:inherit;font-size:16px;padding:10px 14px 10px 40px;border:1px solid transparent;border-radius:3px;background:#fff;color:#2b2925;min-height:46px}
+.search input::placeholder{color:#6e675e}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#1f4a3d}
 .hint{font-size:16px;color:var(--muted);margin:14px 0 6px}
 
 /* Sections de l’accueil */
@@ -70,7 +70,7 @@ h1{font:400 clamp(32px,3.8vw,44px)/1.1 var(--serif);color:#fff;margin:0 0 8px;le
 /* Pied de page */
 footer{background:light-dark(#1f4a3d,#0a1310);color:#f3f1ec;padding-top:40px;padding-bottom:44px;margin-top:24px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
-footer h3{font:400 23px/1.2 var(--serif);margin:0 0 6px;color:#fff}
+footer h2{font:400 23px/1.2 var(--serif);margin:0 0 6px;color:#fff}
 footer p{margin:0 0 10px;font-size:16px;color:#d6e2dc}
 footer .tl{display:inline-flex;align-items:center;border:0;background:none;padding:0;min-height:44px;color:#fff;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 footer :focus-visible{outline-color:#fff}
@@ -79,7 +79,8 @@ footer small{display:block;margin-top:30px;padding-top:14px;border-top:1px solid
 /* Panneau */
 .panel{display:none;background:var(--paper);min-height:100vh}
 .panel.on{display:block}
-body.reading>header,body.reading>#main,body.reading>footer{display:none}
+body.reading>#main,body.reading>footer{display:none}
+body.reading>header{padding-top:0}body.reading>header .head{display:none}
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px calc(max((100% - 820px)/2,0px) + max(4vw,20px) - 10px);background:var(--paper);border-bottom:1.5px solid var(--green)}
 .bar button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:3px;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer;color:var(--green);font-size:16px;justify-content:center}
 .bar button:hover{border-color:var(--rule)}
@@ -156,7 +157,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .bar .crumb .cl{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:0 4px;border:0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
 .bar .crumb .cl:hover{color:var(--green);border-color:transparent}
-.tg{border:0;background:none;padding:2px 0;font:inherit;color:var(--green);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tg{display:inline-block;min-height:24px;border:0;background:none;padding:3px 0;font:inherit;color:var(--green);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 64px;align-items:start}
 .cols2>div{display:grid;grid-row:span 8;grid-template-rows:subgrid;align-content:start}
@@ -178,8 +179,6 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .ent li{border-top:1px solid var(--rule)}
 .en{display:grid;grid-template-columns:26px 1fr auto;align-items:baseline;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:10px 8px;min-height:46px;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .15s}
 .en.fa{grid-template-columns:1fr auto}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:48px;border-bottom:0}
-.res li{border-bottom:1px solid var(--rule)}
 .rg .en,#colB3 .en{grid-template-columns:60px 1fr auto}
 .rg .en .no{white-space:nowrap}
 .en .no{font:400 19px/1 var(--serif);color:var(--rust);transition:transform .15s}
@@ -255,6 +254,8 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .en-t{margin:0 6px 0 0;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
 .en-l{display:flex;flex-wrap:nowrap;margin:0;font-size:16px}
 .en-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#c9d9d1;text-decoration:none;border-radius:3px;white-space:nowrap;transition:background-color .15s}
+.en-l a[aria-current=page]{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.menubar[data-m=titles] .entry.cur>.en-b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .en-l a:hover{color:#fff;background:rgb(255 255 255/.1);text-decoration:underline;text-underline-offset:3px}
 .en-b,.burger{display:none;text-decoration:none;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
 .en-b svg{width:11px;height:11px;transition:transform .15s}
@@ -295,7 +296,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <nav class="entries" id="entries" aria-label="Par où commencer">
     <div class="entry e-sit"><a class="en-b allsit" href="#sit-t">Situation</a><p class="en-t">Situation</p><p class="en-l" id="enl-sit"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
     <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-geste">Geste ou outil<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Geste ou outil</p><p class="en-l" id="enl-geste"><button data-cat="gestes">Les 24 gestes</button><button data-cat="outils">Outils à imprimer</button></p></div>
-    <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-appro">Approfondir<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Approfondir</p><p class="en-l" id="enl-appro"><button data-id="pi0">Posture de leader</button><button data-cat="differencier">Différenciation</button><button data-id="refs">Références</button></p></div>
+    <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-appro">Approfondir<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Approfondir</p><p class="en-l" id="enl-appro"><button data-id="pi0">Posture de leader</button><button data-cat="differencier">Différenciation</button><button data-id="refs">Références</button><button data-cat="veille">Veille</button></p></div>
   </nav>
 </div></div></header>
 
@@ -316,13 +317,11 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <ul class="sits" id="sits"></ul>
   <p class="breath"><button data-id="s-souffler">Besoin de souffler</button><span>Les relais dans l’établissement et les numéros d’aide.</span></p>
 </div></section>
-<section class="band sec" aria-labelledby="res-t"><div class="wrap"><h2 id="res-t">Ressources</h2><ul class="ent res" id="tocD"></ul></div></section>
 </div>
 
 <footer class="band"><div class="wrap">
   <div class="cols">
-    <div><h3>Le GT</h3><p>Le GT Gestion de classe réunit des enseignants du CO pour partager des pratiques. Les fiches résument les documents du groupe ; la Veille ajoute chaque mois les publications récentes.</p></div>
-    <div><h3>Références</h3><p>Les sources citées dans les fiches, en APA.</p><button class="tl" data-id="refs">Voir les références</button></div>
+    <div><h2>Le GT</h2><p>Le GT Gestion de classe réunit des enseignants du CO pour partager des pratiques. Les fiches résument les documents du groupe ; la Veille ajoute chaque mois les publications récentes.</p></div>
   </div>
   <small>Sources : Dossier des pistes (GT Gestion de classe) · Répertoire de posture et de gestion de classe (nov. 2026) · Synthèse différenciation et posture avec les adolescents. Aucune donnée d’élève sur ce site.</small>
 </div></footer>
@@ -577,14 +576,13 @@ const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":CATS[f.c
 const famRow=k=>{const c=CATS[k],n=count(k);return`<li><button class="fr" data-cat="${k}"><span class="tt">${esc(c.t)}</span><span class="nn" aria-hidden="true">${n} ${k=="veille"?"note"+(n>1?"s":""):"fiche"+(n>1?"s":"")}</span><span class="dd">${esc(c.td||c.d)}</span></button></li>`};
 const ent=(attr,t,no,nn)=>`<li><button class="en" ${attr}>${no!=null?`<span class="no" aria-hidden="true">${no}</span>`:`<span class="no"></span>`}<span class="tt">${t}</span>${nn?`<span class="nn" aria-hidden="true">${nn}</span>`:""}</button></li>`;
 const fam=k=>{const n=count(k);return`<li><button class="en fa" data-cat="${k}"><span class="tt">${esc(CATS[k].t)}</span><span class="nn" aria-hidden="true">${n}</span></button></li>`};
-$("#colA1").innerHTML=`<li><button class="en fa" data-id="pi0"><span class="tt">Notre point de départ</span><span class="nn" aria-hidden="true"></span></button></li>`+fam("postures");
+$("#colA1").innerHTML=`<li><button class="en fa" data-id="pi0"><span class="tt">Notre point de départ</span><span class="nn">à lire d’abord</span></button></li>`+fam("postures");
 $("#colA2").innerHTML=PISTES.map(p=>ent(`data-id="pi${p.n}"`,esc(p.t),p.n,"")).join("");
 const numFam=(k,no)=>{const n=count(k);return ent(`data-cat="${k}"`,esc(CATS[k].t),no,`${n}`)};
 const rng=k=>{const ns=Object.values(F).filter(f=>inCat(f,k)).map(f=>+f.no);return Math.min(...ns)+"–"+Math.max(...ns)};
 $("#colB2").innerHTML=["reperes","protocoles","formulations"].map(fam).join("");
 $("#colB1").innerHTML=["g-cadre","g-presence","g-engagement","g-ecarts"].map(k=>numFam(k,rng(k))).join("");
 $("#colB3").innerHTML=["differencier","ados","pieges","cadre"].map((k,i)=>numFam(k,i+1)).join("");
-$("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data-id="refs"><span class="tt">Références</span><span class="nn" aria-hidden="true"></span></button></li>`;
 const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}</button></li>`;
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
@@ -674,13 +672,18 @@ function viewFiche(id){
 }
 function render(){
   const top=stack[stack.length-1];
-  if(!top){$("#panel").classList.remove("on");document.body.classList.remove("reading");setMain(false);return}
+  if(!top){$("#panel").classList.remove("on");document.body.classList.remove("reading");setMain(false);markMenu(null);return}
   const gk=top.id&&F[top.id]&&F[top.id].cat=="gestes"?Object.keys(CATS).find(k=>CATS[k].fam==F[top.id].fam):null;
   const v=top.cat?viewCat(top.cat):gk?viewCat(gk):viewFiche(top.id);
   $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id];$("#crumb").innerHTML=ff&&!ff.sit&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
   {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.classList.toggle("haspdf",!!(f&&f.pdf));pr.setAttribute("aria-label",f&&f.pdf?"Imprimer le PDF de l’outil":"Imprimer cette fiche ou l’enregistrer en PDF")}
-  $("#panel").classList.add("on");document.body.classList.add("reading");setMain(true);
+  $("#panel").classList.add("on");document.body.classList.add("reading");setMain(true);markMenu(top);
 }
+// Rubrique en cours dans le menu (pages seulement ; rien sur l’accueil)
+function markMenu(top){const f=top&&top.id&&F[top.id],k=top&&(top.cat||(f&&f.cat)),c=k&&CATS[k]||{};
+  const h=!top?"":f&&f.sit?"sit-t":k=="gestes"||c.of=="gestes"?"gestes":k=="outils"?"outils":k=="pistes"?"pi0":k=="differencier"?"differencier":k=="veille"?"veille":k=="references"||(top.id=="refs")?"refs":"";
+  document.querySelectorAll(".entries [aria-current]").forEach(a=>a.removeAttribute("aria-current"));document.querySelectorAll(".entry.cur").forEach(e=>e.classList.remove("cur"));
+  const a=h&&document.querySelector(`.entries .en-l a[href="#${h}"]`);if(a){a.setAttribute("aria-current","page");a.closest(".entry").classList.add("cur")}}
 function setMain(r){const m=$("#main"),p=$("#panel");if(r){m.removeAttribute("role");p.setAttribute("role","main")}else{p.removeAttribute("role");m.setAttribute("role","main")}}
 const key=o=>o.cat||o.id;
 const parse=h=>CATS[h]?{cat:h}:F[h]?{id:h}:null;
