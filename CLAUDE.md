@@ -42,7 +42,7 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Critique n° 3 (16.12.2026, 26/40) corrigée :
   - « Imprimer » devient « Imprimer le PDF » sur une page d'outil et ouvre le PDF.
   - « Besoin de souffler » : numéros d'urgence en tête, en liens `tel:`.
-  - Sous la recherche, un bouton « J’ai une situation » (`#sitbtn`) descend à la section des situations (la ligne des 10 situations a été retirée à la demande de Pauline).
+  - Le bouton « J’ai une situation » (`#sitbtn`) a été retiré le 16.12.2026 (voir critique n° 4).
   - Sommaire : les deux colonnes partagent une sous-grille (`grid-template-rows:subgrid`), si bien que « Pour commencer » et « Les pistes / Les 24 gestes » sont à la même hauteur ; la liste des pistes s’étend sur les deux derniers blocs (`#colA2{grid-row:span 3}`).
   - Navigation par vrais liens : les `button[data-id|data-cat]` sont convertis en `<a href="#…">` par `toLink()` (MutationObserver) ; clic simple intercepté, clic avec modificateur laissé au navigateur (nouvel onglet). Fil d'Ariane en `<nav>`. DOI cliquables dans les références.
   - Le geste visé par un lien est surligné brièvement (`.gx.hit`).
@@ -55,6 +55,12 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
   - Les points `how` d’un geste s’affichent sur la page de son groupe (« Comment »).
   - Accueil : sous l’en-tête, trois entrées (`.entries`, `.entry`) : Je vis une situation, Je cherche un geste ou un outil, Je veux approfondir. Ne pas réutiliser les classes `.en` et `.ent`, prises par le sommaire.
   - Textes de Claude à valider : phrase d’en-tête (« Le site du groupe de travail… »), libellés des trois entrées, titres des sections ajoutées (« Trois critères propres à l’élève », « Ce que montrent les modèles étudiés », « Quatre plans de rétroaction (Rodet) »), libellés des mentions `hors`.
+- Critique n° 4 (16.12.2026, 26/40), corrections :
+  - Recherche : un mot n’est trouvé qu’en début de mot (`reW()`), résultats classés (titre, puis phrase-clé, puis texte), sans résultat : situations proches puis « Situations fréquentes » (`FREQ`) et « Toutes les situations ».
+  - Bouton `#sitbtn` retiré (décision de Pauline : garder les trois entrées). Sous 860 px : six situations fréquentes sous la recherche (`.mobsit`), l’entrée « Je vis une situation » masquée, phrase d’accueil réduite (`.lm`).
+  - Les boutons convertis en liens par `toLink()` perdent les règles écrites pour `button` : écrire les sélecteurs pour `a` aussi (`.breath :is(button,a)`, `footer .tl`, `.bar .crumb .cl`).
+  - Statut des connaissances : « Proposition pratique » renommé « Adaptation pratique » (décision de Pauline) ; le libellé renvoie à la légende des Références ; la mention `hors` suit la vigilance.
+  - `emph()` accepte les parenthèses et « al. (année) » dans l’intitulé. Lignes de méta : « Moment : avant ». Nombres du sommaire en `aria-hidden`.
 - Accueil : en-tête en bande verte (`--band`), puis le sommaire, puis « J'ai une situation » (liste à filets ; « Besoin de souffler » dans un encadré `--tint`). Le nombre de fiches est calculé (`count()`). Survols : fond `--tint`, chiffre ou flèche qui avance (0,15 s). Pied de page en bande verte.
 - Fiches en pages (15.12.2026) : une fiche ou une famille remplace l'accueil (`body.reading`), avec une barre collante : flèche « Page précédente » (historique du navigateur, `pushState` à chaque ouverture), bouton « Accueil », fil, « Imprimer ». Le bouton retour du navigateur marche aussi. Au retour à l'accueil, la position de défilement et le focus sont restaurés.
 - Critique n° 2 (15.12.2026, 28/40), corrections : titre de page en `h1#ptitle` et intertitres en `h2` ; panneau `role="main"` ; zone `#live` (classe `.sr`) qui annonce le nombre de fiches après un filtre ou une recherche ; fil cliquable (`.cl`) et loupe `#find` dans la barre ; numéros de gestes sans zéro initial (`+f.no`) ; dans les tableaux, une colonne « Geste » avec un numéro devient un lien (`tcell`, classe `.tg`) ; raccourcis « Fréquent » (4 situations) sous la recherche ; colonne « Le GT » dans le pied de page (texte validé par Pauline le 15.12.2026).

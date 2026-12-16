@@ -237,7 +237,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .entry{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:2px 20px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgb(255 255 255/.3)}
 .en-t{font-family:var(--serif);font-size:19px;color:#fff;margin:0}
 .en-l{margin:0;font-size:16px;color:#d6e2dc;line-height:1.7}
-.en-l a{color:#fff;text-decoration:underline;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:3px;padding:4px 0}
+.en-l a{color:#fff;text-decoration:underline;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:3px;padding:10px 0}
 .en-l a:hover{text-decoration-color:#fff}
 @media(max-width:640px){.entry{grid-template-columns:1fr}}
 .mobsit{display:none}
@@ -316,10 +316,10 @@ const CATS={
  protocoles:{t:"Protocoles",u:"situations pas à pas",d:"Des séquences d’action courtes pour les moments qui reviennent ou qui coincent."},
  formulations:{t:"Formulations",u:"formulations",d:"Décrire le comportement, pas la personne."},
  differencier:{t:"Repères pour la différenciation",u:"fiches",d:"Même objectif pour tous, chemins différents."},
- "g-cadre":{t:"Préparer le cadre",of:"gestes",fam:"Préparer le cadre",u:"gestes, avant la séance",d:"Avant la séance : accueillir, rendre le démarrage autonome, préparer les transitions, organiser l’espace, expliciter les règles."},
- "g-presence":{t:"Présence, voix, langage",of:"gestes",fam:"Présence, voix, langage",u:"gestes, pendant",d:"Pendant la séance : signal d’attention, consignes claires, pause, voix, regard, circulation, correction non verbale, renforcement du positif."},
- "g-engagement":{t:"Engagement et autonomie",of:"gestes",fam:"Engagement et autonomie",u:"gestes, pendant",d:"Pendant la séance : tâche vérifiable, compréhension vérifiée, réponses actives, aide et défi, routines, délégation."},
- "g-ecarts":{t:"Face aux perturbations",of:"gestes",fam:"Face aux perturbations",u:"gestes, face aux écarts",d:"Agir sans escalader : pré-corriger, intervenir au plus bas niveau efficace, éviter le duel public, réparer, documenter."},
+ "g-cadre":{t:"Préparer le cadre",of:"gestes",fam:"Préparer le cadre",u:"gestes · moment : avant la séance",d:"Avant la séance : accueillir, rendre le démarrage autonome, préparer les transitions, organiser l’espace, expliciter les règles."},
+ "g-presence":{t:"Présence, voix, langage",of:"gestes",fam:"Présence, voix, langage",u:"gestes · moment : pendant la séance",d:"Pendant la séance : signal d’attention, consignes claires, pause, voix, regard, circulation, correction non verbale, renforcement du positif."},
+ "g-engagement":{t:"Engagement et autonomie",of:"gestes",fam:"Engagement et autonomie",u:"gestes · moment : pendant la séance",d:"Pendant la séance : tâche vérifiable, compréhension vérifiée, réponses actives, aide et défi, routines, délégation."},
+ "g-ecarts":{t:"Face aux perturbations",of:"gestes",fam:"Face aux perturbations",u:"gestes · moment : face aux écarts",d:"Agir sans escalader : pré-corriger, intervenir au plus bas niveau efficace, éviter le duel public, réparer, documenter."},
  reperes:{t:"Principes et plan",u:"repères pour agir",d:"Les six principes communs aux sources, un plan d’amélioration sur quatre semaines, et les limites à garder en tête."},
  ados:{t:"Les adolescents",u:"âge, attitudes, motivation",d:"Ce qui caractérise les élèves de cet âge, les dix attitudes qui reviennent dans les documents, et la motivation."},
  pieges:{t:"Les pièges",u:"quand aider enferme",d:"Des dispositifs pensés pour aider peuvent enfermer les élèves fragiles : malentendu, assistance, étiquette, normes."},
@@ -335,7 +335,7 @@ const add=(cat,id,o)=>{F[id]=Object.assign({cat,id},o)};
 const R="Répertoire des gestes", D="Dossier des pistes", S="Synthèse différenciation";
 
 /* Postures */
-add("postures","p-cles",{t:"Cinq clés communes",one:"Ce que les trois modèles ont en commun. Aucune posture n’est idéale en soi.",hl:"Cinq clés communes",how:["Flexibilité : passer d’une posture à l’autre selon le moment et les besoins des élèves.","Cadre et relation : tenir le cadre sans renoncer à la proximité.","Éviter les extrêmes : la domination (menace, humiliation) et l’abandon (laisser faire sans guider) sont les plus défavorables.","Expliquer : donner le sens des règles et des activités plutôt que de les imposer.","Autorité éducative : le statut ne suffit pas ; l’autorité se construit dans la relation et la compétence (Robbes, 2010)."],l:["p-wubbels","p-aelterman","p-robbes","o-1A"],m:[],src:D+" 1.A, « Cinq clés communes » ; Robbes (2010)"});
+add("postures","p-cles",{t:"Cinq clés communes",one:"Ce que les trois modèles ont en commun. Aucune posture n’est idéale en soi.",hl:"Les clés une à une",how:["Flexibilité : passer d’une posture à l’autre selon le moment et les besoins des élèves.","Cadre et relation : tenir le cadre sans renoncer à la proximité.","Éviter les extrêmes : la domination (menace, humiliation) et l’abandon (laisser faire sans guider) sont les plus défavorables.","Expliquer : donner le sens des règles et des activités plutôt que de les imposer.","Autorité éducative : le statut ne suffit pas ; l’autorité se construit dans la relation et la compétence (Robbes, 2010)."],l:["p-wubbels","p-aelterman","p-robbes","o-1A"],m:[],src:D+" 1.A, « Cinq clés communes » ; Robbes (2010)"});
 add("postures","p-controle",{t:"Contrôle",one:"Cadrer et piloter de près l’avancée des tâches, pour faire avancer tout le groupe ensemble.",q:"Lancement, consignes de sécurité, classe agitée, transitions.",how:["Consignes courtes","Temps annoncés","Vérifier l’avancée de chacun"],v:"Si elle domine : peu de place à la réflexion, atmosphère tendue. À utiliser brièvement.",l:["g06","g14","g20","p-contre"],m:["av","pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
 add("postures","p-contre",{t:"Contre-étayage",one:"Variante du contrôle : pour aller plus vite, faire à la place de l’élève.",q:"Ponctuellement, quand le temps manque vraiment.",how:["Repérer quand « je fais à sa place »","Le limiter : questionner plutôt que donner la réponse","Retirer l’aide progressivement"],v:"L’élève n’apprend pas à faire seul. Terme retenu par le GT, celui de la source (parfois appelé « sur-étayage »).",l:["p-accomp","d-meta","c-assist"],m:["pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
 add("postures","p-accomp",{t:"Accompagnement",one:"Aider ponctuellement selon l’avancée et les obstacles ; observer plus que parler.",q:"Travail individuel ou en groupe ; différenciation.",how:["Circuler","Questionner","Laisser chercher avant d’aider"],v:"Peu de synthèse collective si elle domine.",l:["g11","d-meta","g17"],m:["pe"],src:D+" 1.B ; Bucheton & Soulé (2009)"});
@@ -550,17 +550,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const inCat=(f,k)=>{const c=CATS[k]||{};return f.cat==(c.of||k)&&(!c.fam||f.fam==c.fam)};
 const count=k=>Object.values(F).filter(f=>inCat(f,k)&&(k!="veille"||f.id!="v-methode")).length;
 const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":CATS[f.cat].t;return c};
-const famRow=k=>{const c=CATS[k],n=count(k);return`<li><button class="fr" data-cat="${k}"><span class="tt">${esc(c.t)}</span><span class="nn">${n} ${k=="veille"?"note"+(n>1?"s":""):"fiche"+(n>1?"s":"")}</span><span class="dd">${esc(c.td||c.d)}</span></button></li>`};
-const ent=(attr,t,no,nn)=>`<li><button class="en" ${attr}>${no!=null?`<span class="no" aria-hidden="true">${no}</span>`:`<span class="no"></span>`}<span class="tt">${t}</span>${nn?`<span class="nn">${nn}</span>`:""}</button></li>`;
-const fam=k=>{const n=count(k);return`<li><button class="en fa" data-cat="${k}"><span class="tt">${esc(CATS[k].t)}</span><span class="nn">${n}</span></button></li>`};
-$("#colA1").innerHTML=`<li><button class="en fa" data-id="pi0"><span class="tt">Notre point de départ</span><span class="nn"></span></button></li>`+fam("postures");
+const famRow=k=>{const c=CATS[k],n=count(k);return`<li><button class="fr" data-cat="${k}"><span class="tt">${esc(c.t)}</span><span class="nn" aria-hidden="true">${n} ${k=="veille"?"note"+(n>1?"s":""):"fiche"+(n>1?"s":"")}</span><span class="dd">${esc(c.td||c.d)}</span></button></li>`};
+const ent=(attr,t,no,nn)=>`<li><button class="en" ${attr}>${no!=null?`<span class="no" aria-hidden="true">${no}</span>`:`<span class="no"></span>`}<span class="tt">${t}</span>${nn?`<span class="nn" aria-hidden="true">${nn}</span>`:""}</button></li>`;
+const fam=k=>{const n=count(k);return`<li><button class="en fa" data-cat="${k}"><span class="tt">${esc(CATS[k].t)}</span><span class="nn" aria-hidden="true">${n}</span></button></li>`};
+$("#colA1").innerHTML=`<li><button class="en fa" data-id="pi0"><span class="tt">Notre point de départ</span><span class="nn" aria-hidden="true"></span></button></li>`+fam("postures");
 $("#colA2").innerHTML=PISTES.map(p=>ent(`data-id="pi${p.n}"`,esc(p.t),p.n,"")).join("");
 const numFam=(k,no)=>{const n=count(k);return ent(`data-cat="${k}"`,esc(CATS[k].t),no,`${n}`)};
 const rng=k=>{const ns=Object.values(F).filter(f=>inCat(f,k)).map(f=>+f.no);return Math.min(...ns)+"–"+Math.max(...ns)};
 $("#colB2").innerHTML=["reperes","protocoles","formulations"].map(fam).join("");
 $("#colB1").innerHTML=["g-cadre","g-presence","g-engagement","g-ecarts"].map(k=>numFam(k,rng(k))).join("");
 $("#colB3").innerHTML=["differencier","ados","pieges","cadre"].map((k,i)=>numFam(k,i+1)).join("");
-$("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data-id="refs"><span class="tt">Références</span><span class="nn"></span></button></li>`;
+$("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data-id="refs"><span class="tt">Références</span><span class="nn" aria-hidden="true"></span></button></li>`;
 const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}</button></li>`;
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
@@ -568,7 +568,7 @@ const toSits=e=>{e.preventDefault();$("#q").value="";$("#results").innerHTML="";
 document.addEventListener("click",e=>{if(e.target.closest(".allsit"))toSits(e)});
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${+f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
-const emph=x=>{const m=String(x).match(/^([^:;.«»()]{3,70}?)\u202f?:\s([\s\S]+)$/);return m?`<b>${esc(m[1])}</b>\u202f: ${esc(m[2])}`:esc(x)};
+const emph=x=>{const m=String(x).match(/^((?:[^:;.«»]|\.(?=\s\())+?)\u202f?:\s([\s\S]+)$/);if(m&&(m[1].length<3||m[1].length>70))return esc(x);return m?`<b>${esc(m[1])}</b>\u202f: ${esc(m[2])}`:esc(x)};
 const lk=id=>F[id]?`<button class="lk" data-id="${id}"><em>${esc(label(id))}</em>${esc(F[id].t)}</button>`:"";
 
 let stack=[];let filt="all";
@@ -622,7 +622,7 @@ function viewFiche(id){
     return{h,crumb:"Situation"};
   }
   const c=CATS[f.cat];
-  const meta=[f.no&&f.cat=="gestes"?"Geste "+(+f.no):"",f.fam||"",...(f.m||[]).map(m=>MOM[m])].filter(Boolean);
+  const meta=[f.no&&f.cat=="gestes"?"Geste "+(+f.no):"",f.fam||"",(f.m||[]).length?"Moment : "+f.m.map(m=>MOM[m].toLowerCase()).join(", "):""].filter(Boolean);
   h=`<h1 id="ptitle">${esc(f.t)}</h1>${meta.length?`<p class="meta">${esc(meta.join(" · "))}</p>`:""}<p class="one">${esc(f.one)}</p>`;
   if(f.pre)h+=`<h2>${esc(f.pre[0])}</h2><p style="margin:0">${esc(f.pre[1])}</p>`;
   if(f.q)h+=`<h2>Quand</h2><p style="margin:0">${esc(f.q)}</p>`;
@@ -645,7 +645,7 @@ function render(){
   const gk=top.id&&F[top.id]&&F[top.id].cat=="gestes"?Object.keys(CATS).find(k=>CATS[k].fam==F[top.id].fam):null;
   const v=top.cat?viewCat(top.cat):gk?viewCat(gk):viewFiche(top.id);
   $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id];$("#crumb").innerHTML=ff&&!ff.sit&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
-  {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.setAttribute("aria-label",f&&f.pdf?"Ouvrir le PDF de l’outil pour l’imprimer":"Imprimer cette fiche ou l’enregistrer en PDF")}
+  {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.setAttribute("aria-label",f&&f.pdf?"Imprimer le PDF de l’outil":"Imprimer cette fiche ou l’enregistrer en PDF")}
   $("#panel").classList.add("on");document.body.classList.add("reading");setMain(true);
 }
 function setMain(r){const m=$("#main"),p=$("#panel");if(r){m.removeAttribute("role");p.setAttribute("role","main")}else{p.removeAttribute("role");m.setAttribute("role","main")}}
