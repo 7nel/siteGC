@@ -237,15 +237,32 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .body{overflow-wrap:break-word}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 16px;background:var(--paper);color:var(--green);border:1px solid var(--green);border-radius:3px}
 .skip:focus{top:12px}
-.entries{display:flex;flex-wrap:wrap;margin:0}
-.entry{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;padding:0 14px;border-left:1px solid rgb(255 255 255/.22)}
+/* Menu : complet sur une ligne (full), titres dépliables (titles), icône (burger) ; choisi par fitMenu() */
+.entries{display:flex;flex-wrap:nowrap;margin:0}
+.entry{flex:none;position:relative;display:flex;align-items:center;gap:0 4px;padding:0 14px;border-left:1px solid rgb(255 255 255/.22)}
 .entry:first-child{border-left:0;padding-left:0}
-@media(max-width:1220px){.entry:last-child{border-left:0;padding-left:0}}
-.en-t{margin:0 6px 0 0;font-size:16px;font-weight:700;color:#fff}
-.en-l{display:flex;flex-wrap:wrap;margin:0;font-size:16px}
-.en-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#c9d9d1;text-decoration:none;border-radius:3px;transition:background-color .15s}
+.en-t{margin:0 6px 0 0;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
+.en-l{display:flex;flex-wrap:nowrap;margin:0;font-size:16px}
+.en-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#c9d9d1;text-decoration:none;border-radius:3px;white-space:nowrap;transition:background-color .15s}
 .en-l a:hover{color:#fff;background:rgb(255 255 255/.1);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){.entries{flex-direction:column;margin:4px 0 0}.entry{padding:4px 0;border-left:0;border-top:1px solid rgb(255 255 255/.22)}.entry.e-sit+.entry{border-top:0}.en-l a:first-child{padding-left:0}}
+.en-b,.burger{display:none;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.en-b svg{width:11px;height:11px;transition:transform .15s}
+.en-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.burger svg{width:20px;height:20px}
+.en-b:hover,.burger:hover{text-decoration:underline;text-underline-offset:3px}
+.menubar[data-m=titles] .en-t{display:none}
+.menubar[data-m=titles] .en-b{display:inline-flex}
+.menubar[data-m=titles] .en-l{display:none;position:absolute;top:100%;left:6px;z-index:30;flex-direction:column;min-width:230px;padding:6px 0;background:color-mix(in srgb,var(--band),#000 16%);border:1px solid rgb(255 255 255/.18);border-top:0;box-shadow:0 8px 18px rgb(0 0 0/.25)}
+.menubar[data-m=titles] .entry:first-child .en-l{left:-8px}
+.menubar[data-m=titles] .en-b[aria-expanded=true]+.en-t+.en-l{display:flex}
+.menubar[data-m=titles] .en-l a{padding:0 16px}
+.menubar[data-m=burger] .burger{display:inline-flex}
+.menubar[data-m=burger] .entries{display:none;flex-direction:column;padding-bottom:8px}
+.menubar[data-m=burger].open .entries{display:flex}
+.menubar[data-m=burger] .entry{flex-wrap:wrap;padding:4px 0;border-left:0;border-top:1px solid rgb(255 255 255/.22)}
+.menubar[data-m=burger] .en-l{flex-wrap:wrap}
+.menubar[data-m=burger] .en-l{gap:0 18px}
+.menubar[data-m=burger] .en-l a{padding:0}
 .mobsit{display:none}
 @media(max-width:860px){
 .mobsit{display:block;margin-top:14px}
@@ -256,6 +273,9 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .ms-all{margin:6px 0 0}
 .ms-all a{display:inline-block;padding:10px 0;color:#fff;text-decoration:underline;text-underline-offset:3px}
 .entry.e-sit{display:none}
+.entry.e-sit+.entry{border-left:0;padding-left:0}
+.menubar[data-m=titles] .entry.e-sit+.entry .en-l{left:-8px}
+.menubar[data-m=burger] .entry.e-sit+.entry{border-top:0}
 }
 </style>
 </head>
@@ -273,11 +293,12 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <div class="mobsit"><p class="ms-t">Situations fréquentes</p><ul><li><button data-id="s-debut">Démarrer le cours</button></li><li><button data-id="s-silence">Obtenir le silence</button></li><li><button data-id="s-lancer">Lancer une activité</button></li><li><button data-id="s-bavard">Bavardage</button></li><li><button data-id="s-refus">Refus de travail</button></li><li><button data-id="s-conflit">Conflit</button></li></ul><p class="ms-all"><a href="#sit-t" class="allsit">Toutes les situations</a></p></div>
   </div>
 </div>
-<div class="menubar"><div class="wrap">
-  <nav class="entries" aria-label="Par où commencer">
-    <div class="entry e-sit"><p class="en-t">Situation</p><p class="en-l"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
-    <div class="entry"><p class="en-t">Geste ou outil</p><p class="en-l"><button data-cat="gestes">Les 24 gestes</button><button data-cat="outils">Outils à imprimer</button></p></div>
-    <div class="entry"><p class="en-t">Approfondir</p><p class="en-l"><button data-id="pi0">Posture de leader</button><button data-cat="differencier">Différenciation</button><button data-id="refs">Références</button></p></div>
+<div class="menubar" data-m="full"><div class="wrap">
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="entries"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Menu</button>
+  <nav class="entries" id="entries" aria-label="Par où commencer">
+    <div class="entry e-sit"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-sit">Situation<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Situation</p><p class="en-l" id="enl-sit"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
+    <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-geste">Geste ou outil<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Geste ou outil</p><p class="en-l" id="enl-geste"><button data-cat="gestes">Les 24 gestes</button><button data-cat="outils">Outils à imprimer</button></p></div>
+    <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-appro">Approfondir<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Approfondir</p><p class="en-l" id="enl-appro"><button data-id="pi0">Posture de leader</button><button data-cat="differencier">Différenciation</button><button data-id="refs">Références</button></p></div>
   </nav>
 </div></div></header>
 
@@ -689,6 +710,16 @@ window.addEventListener("popstate",()=>{
 });
 
 const toLink=r=>r.querySelectorAll("button[data-id],button[data-cat]").forEach(b=>{const a=document.createElement("a");for(const x of b.attributes)a.setAttribute(x.name,x.value);a.href="#"+(b.dataset.id||b.dataset.cat);a.innerHTML=b.innerHTML;b.replaceWith(a)});
+// fitMenu : menu complet, titres dépliables ou icône, selon la place
+(()=>{const mb=$(".menubar"),nav=$("#entries"),bg=$("#burger");let w=0;
+const close=()=>{nav.querySelectorAll(".en-b[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));mb.classList.remove("open");bg.setAttribute("aria-expanded","false")};
+const fit=()=>{close();for(const m of["full","titles","burger"]){mb.dataset.m=m;if(m=="burger"||nav.scrollWidth<=nav.clientWidth+1)break}};
+addEventListener("resize",()=>{if(innerWidth!=w){w=innerWidth;fit()}});w=innerWidth;fit();document.fonts?.ready.then(fit);
+nav.addEventListener("click",e=>{const b=e.target.closest(".en-b");if(b){const o=b.getAttribute("aria-expanded")=="true";close();b.setAttribute("aria-expanded",String(!o));return}if(e.target.closest("a"))close()});
+bg.addEventListener("click",()=>{const o=!mb.classList.contains("open");close();mb.classList.toggle("open",o);bg.setAttribute("aria-expanded",String(o))});
+document.addEventListener("click",e=>{if(!e.target.closest(".menubar"))close()});
+document.addEventListener("keydown",e=>{if(e.key!="Escape")return;const b=nav.querySelector(".en-b[aria-expanded=true]")||(mb.classList.contains("open")&&bg);if(b){close();b.focus()}});
+})();
 new MutationObserver(()=>toLink(document.body)).observe(document.body,{childList:true,subtree:true});toLink(document.body);
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,50)};
 const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
