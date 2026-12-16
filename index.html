@@ -233,15 +233,15 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .body{overflow-wrap:break-word}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 16px;background:var(--paper);color:var(--green);border:1px solid var(--green);border-radius:3px}
 .skip:focus{top:12px}
-.entries{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px;border-top:1px solid rgb(255 255 255/.3);border-bottom:1px solid rgb(255 255 255/.3)}
-.entry{padding:10px 20px 8px;border-left:1px solid rgb(255 255 255/.3);transition:background-color .15s}
-.entry:hover{background:rgb(255 255 255/.08)}
-.entry:first-child{border-left:0}
-.en-t{font-family:var(--serif);font-size:18px;color:#fff;margin:0 0 2px}
-.en-l{margin:0;font-size:16px;color:#d6e2dc;line-height:1.7}
-.en-l a{color:#fff;text-decoration:underline;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:3px;padding:10px 0}
-.en-l a:hover{text-decoration-color:#fff}
-@media(max-width:860px){.entries{grid-template-columns:1fr;margin-top:4px}.entry{padding:12px 0;border-left:0;border-top:1px solid rgb(255 255 255/.3)}.entry.e-sit+.entry{border-top:0}}
+.entries{grid-column:1/-1;display:flex;flex-wrap:wrap;margin:2px 0 -6px;border-top:1px solid rgb(255 255 255/.22)}
+.entry{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;padding:0 14px;border-left:1px solid rgb(255 255 255/.22)}
+.entry:first-child{border-left:0;padding-left:0}
+@media(max-width:1220px){.entry:last-child{border-left:0;padding-left:0}}
+.en-t{margin:0 6px 0 0;font-size:15px;color:#c9d9d1}
+.en-l{display:flex;flex-wrap:wrap;margin:0;font-size:16px}
+.en-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#fff;text-decoration:none;border-radius:3px;transition:background-color .15s}
+.en-l a:hover{background:rgb(255 255 255/.1);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.entries{flex-direction:column;margin:4px 0 0}.entry{padding:4px 0;border-left:0;border-top:1px solid rgb(255 255 255/.22)}.entry.e-sit+.entry{border-top:0}.en-l a:first-child{padding-left:0}}
 .mobsit{display:none}
 @media(max-width:860px){
 .mobsit{display:block;margin-top:14px}
@@ -270,9 +270,9 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <div class="mobsit"><p class="ms-t">Situations fréquentes</p><ul><li><button data-id="s-debut">Démarrer le cours</button></li><li><button data-id="s-silence">Obtenir le silence</button></li><li><button data-id="s-lancer">Lancer une activité</button></li><li><button data-id="s-bavard">Bavardage</button></li><li><button data-id="s-refus">Refus de travail</button></li><li><button data-id="s-conflit">Conflit</button></li></ul><p class="ms-all"><a href="#sit-t" class="allsit">Toutes les situations</a></p></div>
   </div>
   <nav class="entries" aria-label="Par où commencer">
-    <div class="entry e-sit"><p class="en-t">Je vis une situation</p><p class="en-l"><a href="#sit-t" class="allsit">Les situations courantes</a></p></div>
-    <div class="entry"><p class="en-t">Je cherche un geste ou un outil</p><p class="en-l"><button data-cat="gestes">Les 24 gestes</button> · <button data-cat="outils">Outils à imprimer</button></p></div>
-    <div class="entry"><p class="en-t">Je veux approfondir</p><p class="en-l"><button data-id="pi0">Posture de leader</button> · <button data-cat="differencier">Repères pour la différenciation</button> · <button data-id="refs">Références</button></p></div>
+    <div class="entry e-sit"><p class="en-t">Situation</p><p class="en-l"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
+    <div class="entry"><p class="en-t">Geste ou outil</p><p class="en-l"><button data-cat="gestes">Les 24 gestes</button><button data-cat="outils">Outils à imprimer</button></p></div>
+    <div class="entry"><p class="en-t">Approfondir</p><p class="en-l"><button data-id="pi0">Posture de leader</button><button data-cat="differencier">Différenciation</button><button data-id="refs">Références</button></p></div>
   </nav>
 </div></header>
 
