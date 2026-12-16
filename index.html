@@ -97,6 +97,9 @@ h1+.one{margin-top:10px}
 li b,.step b{font-weight:700;color:var(--ink)}
 .src{font-size:15px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}
 .stat{font-size:15px;color:var(--muted);margin:4px 0 0}
+.stat .slk{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);padding:4px 0}
+.stat .slk:hover{color:var(--green)}
+.body>.stat.hors{margin:14px 0 0}
 .gx .stat.hors{margin-top:10px}
 .ghow{margin:4px 0 0}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));column-gap:24px;border-top:1px solid var(--rule)}
@@ -526,7 +529,7 @@ F["s-souffler"].urgent=true;
 ["d-objets","d-bref"].forEach(i=>F[i].l.push("d-selon"));
 F["a-attitudes"].l.push("a-modele");
 /* Statut des connaissances (16.12.2026) */
-const STAT={lit:"Issu de la littérature",gt:"Synthèse du GT",pp:"Proposition pratique"};
+const STAT={lit:"Issu de la littérature",gt:"Synthèse du GT",pp:"Adaptation pratique"};
 const STATDEF={postures:"lit",pieges:"lit",cadre:"lit",gestes:"gt",reperes:"gt",differencier:"gt",ados:"gt",protocoles:"pp",formulations:"pp",outils:"pp"};
 Object.values(F).forEach(f=>{if(!f.stat&&STATDEF[f.cat])f.stat=STATDEF[f.cat]});
 F["p-cles"].stat="gt";F["c-motiv"].stat="lit";
@@ -537,8 +540,10 @@ F.g05.hors="le tableau valeurs × contextes pour définir les comportements atte
 F.g18.hors="les étapes de l’enseignement des routines (Bissonnette & Gauthier, 2024).";
 F.g12.hors="la vigilance sur le contact physique (IRIS Center).";
 F["pr-refus"].hors="la vigilance sur la sortie de classe et l’appui IRIS Center.";
-const statLine=f=>(f.stat?`<p class="stat">Statut des connaissances : ${STAT[f.stat]}</p>`:"")+(f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:"");
-F.refs.pre=["Statut des connaissances","Chaque fiche indique en bas de page le statut de ce qu’elle contient. « Issu de la littérature » désigne un modèle décrit par ses auteurs, « Synthèse du GT » un repère tiré des documents du GT qui résument plusieurs sources, et « Proposition pratique » un protocole, une formulation ou un outil : des adaptations pratiques, pas des résultats de recherche. La mention « Complément hors documents du GT, à valider » signale un ajout qui ne vient pas des trois documents du GT."];
+const statLink=k=>`<p class="stat"><button class="slk" data-id="refs">Statut des connaissances</button> : ${STAT[k]}</p>`;
+const horsLine=f=>f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:"";
+const statLine=f=>f.stat?statLink(f.stat):"";
+F.refs.pre=["Statut des connaissances","Chaque fiche de contenu (postures, gestes, repères, protocoles, formulations, outils) indique en bas de page le statut de ce qu’elle contient. « Issu de la littérature » désigne un modèle décrit par ses auteurs, « Synthèse du GT » un repère tiré des documents du GT qui résument plusieurs sources, et « Adaptation pratique » un protocole, une formulation ou un outil : une mise en pratique, pas un résultat de recherche. La mention « Complément hors documents du GT, à valider » signale un ajout qui ne vient pas des trois documents du GT. Les pistes, elles, indiquent sous leur titre leur statut au GT : dispositif existant, projet à tester ou proposition à valider."];
 /* Rendering */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -576,8 +581,8 @@ function viewCat(k){
   let h=`<h1 id="ptitle">${esc(c.t)}</h1>${n>1?`<p class="meta">${n} ${esc(c.u)}</p>`:""}<p class="one">${esc(c.d)}</p>`;
   if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
   const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
-  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=shown.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.how?`<p class="glab">Comment</p><ul class="ghow">${f.how.map(x=>`<li>${emph(x)}</li>`).join("")}</ul>`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p><p class="stat">Statut des connaissances : ${STAT.gt}</p>`;return{h,crumb:c.t}}
-  if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p><p class="stat">Statut des connaissances : ${STAT.pp}</p>`;return{h,crumb:c.t}}
+  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=shown.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.how?`<p class="glab">Comment</p><ul class="ghow">${f.how.map(x=>`<li>${emph(x)}</li>`).join("")}</ul>`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>${statLink("gt")}`;return{h,crumb:c.t}}
+  if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p>${statLink("pp")}`;return{h,crumb:c.t}}
   if(k=="gestes"&&!c.fam){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
   else h+=`<div class="cards">${shown.map(card).join("")}</div>`;
   return{h,crumb:c.t};
@@ -629,6 +634,7 @@ function viewFiche(id){
   if(f.say){const act=ACT.has(f.id);h+=`<h2>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h2>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`}
   if(f.pdf)h+=`<h2 class="dlh">Télécharger</h2><p style="margin:0"><a class="dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h2 class="ap">Aperçu</h2><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l’outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
   if(f.v)h+=`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`;
+  h+=horsLine(f);
   if(f.l&&f.l.length)h+=`<h2>Voir aussi</h2><div class="links">${f.l.map(lk).join("")}</div>`;
   h+=`<p class="src">Source : ${esc(f.src)}</p>`+statLine(f);
   return{h,crumb:c.t};
