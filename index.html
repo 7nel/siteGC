@@ -42,7 +42,7 @@ h1{font:400 clamp(38px,5.4vw,60px)/1.06 var(--serif);color:#fff;margin:0 0 14px;
 /* Sections de l’accueil */
 .sec{padding-top:28px;padding-bottom:40px}
 .sec h2{font:400 28px/1.2 var(--serif);color:var(--green);margin:0 0 4px;padding-top:16px;border-top:1.5px solid var(--green)}
-main>.sec:first-child h2{border-top:0;padding-top:8px}
+#main>.sec:first-child h2{border-top:0;padding-top:8px}
 .sec .sub{font-size:16px;color:var(--muted);margin:0 0 14px}
 .sits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));column-gap:32px}
 .sits li{border-bottom:1px solid var(--rule)}
@@ -76,7 +76,7 @@ footer small{display:block;margin-top:30px;padding-top:14px;border-top:1px solid
 /* Panneau */
 .panel{display:none;background:var(--paper);min-height:100vh}
 .panel.on{display:block}
-body.reading>header,body.reading>main,body.reading>footer{display:none}
+body.reading>header,body.reading>#main,body.reading>footer{display:none}
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px calc(max((100% - 820px)/2,0px) + max(4vw,20px) - 10px);background:var(--paper);border-bottom:1.5px solid var(--green)}
 .bar button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:3px;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer;color:var(--green);font-size:16px;justify-content:center}
 .bar button:hover{border-color:var(--rule)}
@@ -117,6 +117,7 @@ li b,.step b{font-weight:700;color:var(--ink)}
 .steps{display:grid;border-top:1px solid var(--rule)}
 .step{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule)}
 .tbl{overflow-x:auto}
+.tbl td,.tbl th{overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;font-size:16px;border-top:1.5px solid var(--green);border-bottom:1.5px solid var(--green)}
 td,th{border-top:1px solid var(--rule);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
 th{font-size:15px;color:var(--green);border-top:0;border-bottom:1.5px solid var(--green)}
@@ -219,13 +220,17 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .gx.hit{background:var(--tint);box-shadow:0 0 0 14px var(--tint)}
 @media(prefers-reduced-motion:reduce){.gx{transition:none}}
 :where(a[data-id],a[data-cat]){color:inherit;text-decoration:none}
+@media(max-width:520px){.bar .crumb{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}.bar .crumb .cl{min-height:44px;display:inline-flex;align-items:center;text-align:left}.bar #print{padding:0 6px}}
 @media(max-width:520px){#home .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .refs li{overflow-wrap:anywhere}
 .refs a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
 .body{overflow-wrap:break-word}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 16px;background:var(--paper);color:var(--green);border:1px solid var(--green);border-radius:3px}
+.skip:focus{top:12px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" id="skip">Aller au contenu</a>
 
 <header class="band"><div class="wrap head">
   <div class="intro"><h1>Posture et gestion de classe</h1>
@@ -241,7 +246,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 </div></header>
 
 <p id="live" class="sr" aria-live="polite"></p>
-<main id="main">
+<div id="main" role="main">
 <section class="band sec som" aria-label="Sommaire"><div class="wrap"><div class="cols2">
   <div><h2>Posture de leader</h2><p class="sub">Le dispositif d’équipe : 9 pistes que le GT propose à l’établissement.</p>
     <h3 class="grp">Pour commencer</h3><ul class="ent" id="colA1"></ul>
@@ -258,7 +263,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <p class="breath"><button data-id="s-souffler">Besoin de souffler</button><span>Les relais dans l’établissement et les numéros d’aide.</span></p>
 </div></section>
 <section class="band sec" aria-labelledby="res-t"><div class="wrap"><h2 id="res-t">Ressources</h2><ul class="ent res" id="tocD"></ul></div></section>
-</main>
+</div>
 
 <footer class="band"><div class="wrap">
   <div class="cols">
@@ -268,7 +273,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <small>Sources : Dossier des pistes (GT Gestion de classe) · Répertoire de posture et de gestion de classe (nov. 2026) · Synthèse différenciation et posture avec les adolescents. Aucune donnée d’élève sur ce site.</small>
 </div></footer>
 
-<section class="panel" id="panel" role="main" aria-labelledby="ptitle">
+<section class="panel" id="panel" aria-labelledby="ptitle">
   <div class="bar"><button id="back" aria-label="Page précédente" title="Page précédente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button id="home"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg><span class="hl">Accueil</span></button><nav class="crumb" id="crumb" aria-label="Fil d’Ariane"></nav><button id="find" aria-label="Rechercher une fiche" title="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button id="print" aria-label="Imprimer cette fiche ou l’enregistrer en PDF">Imprimer</button></div>
   <div class="body" id="pbody"></div>
 </section>
@@ -506,6 +511,8 @@ $("#tocD").innerHTML=fam("outils")+fam("veille")+`<li><button class="en fa" data
 const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const sitItem=s=>`<li><button class="sl" data-id="${s[0]}">${esc(s[1])}${ARROW}</button></li>`;
 $("#sits").innerHTML=SIT.filter(s=>s[0]!="s-souffler").map(sitItem).join("");
+const toSits=e=>{e.preventDefault();$("#q").value="";$("#results").innerHTML="";const h=$("#sit-t");h.scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})};
+document.addEventListener("click",e=>{if(e.target.closest(".allsit"))toSits(e)});
 $("#sitbtn").onclick=e=>{e.preventDefault();const h=$("#sit-t");h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});h.tabIndex=-1;h.focus({preventScroll:true})};
 
 const card=id=>{const f=F[id];return`<button class="card" data-id="${id}"><b>${f.no&&f.cat=="gestes"?`<span class="no">${+f.no}</span>`:""}${esc(f.t)}</b><span>${esc(f.one)}</span></button>`};
@@ -522,7 +529,7 @@ function viewCat(k){
   let h=`<h1 id="ptitle">${esc(c.t)}</h1>${n>1?`<p class="meta">${n} ${esc(c.u)}</p>`:""}<p class="one">${esc(c.d)}</p>`;
   if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
   const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
-  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=ids.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
+  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=shown.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
   if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p>`;return{h,crumb:c.t}}
   if(k=="gestes"&&!c.fam){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
   else h+=`<div class="cards">${shown.map(card).join("")}</div>`;
@@ -579,13 +586,14 @@ function viewFiche(id){
 }
 function render(){
   const top=stack[stack.length-1];
-  if(!top){$("#panel").classList.remove("on");document.body.classList.remove("reading");return}
+  if(!top){$("#panel").classList.remove("on");document.body.classList.remove("reading");setMain(false);return}
   const gk=top.id&&F[top.id]&&F[top.id].cat=="gestes"?Object.keys(CATS).find(k=>CATS[k].fam==F[top.id].fam):null;
   const v=top.cat?viewCat(top.cat):gk?viewCat(gk):viewFiche(top.id);
   $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id];$("#crumb").innerHTML=ff&&!ff.sit&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
   {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.setAttribute("aria-label",f&&f.pdf?"Ouvrir le PDF de l’outil pour l’imprimer":"Imprimer cette fiche ou l’enregistrer en PDF")}
-  $("#panel").classList.add("on");document.body.classList.add("reading");
+  $("#panel").classList.add("on");document.body.classList.add("reading");setMain(true);
 }
+function setMain(r){const m=$("#main"),p=$("#panel");if(r){m.removeAttribute("role");p.setAttribute("role","main")}else{p.removeAttribute("role");m.setAttribute("role","main")}}
 const key=o=>o.cat||o.id;
 const parse=h=>CATS[h]?{cat:h}:F[h]?{id:h}:null;
 let opener=null,trigger=null,homeY=0,fromHome=false;
@@ -602,6 +610,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.cat)open({cat:b.dataset.cat},true);
   else if(F[b.dataset.id])open({id:b.dataset.id},!inPanel);
 });
+$("#skip").onclick=e=>{e.preventDefault();const m=document.querySelector('[role="main"]'),t=m&&m.querySelector("h1,h2");if(t){t.tabIndex=-1;t.focus()}};
 $("#back").onclick=()=>{if(stack.length>1||fromHome)history.back();else goHome()};
 $("#home").onclick=goHome;
 $("#find").onclick=()=>{goHome();window.scrollTo(0,0);$("#q").focus()};$("#print").onclick=()=>{const t=stack[stack.length-1],f=t&&t.id&&F[t.id];if(f&&f.pdf){window.open("outils/"+f.pdf[0],"_blank","noopener");return}window.print()};
@@ -618,14 +627,16 @@ const toLink=r=>r.querySelectorAll("button[data-id],button[data-cat]").forEach(b
 new MutationObserver(()=>toLink(document.body)).observe(document.body,{childList:true,subtree:true});toLink(document.body);
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,50)};
 const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const sugg=q=>{const ws=q.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(eleve|class|cours|ensei|prof|des|les|une|pour|avec)/.test(w)).map(w=>w.slice(0,Math.min(w.length,5)));const sc=SIT.filter(x=>x[0]!="s-souffler").map(x=>{const f=F[x[0]],hay=norm([x[1],f.one,...f.l.map(i=>F[i]?F[i].t+" "+F[i].one+" "+(F[i].how||[]).join(" ")+" "+(F[i].say||""):"")].join(" "));return[x,ws.reduce((n,w)=>n+(hay.includes(w)?1:0),0)]}).filter(y=>y[1]>0).sort((a,b)=>b[1]-a[1]).map(y=>y[0]);return[...new Set([...sc,...SIT.filter(x=>x[0]!="s-souffler")])].slice(0,4)};
+const STOP=/^(eleve|class|cours|ensei|prof|des|les|une|pour|avec|qui|que|pas|est|son|ses|aux|dans|sur)/;
+const words=q=>q.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.test(w)).map(w=>w.slice(0,Math.min(w.length,5)));
+const sugg=q=>{const ws=words(q);const sc=SIT.filter(x=>x[0]!="s-souffler").map(x=>{const f=F[x[0]],hay=norm([x[1],f.one,...f.l.map(i=>F[i]?F[i].t+" "+F[i].one+" "+(F[i].how||[]).join(" ")+" "+(F[i].say||""):"")].join(" "));return[x,ws.reduce((n,w)=>n+(hay.includes(w)?1:0),0)]}).filter(y=>y[1]>0).sort((a,b)=>b[1]-a[1]).map(y=>y[0]);return sc.slice(0,4)};
 $("#q").addEventListener("input",e=>{
   const q=norm(e.target.value.trim());
   if(q.length<2){$("#results").innerHTML="";return}
-  const all=Object.values(F).filter(f=>norm([f.t,f.one,f.idee||"",f.apporte||"",(f.tbl||[]).flat().join(" "),f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" ")).includes(q));
+  const ws=words(q);const all=Object.values(F).filter(f=>{const hay=norm([f.t,f.one,f.idee||"",f.apporte||"",(f.tbl||[]).flat().join(" "),f.say||"",f.v||"",(f.how||[]).join(" "),(f.steps||[]).join(" "),f.fam||""].join(" "));return hay.includes(q)||(ws.length>0&&ws.every(w=>hay.includes(w)))});
   const hits=all.slice(0,8);
   const msg=all.length>8?`${all.length} fiches trouvées, voici les 8 premières. Ajoutez un mot pour préciser.`:`${all.length} fiche${all.length>1?"s":""} trouvée${all.length>1?"s":""}.`;
-  say(hits.length?msg:"Aucune fiche trouvée");$("#results").innerHTML=hits.length?`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="hint">Aucune fiche pour « ${esc(e.target.value)} ». Essayez un mot plus court, ou partez d’une situation :</p><ul class="sits">${sugg(q).map(sitItem).join("")}</ul>`;
+  say(hits.length?msg:"Aucune fiche trouvée");$("#results").innerHTML=hits.length?`<p class="hint">${msg}</p><div class="cards">${hits.map(f=>`<button class="card" data-id="${f.id}"><b>${esc(f.t)}</b><span>${esc(label(f.id))} · ${esc(f.one)}</span></button>`).join("")}</div>`:`<p class="hint">Aucune fiche pour « ${esc(e.target.value)} ». Essayez un mot plus court.</p>${(sg=>sg.length?`<p class="hint">Situations proches :</p><ul class="sits">${sg.map(sitItem).join("")}</ul>`:`<p class="hint">Aucune situation ne correspond non plus.</p>`)(sugg(q))}${sugg(q).length<4?`<p class="hint"><a href="#sit-t" class="allsit">Toutes les situations</a></p>`:""}`;
 });
 
 {const o=parse(location.hash.slice(1));if(o){stack=[o];render();show()}}
