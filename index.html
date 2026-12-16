@@ -230,6 +230,13 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .body{overflow-wrap:break-word}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 16px;background:var(--paper);color:var(--green);border:1px solid var(--green);border-radius:3px}
 .skip:focus{top:12px}
+.entries{grid-column:1;margin-top:-2px;max-width:62ch;border-top:1px solid rgb(255 255 255/.3)}
+.entry{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:2px 20px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgb(255 255 255/.3)}
+.en-t{font-family:var(--serif);font-size:19px;color:#fff;margin:0}
+.en-l{margin:0;font-size:16px;color:#d6e2dc;line-height:1.7}
+.en-l a{color:#fff;text-decoration:underline;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:3px;padding:4px 0}
+.en-l a:hover{text-decoration-color:#fff}
+@media(max-width:640px){.entry{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -237,7 +244,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 
 <header class="band"><div class="wrap head">
   <div class="intro"><h1>Posture et gestion de classe</h1>
-  <p class="lede">Les gestes, postures et outils de l’équipe, en fiches courtes. Partez de la situation que vous vivez, ou ouvrez le dossier du GT ci-dessous.</p></div>
+  <p class="lede">Le site du groupe de travail « Gestion de classe » du CO : des gestes concrets pour la classe, des repères tirés de la recherche et des outils à imprimer, en fiches courtes qui indiquent toutes leur source.</p></div>
   <div class="finder">
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -246,6 +253,11 @@ body:has(.panel.on)>:not(.panel){display:none!important}
   <div id="results"></div>
   <a class="sitbtn" href="#sit-t" id="sitbtn">J’ai une situation<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></a>
   </div>
+  <nav class="entries" aria-label="Par où commencer">
+    <div class="entry"><p class="en-t">Je vis une situation</p><p class="en-l"><a href="#sit-t" class="allsit">Les situations courantes</a></p></div>
+    <div class="entry"><p class="en-t">Je cherche un geste ou un outil</p><p class="en-l"><button data-cat="gestes">Les 24 gestes</button> · <button data-cat="outils">Outils à imprimer</button></p></div>
+    <div class="entry"><p class="en-t">Je veux approfondir</p><p class="en-l"><button data-id="pi0">Posture de leader</button> · <button data-cat="differencier">Repères pour la différenciation</button> · <button data-id="refs">Références</button></p></div>
+  </nav>
 </div></header>
 
 <p id="live" class="sr" aria-live="polite"></p>
