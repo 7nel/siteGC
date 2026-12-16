@@ -30,7 +30,8 @@ header :focus-visible{outline-color:#fff}
 h1{font:400 clamp(32px,3.8vw,44px)/1.1 var(--serif);color:#fff;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
 .lede{font-family:var(--serif);font-size:18px;line-height:1.5;color:#d6e2dc;margin:0;max-width:58ch}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:16px 56px;align-items:start}
-.finder{padding-top:clamp(4px,1.2vw,14px)}
+.finder{position:relative;padding-top:clamp(4px,1.2vw,14px)}
+@media(min-width:861px){#results:not(:empty){position:absolute;top:100%;right:0;z-index:40;width:min(560px,90vw);max-height:min(70vh,640px);overflow:auto;border:1px solid var(--rule)}}
 /* Recherche toujours à côté du titre ; sous 860 px, les résultats passent sous les deux */
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr) minmax(160px,40%);gap:0 16px;align-items:center}.head h1{margin:0}.finder{display:contents}.search{grid-column:2;grid-row:1}#results{grid-column:1/-1}}
 @media(max-width:520px){.head h1{font-size:clamp(22px,6.4vw,30px)}.search input{padding-left:34px;padding-right:8px}.search svg{left:11px}}
@@ -98,6 +99,8 @@ h1+.one{margin-top:10px}
 .warn{background:var(--warm);border-radius:3px;padding:14px 18px;margin:22px 0 0}
 .warn>b:first-child{color:var(--ink);margin-right:8px}
 .warn.st{margin:6px 0 20px}
+.prl{margin:10px 0 0}
+.prl a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 li b,.step b{font-weight:700;color:var(--ink)}
 .src{font-size:15px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}
 .stat{font-size:15px;color:var(--muted);margin:4px 0 0}
@@ -151,10 +154,6 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 }
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.quick{display:none;margin:4px 0 0;padding-top:14px;border-top:1px solid rgb(255 255 255/.22);font-size:16px;line-height:1.6;color:#d6e2dc}
-.quick span{margin-right:4px}
-.quick a,.quick button{border:0;background:none;padding:6px 0;margin-right:14px;color:#fff;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.55)}
-.quick a:hover,.quick button:hover{text-decoration-color:#fff}
 .bar .crumb .cl{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:0 4px;border:0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
 .bar .crumb .cl:hover{color:var(--green);border-color:transparent}
 .tg{border:0;background:none;padding:2px 0;font:inherit;color:var(--green);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -167,6 +166,14 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .grp{font:700 15px/1.3 var(--sans);color:var(--muted);margin:20px 0 6px}
 .cols2 h2{font:400 24px/1.2 var(--serif);color:var(--green);margin:0 0 2px;padding-top:14px;border-top:1.5px solid var(--green)}
 .cols2 .sub{margin-bottom:8px}
+/* Sommaire replié sous 903 px (colonnes empilées) : les situations restent à portée */
+.colt{display:none}
+@media(max-width:903px){.cols2 h2 .ct{display:none}
+.colt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.colt svg{flex:none;width:18px;height:18px;transition:transform .15s}
+.colt[aria-expanded=true] svg{transform:rotate(180deg)}
+.colt:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.cols2>div:has(.colt[aria-expanded=false])>:not(h2,.sub){display:none}}
 .ent{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
 .ent li{border-top:1px solid var(--rule)}
 .en{display:grid;grid-template-columns:26px 1fr auto;align-items:baseline;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:10px 8px;min-height:46px;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .15s}
@@ -233,6 +240,8 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 @media(prefers-reduced-motion:reduce){.gx{transition:none}}
 :where(a[data-id],a[data-cat]){color:inherit;text-decoration:none}
 @media(max-width:520px){.bar .crumb{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}.bar .crumb .cl{min-height:44px;display:inline-flex;align-items:center;text-align:left}.bar #print{padding:0 6px}}
+/* Page d’outil sur téléphone : le bouton vert « PDF » suffit, le fil d’Ariane garde la place */
+@media(max-width:520px){.bar #print.haspdf{display:none}}
 @media(max-width:520px){#home .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .refs li{overflow-wrap:anywhere}
 .refs a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
@@ -247,25 +256,25 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .en-l{display:flex;flex-wrap:nowrap;margin:0;font-size:16px}
 .en-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#c9d9d1;text-decoration:none;border-radius:3px;white-space:nowrap;transition:background-color .15s}
 .en-l a:hover{color:#fff;background:rgb(255 255 255/.1);text-decoration:underline;text-underline-offset:3px}
-.en-b,.burger{display:none;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.en-b,.burger{display:none;text-decoration:none;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
 .en-b svg{width:11px;height:11px;transition:transform .15s}
 .en-b[aria-expanded=true] svg{transform:rotate(180deg)}
 .burger svg{width:20px;height:20px}
 .en-b:hover,.burger:hover{text-decoration:underline;text-underline-offset:3px}
 .menubar[data-m=titles] .en-t{display:none}
 .menubar[data-m=titles] .en-b{display:inline-flex}
-.menubar[data-m=titles] .en-l{display:none;position:absolute;top:100%;left:6px;z-index:30;flex-direction:column;min-width:230px;padding:6px 0;background:color-mix(in srgb,var(--band),#000 16%);border:1px solid rgb(255 255 255/.18);border-top:0;box-shadow:0 8px 18px rgb(0 0 0/.25)}
+.menubar[data-m=titles] .en-l{display:none;position:absolute;top:100%;left:6px;z-index:30;flex-direction:column;min-width:230px;padding:6px 0;background:color-mix(in srgb,var(--band),#000 16%);border:1px solid rgb(255 255 255/.18);border-top:0}
 .menubar[data-m=titles] .entry:first-child .en-l{left:-8px}
 .menubar[data-m=titles] .en-b[aria-expanded=true]+.en-t+.en-l{display:flex}
 .menubar[data-m=titles] .en-l a{padding:0 16px}
 .menubar[data-m=burger] .burger{display:inline-flex}
 .menubar[data-m=burger] .entries{display:none;flex-direction:column;padding-bottom:8px}
 .menubar[data-m=burger].open .entries{display:flex}
-.menubar[data-m=burger] .entry{flex-wrap:wrap;padding:4px 0;border-left:0;border-top:1px solid rgb(255 255 255/.22)}
+.menubar[data-m=burger] .entry{display:grid;grid-template-columns:minmax(0,9.5em) 1fr;align-items:start;padding:4px 0;border-left:0;border-top:1px solid rgb(255 255 255/.22)}
 .menubar[data-m=burger] .en-l{flex-wrap:wrap}
 .menubar[data-m=burger] .en-l{gap:0 18px}
+.menubar[data-m=burger] .en-t{min-height:44px;display:flex;align-items:center;white-space:normal}
 .menubar[data-m=burger] .en-l a{padding:0}
-}
 </style>
 </head>
 <body>
@@ -284,7 +293,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 <div class="menubar" data-m="full"><div class="wrap">
   <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="entries"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Menu</button>
   <nav class="entries" id="entries" aria-label="Par où commencer">
-    <div class="entry e-sit"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-sit">Situation<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Situation</p><p class="en-l" id="enl-sit"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
+    <div class="entry e-sit"><a class="en-b allsit" href="#sit-t">Situation</a><p class="en-t">Situation</p><p class="en-l" id="enl-sit"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
     <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-geste">Geste ou outil<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Geste ou outil</p><p class="en-l" id="enl-geste"><button data-cat="gestes">Les 24 gestes</button><button data-cat="outils">Outils à imprimer</button></p></div>
     <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-appro">Approfondir<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Approfondir</p><p class="en-l" id="enl-appro"><button data-id="pi0">Posture de leader</button><button data-cat="differencier">Différenciation</button><button data-id="refs">Références</button></p></div>
   </nav>
@@ -293,10 +302,10 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 <p id="live" class="sr" aria-live="polite"></p>
 <div id="main" role="main">
 <section class="band sec som" aria-label="Sommaire"><div class="wrap"><div class="cols2">
-  <div><h2>Posture de leader</h2><p class="sub">Le dispositif d’équipe : 9 pistes que le GT propose à l’établissement.</p>
+  <div><h2><span class="ct">Posture de leader</span><button type="button" class="colt" aria-expanded="false">Posture de leader<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></h2><p class="sub">Le dispositif d’équipe : 9 pistes que le GT propose à l’établissement.</p>
     <h3 class="grp">Pour commencer</h3><ul class="ent" id="colA1"></ul>
     <h3 class="grp">Les pistes</h3><ol class="ent" id="colA2"></ol></div>
-  <div><h2>Gestes professionnels</h2><p class="sub">Ce que chacun fait en classe : 24 gestes, des protocoles, des repères sur les élèves.</p>
+  <div><h2><span class="ct">Gestes professionnels</span><button type="button" class="colt" aria-expanded="false">Gestes professionnels<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></h2><p class="sub">Ce que chacun fait en classe : 24 gestes, des protocoles, des repères sur les élèves.</p>
     <h3 class="grp">Pour commencer</h3><ul class="ent" id="colB2"></ul>
     <h3 class="grp">Les 24 gestes</h3><ol class="ent rg" id="colB1"></ol>
     <h3 class="grp">Comprendre et différencier</h3><ol class="ent" id="colB3"></ol></div>
@@ -563,7 +572,7 @@ F.refs.pre=["Statut des connaissances","Chaque fiche de contenu (postures, geste
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inCat=(f,k)=>{const c=CATS[k]||{};return f.cat==(c.of||k)&&(!c.fam||f.fam==c.fam)};
-const count=k=>Object.values(F).filter(f=>inCat(f,k)&&(k!="veille"||f.id!="v-methode")).length;
+const count=k=>Object.values(F).filter(f=>inCat(f,k)&&(k!="veille"||f.id!="v-methode")&&f.id!="pi0").length;
 const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":CATS[f.cat].t;return c};
 const famRow=k=>{const c=CATS[k],n=count(k);return`<li><button class="fr" data-cat="${k}"><span class="tt">${esc(c.t)}</span><span class="nn" aria-hidden="true">${n} ${k=="veille"?"note"+(n>1?"s":""):"fiche"+(n>1?"s":"")}</span><span class="dd">${esc(c.td||c.d)}</span></button></li>`};
 const ent=(attr,t,no,nn)=>`<li><button class="en" ${attr}>${no!=null?`<span class="no" aria-hidden="true">${no}</span>`:`<span class="no"></span>`}<span class="tt">${t}</span>${nn?`<span class="nn" aria-hidden="true">${nn}</span>`:""}</button></li>`;
@@ -633,9 +642,14 @@ function viewFiche(id){
     const tel=(n,l)=>`<li><a class="tel" href="tel:${n}"><span class="tn">${n}</span><span>${l}</span></a></li>`;
     if(f.urgent)h+=`<div class="urg"><h2>En cas d’urgence</h2><ul class="tels">${tel("144","Urgences sanitaires, danger immédiat")}${tel("117","Police")}${tel("143","La Main Tendue, écoute 24 h sur 24")}${tel("142","Aide aux victimes de violence, 24 h sur 24 (pas un numéro d’urgence)")}</ul></div>`;
     const pr=!f.urgent&&f.l.map(i=>F[i]).find(x=>x&&x.cat=="protocoles"&&x.steps);
-    if(pr)h+=`<h2>Pas à pas : ${esc(pr.t)}</h2><div class="steps">${pr.steps.map((x,i)=>`<div class="step"><i>${i+1}</i><span>${emph(x)}</span></div>`).join("")}</div>`;
-    h+=`<h2>${f.urgent?"Dans l’établissement":pr?"Les fiches, dans l’ordre":"Dans cet ordre"}</h2>`;
-    h+=`<div class="cards">${f.l.map((i,n)=>F[i]?`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`:"").join("")}</div>`;
+    // Situation lisible sans clic de plus : étapes, phrase à dire, vigilance, puis les autres fiches
+    if(pr){h+=`<h2>Pas à pas</h2><div class="steps">${pr.steps.map((x,i)=>`<div class="step"><i>${i+1}</i><span>${emph(x)}</span></div>`).join("")}</div>`;
+      if(pr.say)h+=`<h2>À dire</h2><p class="say">« ${esc(pr.say)} »</p>`;
+      if(pr.v)h+=`<div class="warn"><b>Vigilance</b>${esc(pr.v)}</div>`;
+      h+=`<p class="prl"><button data-id="${pr.id}">Le protocole complet : ${esc(pr.t)}</button></p>`}
+    const rest=f.l.filter(i=>F[i]&&F[i]!==pr);
+    if(rest.length){h+=`<h2>${f.urgent?"Dans l’établissement":pr?"Les autres fiches, dans l’ordre":"Dans cet ordre"}</h2>`;
+    h+=`<div class="cards">${rest.map((i,n)=>`<button class="card" data-id="${i}"><b><span class="no">${n+1}</span>${esc(F[i].t)}</b><span>${esc(label(i))} · ${esc(F[i].one)}</span></button>`).join("")}</div>`}
     const ss=SIT.filter(x=>x[0]!="s-souffler"),si=ss.findIndex(x=>x[0]==f.id),nx=si>=0?ss[(si+1)%ss.length]:null;
     if(nx)h+=`<nav class="pn" aria-label="Autres situations"><a class="lk allsit" href="#sit-t"><em>Retour</em>Toutes les situations</a><button class="lk nx" data-id="${nx[0]}"><em>Situation suivante</em>${esc(nx[1])}</button></nav>`;
     return{h,crumb:"Situation"};
@@ -664,7 +678,7 @@ function render(){
   const gk=top.id&&F[top.id]&&F[top.id].cat=="gestes"?Object.keys(CATS).find(k=>CATS[k].fam==F[top.id].fam):null;
   const v=top.cat?viewCat(top.cat):gk?viewCat(gk):viewFiche(top.id);
   $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id];$("#crumb").innerHTML=ff&&!ff.sit&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
-  {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.setAttribute("aria-label",f&&f.pdf?"Imprimer le PDF de l’outil":"Imprimer cette fiche ou l’enregistrer en PDF")}
+  {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.classList.toggle("haspdf",!!(f&&f.pdf));pr.setAttribute("aria-label",f&&f.pdf?"Imprimer le PDF de l’outil":"Imprimer cette fiche ou l’enregistrer en PDF")}
   $("#panel").classList.add("on");document.body.classList.add("reading");setMain(true);
 }
 function setMain(r){const m=$("#main"),p=$("#panel");if(r){m.removeAttribute("role");p.setAttribute("role","main")}else{p.removeAttribute("role");m.setAttribute("role","main")}}
@@ -703,13 +717,19 @@ const toLink=r=>r.querySelectorAll("button[data-id],button[data-cat]").forEach(b
 const close=()=>{nav.querySelectorAll(".en-b[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));mb.classList.remove("open");bg.setAttribute("aria-expanded","false")};
 const fit=()=>{close();for(const m of["full","titles","burger"]){mb.dataset.m=m;if(m=="burger"||nav.scrollWidth<=nav.clientWidth+1)break}};
 addEventListener("resize",()=>{if(innerWidth!=w){w=innerWidth;fit()}});w=innerWidth;fit();document.fonts?.ready.then(fit);
-nav.addEventListener("click",e=>{const b=e.target.closest(".en-b");if(b){const o=b.getAttribute("aria-expanded")=="true";close();b.setAttribute("aria-expanded",String(!o));return}if(e.target.closest("a"))close()});
+nav.addEventListener("click",e=>{const b=e.target.closest("button.en-b");if(b){const o=b.getAttribute("aria-expanded")=="true";close();b.setAttribute("aria-expanded",String(!o));return}if(e.target.closest("a"))close()});
 bg.addEventListener("click",()=>{const o=!mb.classList.contains("open");close();mb.classList.toggle("open",o);bg.setAttribute("aria-expanded",String(o))});
 document.addEventListener("click",e=>{if(!e.target.closest(".menubar"))close()});
 document.addEventListener("keydown",e=>{if(e.key!="Escape")return;const b=nav.querySelector(".en-b[aria-expanded=true]")||(mb.classList.contains("open")&&bg);if(b){close();b.focus()}});
 })();
 // Texte d’exemple raccourci quand la recherche est étroite
 (()=>{const q=$("#q"),long=q.placeholder,mq=matchMedia("(max-width:860px)"),f=()=>q.placeholder=mq.matches?"Rechercher":long;mq.addEventListener("change",f);f()})();
+document.querySelectorAll(".colt").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!="true")));
+// Recherche au clavier : Entrée ouvre le premier résultat, Échap vide, flèches pour parcourir
+(()=>{const q=$("#q"),r=$("#results"),items=()=>[...r.querySelectorAll("a,button")];
+q.addEventListener("keydown",e=>{if(e.key=="Enter"){const c=r.querySelector(".card");if(c){e.preventDefault();c.click()}}else if(e.key=="Escape"&&q.value){e.preventDefault();q.value="";r.innerHTML=""}else if(e.key=="ArrowDown"){const it=items();if(it.length){e.preventDefault();it[0].focus()}}});
+r.addEventListener("keydown",e=>{const it=items(),i=it.indexOf(document.activeElement);if(i<0)return;if(e.key=="ArrowDown"&&i<it.length-1){e.preventDefault();it[i+1].focus()}else if(e.key=="ArrowUp"){e.preventDefault();(i?it[i-1]:q).focus()}else if(e.key=="Escape"){e.preventDefault();q.focus()}});
+document.addEventListener("click",e=>{if(matchMedia("(min-width:861px)").matches&&!e.target.closest(".finder"))r.innerHTML=""});})();
 new MutationObserver(()=>toLink(document.body)).observe(document.body,{childList:true,subtree:true});toLink(document.body);
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,50)};
 const norm=s=>s.replace(/’/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();

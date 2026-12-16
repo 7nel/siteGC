@@ -100,3 +100,11 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Compte `7nel`. Dépôt public `7nel/siteGC` créé par Pauline le 15.12.2026, branche `main`, remote `origin` en HTTPS, publié par GitHub Pages depuis `main` (racine). **Ne jamais `git push` sans l'accord explicite de Pauline**, ne jamais forcer un push ni réécrire l'historique.
 - Commits petits, messages en français à l'impératif.
 - Tout ce qui est poussé est public : jamais de nom d'élève ni de collègue, ni de donnée personnelle, dans le code, les PDF ou les messages de commit.
+- Critique n° 5 (16.12.2026, 29/40), corrections demandées par Pauline (tout, P1 à P3) :
+  - Page de situation : « Pas à pas » (sans le nom du protocole), puis la phrase « À dire » et la vigilance du protocole, puis le lien « Le protocole complet : … » ; le protocole ne figure plus dans « Les autres fiches, dans l’ordre ».
+  - Sommaire replié sous 903 px (colonnes empilées) : le titre de colonne devient un bouton `.colt` (fermé par défaut), pour que « J’ai une situation » soit à portée sur téléphone.
+  - Recherche : au-dessus de 860 px, les résultats s’affichent par-dessus le contenu sous le champ (sans ombre) et se ferment par un clic ailleurs ; Entrée ouvre le premier résultat, Échap vide le champ, flèches haut et bas pour parcourir.
+  - Menu : « Situation » est un lien direct quand le menu est réduit aux titres ; plus d’ombre sous la liste déroulante ; dans le menu du téléphone, libellés à gauche et liens alignés à droite.
+  - Page d’outil sur téléphone : « Imprimer le PDF » masqué (le bouton vert « PDF » suffit).
+  - Le compte de la catégorie « Posture de leader » n’inclut plus « Notre point de départ » (9 pistes, plus 10).
+  - Laissés tels quels : l’écart entre « Postures » et « Les pistes » (effet voulu de la sous-grille), le lien « Posture de leader » du menu vers `pi0`, les tailles hors échelle (17, 19, 23 px).
