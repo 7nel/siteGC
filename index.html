@@ -47,7 +47,8 @@ h1{font:400 clamp(38px,5.4vw,60px)/1.06 var(--serif);color:#fff;margin:0 0 14px;
 .sl svg{flex:none;width:16px;height:16px;color:var(--green);transition:transform .15s}
 .sl:hover{color:var(--green);background:var(--tint)}.sl:hover svg{transform:translateX(5px)}
 .breath{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:22px 0 0;padding:14px 18px;background:var(--tint);border-radius:3px}
-.breath button{border:0;background:none;padding:0;min-height:44px;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.breath :is(button,a){display:inline-flex;align-items:center;border:0;background:none;padding:0;min-height:44px;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.breath a[data-id]{color:var(--green);text-decoration:underline}
 .breath span{color:var(--ink);font-size:16px}
 .toc{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:48px}
 .toc li{border-top:1px solid var(--rule)}
@@ -66,7 +67,7 @@ footer{background:light-dark(#1f4a3d,#0a1310);color:#f3f1ec;padding-top:40px;pad
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
 footer h3{font:400 23px/1.2 var(--serif);margin:0 0 6px;color:#fff}
 footer p{margin:0 0 10px;font-size:16px;color:#d6e2dc}
-footer .tl{border:0;background:none;padding:0;min-height:44px;color:#fff;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer .tl{display:inline-flex;align-items:center;border:0;background:none;padding:0;min-height:44px;color:#fff;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 footer :focus-visible{outline-color:#fff}
 footer small{display:block;margin-top:30px;padding-top:14px;border-top:1px solid rgb(255 255 255/.25);font-size:15px;color:#c9d9d1}
 
@@ -146,7 +147,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .quick span{margin-right:4px}
 .quick a,.quick button{border:0;background:none;padding:6px 0;margin-right:14px;color:#fff;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.55)}
 .quick a:hover,.quick button:hover{text-decoration-color:#fff}
-.bar .crumb .cl{min-height:44px;padding:0 4px;border:0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
+.bar .crumb .cl{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:0 4px;border:0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
 .bar .crumb .cl:hover{color:var(--green);border-color:transparent}
 .tg{border:0;background:none;padding:2px 0;font:inherit;color:var(--green);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
