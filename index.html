@@ -98,6 +98,9 @@ h1+.one{margin-top:10px}
 .warn.st{margin:6px 0 20px}
 li b,.step b{font-weight:700;color:var(--ink)}
 .src{font-size:15px;color:var(--muted);margin-top:32px;border-top:1px solid var(--rule);padding-top:12px}
+.stat{font-size:15px;color:var(--muted);margin:4px 0 0}
+.gx .stat.hors{margin-top:10px}
+.ghow{margin:4px 0 0}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));column-gap:24px;border-top:1px solid var(--rule)}
 .lk{display:block;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 0;min-height:44px;cursor:pointer;text-align:left;font-size:17px;color:var(--green)}
 .lk:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -498,6 +501,20 @@ F["s-souffler"].urgent=true;
 ["p-wubbels","p-aelterman","p-robbes"].forEach(i=>F[i].l.push("p-cles"));
 ["d-objets","d-bref"].forEach(i=>F[i].l.push("d-selon"));
 F["a-attitudes"].l.push("a-modele");
+/* Statut des connaissances (16.12.2026) */
+const STAT={lit:"Issu de la littérature",gt:"Synthèse du GT",pp:"Proposition pratique"};
+const STATDEF={postures:"lit",pieges:"lit",cadre:"lit",gestes:"gt",reperes:"gt",differencier:"gt",ados:"gt",protocoles:"pp",formulations:"pp",outils:"pp"};
+Object.values(F).forEach(f=>{if(!f.stat&&STATDEF[f.cat])f.stat=STATDEF[f.cat]});
+F["p-cles"].stat="gt";F["c-motiv"].stat="lit";
+const HORS="Complément hors documents du GT, à valider";
+F["c-niveaux"].hors="toute la fiche (Fiche E du CSPS ; Sugai & Horner ; Bissonnette et al.).";
+F["c-cible"].hors="toute la fiche (Fiche E du CSPS).";
+F.g05.hors="le tableau valeurs × contextes pour définir les comportements attendus (Bissonnette & Gauthier, 2024).";
+F.g18.hors="les étapes de l’enseignement des routines (Bissonnette & Gauthier, 2024).";
+F.g12.hors="la vigilance sur le contact physique (IRIS Center).";
+F["pr-refus"].hors="la vigilance sur la sortie de classe et l’appui IRIS Center.";
+const statLine=f=>(f.stat?`<p class="stat">Statut des connaissances : ${STAT[f.stat]}</p>`:"")+(f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:"");
+F.refs.pre=["Statut des connaissances","Chaque fiche indique en bas de page le statut de ce qu’elle contient. « Issu de la littérature » désigne un modèle décrit par ses auteurs, « Synthèse du GT » un repère tiré des documents du GT qui résument plusieurs sources, et « Proposition pratique » un protocole, une formulation ou un outil : des adaptations pratiques, pas des résultats de recherche. La mention « Complément hors documents du GT, à valider » signale un ajout qui ne vient pas des trois documents du GT."];
 /* Rendering */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -536,8 +553,8 @@ function viewCat(k){
   let h=`<h1 id="ptitle">${esc(c.t)}</h1>${n>1?`<p class="meta">${n} ${esc(c.u)}</p>`:""}<p class="one">${esc(c.d)}</p>`;
   if(ms.length>1)h+=`<div class="filters" role="group" aria-label="Filtrer par moment">${[["all","Tous"],...Object.entries(MOM).filter(([m])=>ms.includes(m))].map(([m,t])=>`<button data-f="${m}" aria-pressed="${filt==m}">${t}</button>`).join("")}</div>`;
   const shown=ids.filter(i=>filt=="all"||(F[i].m||[]).includes(filt));
-  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=shown.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p>`;return{h,crumb:c.t}}
-  if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p>`;return{h,crumb:c.t}}
+  if(c.of=="gestes"){const nos=ids.map(i=>+F[i].no),ex=[...new Set(ids.flatMap(i=>F[i].src.split(/\s*;\s*/).slice(1)))],src=[`Répertoire des gestes, gestes ${Math.min(...nos)} à ${Math.max(...nos)}`,...ex];h+=shown.map(i=>{const f=F[i],act=ACT.has(i);return`<section class="gx" id="x-${i}"><h2 tabindex="-1"><span class="no">${+f.no}</span>${esc(f.t)}</h2><p class="gone">${esc(f.one)}</p>${f.say?`<p class="glab">${act?"Exemple":"À dire"}</p>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`:""}${f.how?`<p class="glab">Comment</p><ul class="ghow">${f.how.map(x=>`<li>${emph(x)}</li>`).join("")}</ul>`:""}${f.v?`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`:""}${f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:""}${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").length?`<p class="gal">Voir aussi : ${(f.l||[]).filter(x=>F[x]&&F[x].cat!="gestes").map(x=>`<button class="tg" data-id="${x}">${esc(F[x].t)}</button>`).join(", ")}</p>`:""}</section>`}).join("")+`<p class="src">Source : ${src.map(esc).join(" · ")}</p><p class="stat">Statut des connaissances : ${STAT.gt}</p>`;return{h,crumb:c.t}}
+  if(k=="formulations"){h+=`<div class="fls">${ids.map(i=>{const f=F[i];return`<div class="fl"><p class="fa">Plutôt que « ${esc(f.avoid)} »</p><p class="say">« ${esc(f.say)} »</p></div>`}).join("")}</div><p class="src">Source : ${esc(F[ids[0]].src)}</p><p class="stat">Statut des connaissances : ${STAT.pp}</p>`;return{h,crumb:c.t}}
   if(k=="gestes"&&!c.fam){const fams=[...new Set(shown.map(i=>F[i].fam))];h+=fams.map(fm=>`<p class="fam">${esc(fm)}</p><div class="cards">${shown.filter(i=>F[i].fam==fm).map(card).join("")}</div>`).join("")}
   else h+=`<div class="cards">${shown.map(card).join("")}</div>`;
   return{h,crumb:c.t};
@@ -579,6 +596,7 @@ function viewFiche(id){
   const c=CATS[f.cat];
   const meta=[f.no&&f.cat=="gestes"?"Geste "+(+f.no):"",f.fam||"",...(f.m||[]).map(m=>MOM[m])].filter(Boolean);
   h=`<h1 id="ptitle">${esc(f.t)}</h1>${meta.length?`<p class="meta">${esc(meta.join(" · "))}</p>`:""}<p class="one">${esc(f.one)}</p>`;
+  if(f.pre)h+=`<h2>${esc(f.pre[0])}</h2><p style="margin:0">${esc(f.pre[1])}</p>`;
   if(f.q)h+=`<h2>Quand</h2><p style="margin:0">${esc(f.q)}</p>`;
   if(f.steps)h+=`<h2>${f.cat=="protocoles"?"Pas à pas":f.cat=="reperes"?"Semaine par semaine":"Les dix attitudes"}</h2><div class="steps">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${emph(s)}</span></div>`).join("")}</div>`;
   if(f.tbl)h+=`<h2>${esc(f.tl||"En bref")}</h2><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map((x,j)=>`<td>${tcell(f.tbl[0][j],x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -589,7 +607,7 @@ function viewFiche(id){
   if(f.pdf)h+=`<h2 class="dlh">Télécharger</h2><p style="margin:0"><a class="dl" href="outils/${f.pdf[0]}" download>PDF · ${f.pdf[1]} page${f.pdf[1]>1?"s":""}</a></p><p class="pdfnote">${esc(f.pdfnote)}</p><h2 class="ap">Aperçu</h2><div class="apercu">${Array.from({length:f.pdf[1]},(_,i)=>`<a href="outils/${f.pdf[0]}"><img src="outils/apercu/${f.pdf[0].replace(/\.pdf$/,"")}-${i+1}.jpg" alt="Page ${i+1} sur ${f.pdf[1]} de l’outil ${esc(f.t)}" loading="lazy"></a>`).join("")}</div>`;
   if(f.v)h+=`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`;
   if(f.l&&f.l.length)h+=`<h2>Voir aussi</h2><div class="links">${f.l.map(lk).join("")}</div>`;
-  h+=`<p class="src">Source : ${esc(f.src)}</p>`;
+  h+=`<p class="src">Source : ${esc(f.src)}</p>`+statLine(f);
   return{h,crumb:c.t};
 }
 function render(){
