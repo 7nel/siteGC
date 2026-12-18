@@ -73,6 +73,17 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Modifier de façon ciblée (Edit), ne pas réécrire le fichier.
 - Après modification : vérifier avec `open index.html`, en clair et en sombre, à large et à étroite largeur, et contrôler qu'aucun lien interne (`l: [...]`) ne pointe vers un id inexistant.
 
+- Critique n° 6 (18.12.2026, 25/40, point de vue d’un nouveau venu), corrections validées par Pauline (plan accepté) :
+  - Sous-titres des colonnes : « **Pour l’équipe** : 9 pistes que le groupe de travail (GT)… » et « **Pour ma classe** : 24 gestes, des protocoles, des outils à imprimer… » (repère de public dans le sous-titre, pas d’étiquette au-dessus du titre). Famille `postures` renommée « Postures en classe ».
+  - Menu en quatre groupes : Situation ; Geste ou outil ; Posture de leader (Point de départ et pistes, Postures en classe) ; Approfondir (Différenciation, Références, Veille, Mode d’emploi).
+  - Fiche `aide` « Mode d’emploi du site » (famille `references`) : trois manières d’entrer et glossaire (GT, piste, posture, geste, protocole, formulation, outil, statut). Liée depuis le menu et le pied de page. Exclue des résultats ordinaires de la recherche ; trouvée par les mots aide, mode d’emploi, glossaire, GT.
+  - Recherche : synonymes `SYN` (imprimer/pdf/outil → catalogue ; retard ; téléphone/portable ; insolent ; débutant/nouvel). Les cibles des synonymes sont des choix de Claude, à valider.
+  - Accueil : « à lire d’abord » retiré ; nombres étiquetés (« 3 fiches », « 19 outils », « gestes 1 à 5 ») ; « Outils à imprimer » dans « Pour commencer » de la colonne de droite.
+  - Catalogue des outils en deux groupes (`CLASSE`) : Pour ma classe (1.A, 1.B, 4.A, 4.B, 9.A, 9.B, auto-observation) ; Pour l’équipe (les autres, dont 1.C, destinée à la salle des maîtres). Bouton « Télécharger le PDF (n pages) ».
+  - Statut des connaissances suivi d’une glose (`STATX`) ; « institutionnalisation » glosé ; situations : « Pour aller plus loin, dans cet ordre » et « Le protocole complet du répertoire : … ». Aucune étape « Pas à pas » n’est liée à un geste : aucun intitulé ne correspond exactement à un geste du répertoire.
+  - Titre de l’onglet = titre de la fiche ouverte. Appuis des pistes limités à 68 caractères par ligne.
+  - Textes de Claude à valider : sous-titres des colonnes, fiche Mode d’emploi, gloses, regroupement des outils.
+
 ## Écarts assumés (par rapport à `~/Sites/CLAUDE.md`)
 
 | Point | Valeur ici | Raison / statut |
