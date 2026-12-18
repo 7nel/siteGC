@@ -84,6 +84,15 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
   - Titre de l’onglet = titre de la fiche ouverte. Appuis des pistes limités à 68 caractères par ligne.
   - Textes de Claude à valider : sous-titres des colonnes, fiche Mode d’emploi, gloses, regroupement des outils.
 
+- Critique n° 7 (18.12.2026, 26/40), corrections choisies par Pauline :
+  - Postures : restent dans la colonne de gauche ; sous-titre complété (« …et les postures en classe sur lesquelles elles s’appuient »).
+  - Menu aligné sur les colonnes : « Gestes professionnels » (Les 24 gestes, Protocoles, Formulations, Outils à imprimer, Différenciation), « Posture de leader », « Approfondir » (Références, Veille, Mode d’emploi). Le mode d’emploi nomme les colonnes par leurs titres visibles.
+  - Doublons gardés et nommés : protocoles « Obtenir le silence (protocole) » et « Refus de travail (protocole) » ; le lien depuis la situation retire « (protocole) ».
+  - Recherche : synonymes ajoutés (harcèlement, violence → Crise, Conflit, document cantonal ; stress, épuisement, burn-out → Besoin de souffler ; bruit, élèves qui parlent → Bavardage, Silence ; début de cours → Démarrer le cours) ; mots vides ignorés (`STOP2`) ; sans fiche contenant tous les mots, les plus proches sont proposées ; message exact ; « Crise d’un élève » et « Besoin de souffler » toujours proposés quand rien n’est trouvé. Le message précédent avait une espace normale avant « : », corrigé.
+  - Fil d’Ariane : séparateur « › », « Gestes › groupe » pour les gestes, « Situations » cliquable, « Aide » pour le mode d’emploi (label « Aide » aussi dans les résultats).
+  - Catalogue : « 19 outils en PDF », nombre de pages sur chaque ligne, phrase sur le 8.A en bas de page.
+  - Non fait : nom du site dans la barre des fiches (la barre n’a pas la place sur téléphone ; le titre d’onglet le porte) ; numéros 1 à 4 de « Comprendre et différencier » (non retenu) ; loupe qui ramène à l’accueil.
+
 ## Écarts assumés (par rapport à `~/Sites/CLAUDE.md`)
 
 | Point | Valeur ici | Raison / statut |
