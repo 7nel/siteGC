@@ -26,5 +26,4 @@ open index.html
 ## Points ouverts
 
 - Licence et mention des auteur·e·s : à définir (travail du GT).
-- Police chargée depuis Google Fonts : écart à la charte commune des sites (voir `CLAUDE.md`).
-- Références : quelques entrées incomplètes ou non vérifiées (voir `CLAUDE.md`).
+- Références : quelques entrées incomplètes ou non vérifiées (voir la section « Références : zones floues connues » de `CLAUDE.md`).
