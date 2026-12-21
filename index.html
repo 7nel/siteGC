@@ -172,9 +172,20 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 .cols2 .sub{margin-bottom:8px}
 /* Sommaire replié sous 903 px (colonnes empilées) : les situations restent à portée */
 .colt{display:none}
-.acc{padding:0 max(5vw,16px)}
-.acc p{margin:20px 0 0;padding:12px 18px;background:var(--warm);border-radius:3px;font-size:17px}
-.acc :is(a,button),.acf :is(a,button){display:inline;padding:4px 0;border:0;background:none;font:inherit;color:var(--green);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pres{padding:28px max(5vw,16px) 8px}
+.pres h2{border-top:0;padding-top:0}
+.pres p{max-width:68ch;margin:6px 0 0}
+.pres .go :is(button,a){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* Statut d’une piste : un rond dont la forme change (plein, moitié, vide, tireté) et toujours le mot à côté */
+.pst{display:inline-flex;align-items:center;gap:8px;font:400 15px/1.3 Arial,Helvetica,sans-serif;color:var(--muted);white-space:nowrap}
+.pst i{flex:none;width:12px;height:12px;border:2px solid var(--green);border-radius:50%}
+.pst.s-existe i{background:var(--green)}
+.pst.s-test i{background:linear-gradient(90deg,var(--green) 50%,transparent 50%)}
+.pst.s-valider i{border:2px dashed var(--rust)}
+@media(max-width:560px){#colA2 .en,.gtp .en{grid-template-columns:26px 1fr}#colA2 .pst,.gtp .pst{grid-column:2}}
+.body .gtp{list-style:none;margin:12px 0 0;padding:0}
+.body .gtp li{margin:0;padding:0}.body .gtp li::before{content:none}
+.acf :is(a,button){display:inline;padding:4px 0;border:0;background:none;font:inherit;color:var(--green);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .acf{display:block;font-size:16px;color:var(--muted)}
 @media(max-width:903px){.cols2 h2 .ct{display:none}
 .colt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -304,13 +315,17 @@ body:has(.panel.on)>:not(.panel){display:none!important}
     <div class="entry e-sit"><a class="en-b allsit" href="#sit-t">Situation</a><p class="en-t">Situation</p><p class="en-l" id="enl-sit"><a href="#sit-t" class="allsit">Situations courantes</a></p></div>
     <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-geste">Gestes professionnels<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Gestes professionnels</p><p class="en-l" id="enl-geste"><button data-cat="gestes">Les 24 gestes</button><button data-cat="protocoles">Protocoles</button><button data-cat="formulations">Formulations</button><button data-cat="outils">Outils à imprimer</button><button data-cat="differencier">Différenciation</button></p></div>
     <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-pl">Posture de leader<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Posture de leader</p><p class="en-l" id="enl-pl"><button data-id="pi0">Point de départ et pistes</button><button data-cat="postures">Postures en classe</button></p></div>
-    <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-appro">Approfondir<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Approfondir</p><p class="en-l" id="enl-appro"><button data-id="refs">Références</button><button data-cat="veille">Veille</button><button data-id="aide">Mode d’emploi</button></p></div>
+    <div class="entry"><button type="button" class="en-b" aria-expanded="false" aria-controls="enl-appro">Approfondir<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><p class="en-t">Approfondir</p><p class="en-l" id="enl-appro"><button data-id="gt">Notre travail</button><button data-id="refs">Références</button><button data-cat="veille">Veille</button><button data-id="aide">Mode d’emploi</button></p></div>
   </nav>
 </div></div></header>
 
 <p id="live" class="sr" aria-live="polite"></p>
 <div id="main" role="main">
-<div class="acc" id="acc" hidden><div class="wrap"><p><b>Collègues, pouvez-vous nous aider ?</b> <span id="accn"></span> <button class="tl" data-id="refs">Voir les références à compléter</button></p></div></div>
+<section class="sec pres" aria-labelledby="pres-t"><div class="wrap">
+  <h2 id="pres-t">Le travail de notre groupe</h2>
+  <p>Des enseignants du CO ont mis en commun leurs regards et leurs expériences pour chercher des manières d’agir, de comprendre et de se soutenir. Ce site présente ce travail et les outils qui en sont issus.</p>
+  <p class="go"><button data-id="gt">Découvrir notre travail</button></p>
+</div></section>
 <section class="band sec som" aria-label="Sommaire"><div class="wrap"><div class="cols2">
   <div><h2><span class="ct">Posture de leader</span><button type="button" class="colt" aria-expanded="false">Posture de leader<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></h2><p class="sub"><b>Pour l’équipe</b> : 9 pistes que le groupe de travail (GT) Gestion de classe propose à l’établissement, et les postures en classe sur lesquelles elles s’appuient.</p>
     <h3 class="grp">Pour commencer</h3><ul class="ent" id="colA1"></ul>
@@ -330,7 +345,7 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 
 <footer class="band"><div class="wrap">
   <div class="cols">
-    <div><h2>Le GT</h2><p>Le GT Gestion de classe réunit des enseignants du CO pour partager des pratiques. Les fiches résument les documents du groupe ; la Veille ajoute chaque mois les publications récentes.</p><p><button class="tl" data-id="aide">Mode d’emploi du site</button></p></div>
+    <div><h2>Le GT</h2><p>Le GT Gestion de classe réunit des enseignants du CO pour partager des pratiques. Les fiches résument les documents du groupe ; la Veille ajoute chaque mois les publications récentes.</p><p><button class="tl" data-id="gt">Découvrir notre travail</button></p><p><button class="tl" data-id="aide">Mode d’emploi du site</button></p></div>
   </div>
   <small>Sources : Dossier des pistes (GT Gestion de classe) · Répertoire de posture et de gestion de classe (nov. 2026) · Synthèse différenciation et posture avec les adolescents. Aucune donnée d’élève sur ce site.</small>
 </div></footer>
@@ -552,6 +567,7 @@ const PDF={"1A":["1a-postures-en-bref.pdf",1],"1B":["1b-fiche-detaillee-postures
  ["AO","Auto-observation sur 10 minutes","10 items cotés 0-1-2. La cotation est réservée à l’auto-observation, jamais lors d’une visite.",null]
 ].forEach(([k,t,one,p])=>{const pdf=PDF[k];add("outils","o-"+k,{t,one,pdf,pdfnote:k=="1C"?"Affiche au format A3, version du 15 décembre 2026.":/^(9A|9B|AO)$/.test(k)?"Mis en page le 15 décembre 2026 d’après la synthèse et le répertoire du GT. Le statut figure en haut du PDF.":"Tiré du dossier des pistes du GT, version du 14 décembre 2026. Le statut (projet ou proposition) figure en haut du PDF.",v:pdf?undefined:"PDF à ajouter après validation.",l:p?["pi"+p]:["o-2C"],m:[],src:k=="9A"?S+" §2":k=="9B"?S+" §7":p?D+", piste "+p:R+" §6"})});
 
+add("references","gt",{t:"Notre travail",one:"Chercher ensemble des manières d’agir, de comprendre et de se soutenir.",gt:true,pre:["Pourquoi ce groupe","Le groupe de travail (GT) Gestion de classe a été créé pour répondre aux enjeux actuels de l’enseignement, à partir de ce que nous observons dans l’établissement. Nous avons mis en commun nos regards et nos expériences."],hl:"Comment nous travaillons",how:["En grand groupe : nous avons commencé tous ensemble.","En deux sous-groupes : « Posture de leader » et « Gestes professionnels » avancent maintenant en parallèle.","En se coordonnant : les deux sous-groupes accordent leur travail au fur et à mesure."],l:["pi0","aide"],src:"Rédigé pour ce site d’après le GT (décembre 2026)"});
 add("references","aide",{t:"Mode d’emploi du site",one:"Trouver vite quoi faire en classe, à partir des documents du groupe de travail (GT) Gestion de classe de l’établissement.",how:["J’ai une situation : partir de ce que vous vivez (bavardage, refus, conflit…). La page donne les étapes, une phrase à dire, puis les fiches à lire dans l’ordre.","Le sommaire : la colonne « Gestes professionnels », pour votre classe, rassemble les gestes, protocoles, formulations, outils à imprimer et repères sur les élèves ; la colonne « Posture de leader », pour l’équipe, présente les 9 pistes que le GT propose à l’établissement et les postures en classe. Le menu suit la même répartition.","La recherche : tapez un ou deux mots (silence, retard, remplaçant). Une fiche n’est trouvée que si elle contient tous les mots."],hl:"Trois manières d’entrer",more:[["Les mots du site",["Le GT : le groupe de travail « Gestion de classe », des enseignants du CO qui ont rédigé les documents repris ici.","Piste : une proposition d’équipe faite à l’établissement (mentorat, intervisions…), pas un geste de classe. Son statut (dispositif existant, projet, projet à tester ou proposition à valider) dit où elle en est.","Posture : une manière d’accompagner les élèves dans une tâche (contrôle, accompagnement, lâcher-prise…). Aucune n’est idéale, on en change selon le moment.","Geste professionnel : une action concrète en classe, numérotée de 1 à 24 comme dans le répertoire du GT.","Protocole : une suite d’étapes courtes pour un moment qui revient ou qui coince.","Formulation : une phrase à dire à la place d’une autre, pour décrire le comportement et non la personne.","Outil : un canevas, une grille ou une fiche en PDF, à imprimer et à remplir. Son numéro (2.C, 4.A) est celui du dossier des pistes.","Statut des connaissances : indiqué en bas de chaque fiche, il dit d’où vient son contenu (la recherche, une synthèse du GT ou une adaptation pratique)."]]],l:["refs","pi0"],m:[],src:"Rédigé pour ce site d’après les documents du GT (décembre 2026)"});
 add("references","o-canton",{t:"Document cantonal « Comportement-défi »",one:"Fiches du Service de l’enseignement du Valais pour prévenir, encadrer et gérer les comportements-défis. Document en préparation : lien à ajouter dès sa diffusion.",hl:"Ce qu’on y trouvera",how:["Comportements qui persistent malgré la prévention en classe","Sanctions éducatives","Crise d’un élève","Rencontre avec les parents","Ressources et démarches cantonales"],v:"Ce site n’en reprend pas le contenu : il y renvoie, pour ne pas créer de doublon.",l:["pr-gradue","pr-conflit","g24"],m:[],src:"Service de l’enseignement du canton du Valais (version de travail, non diffusée)"});
 
@@ -593,7 +609,7 @@ const statLink=k=>`<p class="stat"><button class="slk" data-id="refs">Statut des
 const horsLine=f=>f.hors?`<p class="stat hors">${HORS} : ${esc(f.hors)}</p>`:"";
 const statLine=f=>f.stat?statLink(f.stat):"";
 F.refs.pre=["Statut des connaissances","Chaque fiche de contenu (postures, gestes, repères, protocoles, formulations, outils) indique en bas de page le statut de ce qu’elle contient. « Issu de la littérature » désigne un modèle décrit par ses auteurs, « Synthèse du GT » un repère tiré des documents du GT qui résument plusieurs sources, et « Adaptation pratique » un protocole, une formulation ou un outil : une mise en pratique, pas un résultat de recherche. La mention « Complément hors documents du GT, à valider » signale un ajout qui ne vient pas des trois documents du GT. Les pistes, elles, indiquent sous leur titre leur statut au GT : dispositif existant, projet, projet à tester ou proposition à valider."];
-/* Références à compléter : affichées sur l’accueil, dans Références et sur chaque fiche concernée. Retirer une entrée dès que la source est complète. */
+/* Références à compléter : affichées en bas de la page Références et de chaque fiche concernée. Retirer une entrée dès que la source est complète. */
 const ACOMP=[
  {k:"Guide ontarien",re:/guide ontarien/i,x:"titre exact et année du guide sur la différenciation utilisé dans la synthèse du GT"},
  {k:"Rodet",re:/Rodet/,x:"prénom, année et titre du texte sur les plans de rétroaction"},
@@ -603,19 +619,21 @@ const ACOMP=[
 ];
 ACOMP.forEach(a=>{a.ids=Object.values(F).filter(f=>f.cat!="references"&&f.cat!="veille"&&a.re.test(JSON.stringify([f.one,f.src,f.how,f.tbl,f.tl,f.hl,f.more,f.v,f.appuis]))).map(f=>f.id)});
 const acompLine=f=>{const a=ACOMP.filter(x=>x.ids.includes(f.id));return a.length?`<div class="warn acomp"><b>${a.length>1?"Références":"Référence"} à compléter</b>${a.map(x=>`${esc(x.k)} : ${esc(x.x)}.`).join(" ")} ${a.length>1?"Si vous les avez, signalez-les":"Si vous l’avez, signalez-la"} au GT.</div>`:""};
-if(ACOMP.length){const n=ACOMP.length;document.getElementById("accn").textContent=n>1?`Il manque des informations sur ${n} sources du site.`:"Il manque des informations sur une source du site.";document.getElementById("acc").hidden=false}
 const acompListe=()=>ACOMP.length?`<h2 id="acomp">Références à compléter</h2><p style="margin:0">Il manque des informations sur ces sources. Si vous les avez, signalez-les au GT.</p><ul>${ACOMP.map(a=>`<li><b>${esc(a.k)}</b> : ${esc(a.x)}.<span class="acf">Fiches concernées : ${a.ids.map(i=>`<button class="tl" data-id="${i}">${esc(F[i].t)}</button>`).join(", ")}</span></li>`).join("")}</ul>`:"";
 /* Rendering */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inCat=(f,k)=>{const c=CATS[k]||{};return f.cat==(c.of||k)&&(!c.fam||f.fam==c.fam)};
 const count=k=>Object.values(F).filter(f=>inCat(f,k)&&(k!="veille"||f.id!="v-methode")&&f.id!="pi0").length;
-const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":f.id=="aide"?"Aide":CATS[f.cat].t;return c};
+const label=id=>{const f=F[id];if(!f)return"";const c=f.sit?"Situation":f.id=="aide"?"Aide":f.id=="gt"?"Le GT":CATS[f.cat].t;return c};
 const famRow=k=>{const c=CATS[k],n=count(k);return`<li><button class="fr" data-cat="${k}"><span class="tt">${esc(c.t)}</span><span class="nn" aria-hidden="true">${n} ${k=="veille"?"note"+(n>1?"s":""):"fiche"+(n>1?"s":"")}</span><span class="dd">${esc(c.td||c.d)}</span></button></li>`};
 const ent=(attr,t,no,nn)=>`<li><button class="en" ${attr}>${no!=null?`<span class="no" aria-hidden="true">${no}</span>`:`<span class="no"></span>`}<span class="tt">${t}</span>${nn?`<span class="nn" aria-hidden="true">${nn}</span>`:""}</button></li>`;
 const fam=k=>{const n=count(k),u=k=="outils"?"outil":"fiche";return`<li><button class="en fa" data-cat="${k}"><span class="tt">${esc(CATS[k].t)}</span><span class="nn" aria-hidden="true">${n} ${u}${n>1?"s":""}</span></button></li>`};
 $("#colA1").innerHTML=`<li><button class="en fa" data-id="pi0"><span class="tt">Notre point de départ</span></button></li>`+fam("postures");
-$("#colA2").innerHTML=PISTES.map(p=>ent(`data-id="pi${p.n}"`,esc(p.t),p.n,"")).join("");
+const PST={"Dispositif existant":"existe","Projet à tester":"test","Projet":"projet","Proposition à valider":"valider"};
+const pst=x=>PST[x]?`<span class="pst s-${PST[x]}"><i aria-hidden="true"></i>${esc(x)}</span>`:"";
+const pisteLi=p=>`<li><button class="en" data-id="pi${p.n}"><span class="no" aria-hidden="true">${p.n}</span><span class="tt">${esc(p.t)}</span>${pst(p.pub)}</button></li>`;
+$("#colA2").innerHTML=PISTES.map(pisteLi).join("");
 const numFam=(k,no)=>{const n=count(k);return ent(`data-cat="${k}"`,esc(CATS[k].t),no,CATS[k].of=="gestes"?`gestes ${no.replace("–"," à ")}`:`${n} fiche${n>1?"s":""}`)};
 const rng=k=>{const ns=Object.values(F).filter(f=>inCat(f,k)).map(f=>+f.no);return Math.min(...ns)+"–"+Math.max(...ns)};
 $("#colB2").innerHTML=["reperes","protocoles","formulations","outils"].map(fam).join("");
@@ -695,12 +713,12 @@ function viewFiche(id){
   const c=CATS[f.cat];
   const meta=[f.no&&f.cat=="gestes"?"Geste "+(+f.no):"",f.fam||"",(f.m||[]).length?"Moment : "+f.m.map(m=>MOM[m].toLowerCase()).join(", "):""].filter(Boolean);
   h=`<h1 id="ptitle">${esc(f.t)}</h1>${meta.length?`<p class="meta">${esc(meta.join(" · "))}</p>`:""}<p class="one">${esc(f.one)}</p>`;
-  if(f.id=="refs")h+=acompListe();
   if(f.pre)h+=`<h2>${esc(f.pre[0])}</h2><p style="margin:0">${esc(f.pre[1])}</p>`;
   if(f.q)h+=`<h2>Quand</h2><p style="margin:0">${esc(f.q)}</p>`;
   if(f.steps)h+=`<h2>${f.cat=="protocoles"?"Pas à pas":f.cat=="reperes"?"Semaine par semaine":"Les dix attitudes"}</h2><div class="steps">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${emph(s)}</span></div>`).join("")}</div>`;
   if(f.tbl)h+=`<h2>${esc(f.tl||"En bref")}</h2><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map((x,j)=>`<td>${tcell(f.tbl[0][j],x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   if(f.how)h+=`<h2>${f.hl||(f.cat=="comprendre"?"Ce qu’on sait":"Comment")}</h2><ul${f.id=="refs"?' class="refs"':""}>${f.how.map(x=>`<li>${f.id=="refs"?esc(x).replace(/https?:\/\/[^\s<]+[^\s<.,;)]/g,u=>`<a href="${u}" rel="noopener">${u}</a>`):emph(x)}</li>`).join("")}</ul>`;
+  if(f.gt)h+=`<h2>Où en sont les 9 pistes</h2><p style="margin:0">Une piste est une proposition faite à l’établissement. La pastille indique où elle en est.</p><ol class="ent gtp">${PISTES.map(pisteLi).join("")}</ol><h2>Ce que vous trouverez pour votre classe</h2><ul class="ent gtp">${[["gestes","Les 24 gestes"],["protocoles","Protocoles"],["formulations","Formulations"],["outils","Outils à imprimer"]].map(([k,t])=>`<li><button class="en fa" data-cat="${k}"><span class="tt">${t}</span></button></li>`).join("")}</ul>`;
   if(f.more)h+=f.more.map(([t,x])=>`<h2>${esc(t)}</h2>`+(Array.isArray(x)?`<ul>${x.map(i=>`<li>${emph(i)}</li>`).join("")}</ul>`:`<p style="margin:0">${esc(x)}</p>`)).join("");
   if(f.avoid)h+=`<h2>Éviter</h2><p style="margin:0;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
   if(f.say){const act=ACT.has(f.id);h+=`<h2>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h2>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`}
@@ -708,7 +726,7 @@ function viewFiche(id){
   if(f.v)h+=`<div class="warn"><b>Vigilance</b>${esc(f.v)}</div>`;
   h+=horsLine(f);
   if(f.l&&f.l.length)h+=`<h2>Voir aussi</h2><div class="links">${f.l.map(lk).join("")}</div>`;
-  h+=acompLine(f);
+  h+=f.id=="refs"?acompListe():acompLine(f);
   h+=`<p class="src">Source : ${esc(f.src)}</p>`+statLine(f);
   return{h,crumb:c.t};
 }
@@ -718,13 +736,13 @@ function render(){
   if(!top){$("#panel").classList.remove("on");document.body.classList.remove("reading");setMain(false);markMenu(null);return}
   const gk=top.id&&F[top.id]&&F[top.id].cat=="gestes"?Object.keys(CATS).find(k=>CATS[k].fam==F[top.id].fam):null;
   const v=top.cat?viewCat(top.cat):gk?viewCat(gk):viewFiche(top.id);
-  $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id],ck=top.cat||gk,SEP='<span class="sep" aria-hidden="true">›</span>';$("#crumb").innerHTML=top.id=="aide"?`<span aria-current="page">Aide</span>`:ff&&ff.sit?`<a class="cl allsit" href="#sit-t">Situations</a>`:ck&&CATS[ck]&&CATS[ck].of?`<button class="cl" data-cat="gestes">Gestes</button>${SEP}<span aria-current="page">${esc(CATS[ck].t)}</span>`:ff&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
+  $("#pbody").innerHTML=v.h;{const ff=top.id&&F[top.id],ck=top.cat||gk,SEP='<span class="sep" aria-hidden="true">›</span>';$("#crumb").innerHTML=top.id=="aide"||top.id=="gt"?`<span aria-current="page">${top.id=="gt"?"Le GT":"Aide"}</span>`:ff&&ff.sit?`<a class="cl allsit" href="#sit-t">Situations</a>`:ck&&CATS[ck]&&CATS[ck].of?`<button class="cl" data-cat="gestes">Gestes</button>${SEP}<span aria-current="page">${esc(CATS[ck].t)}</span>`:ff&&CATS[ff.cat]?`<button class="cl" data-cat="${ff.cat}">${esc(v.crumb)}</button>`:`<span aria-current="page">${esc(v.crumb)}</span>`}
   {const f=top.id&&F[top.id],pr=$("#print");pr.textContent=f&&f.pdf?"Imprimer le PDF":"Imprimer";pr.classList.toggle("haspdf",!!(f&&f.pdf));pr.setAttribute("aria-label",f&&f.pdf?"Imprimer le PDF de l’outil":"Imprimer cette fiche ou l’enregistrer en PDF")}
   $("#panel").classList.add("on");document.body.classList.add("reading");setMain(true);markMenu(top);
 }
 // Rubrique en cours dans le menu (pages seulement ; rien sur l’accueil)
 function markMenu(top){const f=top&&top.id&&F[top.id],k=top&&(top.cat||(f&&f.cat)),c=k&&CATS[k]||{};
-  const h=!top?"":f&&f.sit?"sit-t":k=="gestes"||c.of=="gestes"?"gestes":k=="outils"?"outils":k=="pistes"?"pi0":k=="postures"?"postures":k=="protocoles"?"protocoles":k=="formulations"?"formulations":top.id=="aide"?"aide":k=="differencier"?"differencier":k=="veille"?"veille":k=="references"||(top.id=="refs")?"refs":"";
+  const h=!top?"":f&&f.sit?"sit-t":k=="gestes"||c.of=="gestes"?"gestes":k=="outils"?"outils":k=="pistes"?"pi0":k=="postures"?"postures":k=="protocoles"?"protocoles":k=="formulations"?"formulations":top.id=="aide"||top.id=="gt"?top.id:k=="differencier"?"differencier":k=="veille"?"veille":k=="references"||(top.id=="refs")?"refs":"";
   document.querySelectorAll(".entries [aria-current]").forEach(a=>a.removeAttribute("aria-current"));document.querySelectorAll(".entry.cur").forEach(e=>e.classList.remove("cur"));
   const a=h&&document.querySelector(`.entries .en-l a[href="#${h}"]`);if(a){a.setAttribute("aria-current","page");a.closest(".entry").classList.add("cur")}}
 function setMain(r){const m=$("#main"),p=$("#panel");if(r){m.removeAttribute("role");p.setAttribute("role","main")}else{p.removeAttribute("role");m.setAttribute("role","main")}}
@@ -784,7 +802,7 @@ const STOP2=/^(quoi|comment|faire|fait|mon|mes|elle|ils|elles|leur|leurs|tout|to
 const words=q=>q.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.test(w)&&!STOP2.test(w)).map(w=>w.slice(0,Math.min(w.length,6)));
 const reW=w=>new RegExp("(^|[^a-z0-9])"+w);
 const sugg=q=>{const ws=words(q).map(reW);if(!ws.length)return[];return SIT.filter(x=>x[0]!="s-souffler").map(x=>{const f=F[x[0]],hay=norm([x[1],f.one,...f.l.map(i=>F[i]?F[i].t+" "+F[i].one+" "+(F[i].how||[]).join(" ")+" "+(F[i].say||""):"")].join(" "));return[x,ws.reduce((n,r)=>n+(r.test(hay)?1:0),0)]}).filter(y=>y[1]>0).sort((a,b)=>b[1]-a[1]).map(y=>y[0]).slice(0,4)};
-const SYN=[[/^(harcel|violen|agress|bagarr|menac|frapp)/,["s-crise","s-conflit","o-canton"]],[/^(stress|epuis|burn|fatigu|craqu|deprim|souffr|soutien)/,["s-souffler"]],[/^(bruit|parlent|bavardent|agite|agitat)/,["s-bavard","s-silence"]],[/^(debut|commenc|entree|arrivee)/,["s-debut"]],[/^(imprim|pdf|outil|fiche a remplir|canevas|grille)/,["cat:outils"]],[/^(retard|ponctu)/,["s-debut","pr-gradue"]],[/^(telephone|portable|natel)/,["pr-gradue","g20"]],[/^(insolen|impoli|provoc|insult)/,["s-conflit","s-refus"]],[/^(debutant|nouvel|nouveau|nouvelle)/,["pi3","s-remplacant"]],[/^(aide|mode d|glossaire|comment utiliser|gt$|groupe de travail)/,["aide"]]];
+const SYN=[[/^(harcel|violen|agress|bagarr|menac|frapp)/,["s-crise","s-conflit","o-canton"]],[/^(stress|epuis|burn|fatigu|craqu|deprim|souffr|soutien)/,["s-souffler"]],[/^(bruit|parlent|bavardent|agite|agitat)/,["s-bavard","s-silence"]],[/^(debut|commenc|entree|arrivee)/,["s-debut"]],[/^(imprim|pdf|outil|fiche a remplir|canevas|grille)/,["cat:outils"]],[/^(retard|ponctu)/,["s-debut","pr-gradue"]],[/^(telephone|portable|natel)/,["pr-gradue","g20"]],[/^(insolen|impoli|provoc|insult)/,["s-conflit","s-refus"]],[/^(debutant|nouvel|nouveau|nouvelle)/,["pi3","s-remplacant"]],[/^(aide|mode d|glossaire|comment utiliser|gt$|groupe de travail)/,["gt","aide"]]];
 const synCards=q=>{const ws=q.split(/[^a-z0-9]+/).filter(Boolean),ids=[...new Set(SYN.filter(([r])=>ws.some(w=>r.test(w))||r.test(q)).flatMap(x=>x[1]))];return ids.map(x=>x.startsWith("cat:")?(c=>`<button class="card" data-cat="${c}"><span class="ck">Famille</span><b>${esc(CATS[c].t)}</b><span>${esc(CATS[c].td||CATS[c].d)}</span></button>`)(x.slice(4)):F[x]?`<button class="card" data-id="${x}">${label(x)!=F[x].t?`<span class="ck">${esc(label(x))}</span>`:""}<b>${esc(F[x].t)}</b><span>${esc(F[x].one)}</span></button>`:"").join("")};
 $("#q").addEventListener("input",e=>{
   const q=norm(e.target.value.trim());

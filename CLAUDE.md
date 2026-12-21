@@ -114,7 +114,7 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - *Résonances* (nov. 2024) : n° 3, p. 14–15 (notice r-libre TÉLUQ) ; volume ou année scolaire non vérifiés.
 - Fiche E (Schürch et al., 2024) : sous-titre tronqué et liste d'auteurs non revérifiés (edudoc.ch refuse les lectures automatiques ; à contrôler dans un navigateur).
 - CSPS, guide ontarien, Rodet, sous-titre de la fiche E : en attente, Pauline demande à un collègue (15.12.2026). Ne pas chercher à les compléter d'ici là.
-- 21.12.2026, demande de Pauline : ces quatre sources, et « Prud’homme et Bergeron » (`d-def`), sont signalées sur le site (encadré d’accueil `#acc`, section « Références à compléter » de la page Références, mention `.acomp` sur chaque fiche concernée). Tout vient de la liste `ACOMP` de `index.html` : retirer une entrée dès que la source est complète ; liste vide, tout disparaît.
+- 21.12.2026, demande de Pauline : ces quatre sources, et « Prud’homme et Bergeron » (`d-def`), sont signalées en bas de page seulement (section « Références à compléter » de la page Références, mention `.acomp` sur chaque fiche concernée ; plus rien sur l’accueil, demande de Pauline du même jour). Tout vient de la liste `ACOMP` de `index.html` : retirer une entrée dès que la source est complète ; liste vide, tout disparaît.
 - Contrôles dans les textes intégraux (Gaudreau & Nadeau, Blaya et al., Pelgrims) : en suspens, notés par Pauline (21.12.2026).
 - CSPS (2018), cité dans `c-suisse` : absent de la liste. Probablement le dossier CSPS « Différenciation pédagogique et compensation des désavantages » (oct. 2018, mis à jour en déc. 2024, edudoc record 132786), auteurs non vérifiés.
 - Guide ontarien : non identifié avec certitude (« À l'écoute de chaque élève grâce à la différenciation pédagogique » ou « L'apprentissage pour tous », 2013). Absent de la liste ; à préciser d'après la source de la synthèse.
@@ -143,3 +143,6 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
   - Le menu reste visible sur les pages (l’en-tête perd alors titre et recherche) ; `markMenu()` marque la rubrique en cours (`aria-current="page"`, souligné épais ; en mode titres, le titre du groupe est souligné).
   - Champ de recherche blanc dans les deux thèmes.
   - Sommaire : « Notre point de départ » porte « à lire d’abord » à droite ; liens `.tg` d’au moins 24 px de haut.
+- Vitrine du GT (21.12.2026, but principal donné par Pauline : faire découvrir et comprendre le travail aux collègues qui n’étaient pas dans le groupe) :
+  - Accueil : présentation « Le travail de notre groupe » (`.pres`) avant les deux colonnes, avec un lien vers la page `gt` « Notre travail » (aussi dans Approfondir et le pied de page). L’histoire du GT vient du message de Pauline du 21.12.2026 ; ne rien y ajouter sans elle.
+  - Statut de chaque piste en pastille (`pst()`, classes `.s-existe`, `.s-test`, `.s-projet`, `.s-valider`) : un rond dont la forme change, toujours avec le mot. Exception demandée par Pauline à la règle « pas de pastilles » de `DESIGN.md`. Le texte vient du champ `pub`.

@@ -236,7 +236,7 @@ Angles presque droits (3 px) pour tout ce qui a un fond : champ de recherche, bo
 - **Do** garder les mouvements courts (0,15 s), coupés si l'utilisateur demande moins d'animations.
 
 ### Don't:
-- **Don't** ajouter de cartes arrondies à gros chiffres, de pastilles, de surtitres ni de barre de couleur à gauche.
+- **Don't** ajouter de cartes arrondies à gros chiffres, de pastilles (seule exception, demandée le 21.12.2026 : le petit rond de statut des pistes, `.pst`), de surtitres ni de barre de couleur à gauche.
 - **Don't** utiliser d'ombre portée.
 - **Don't** charger de police ou de ressource externe.
 - **Don't** mettre de rouille en texte courant, ni sur vert pâle en petite taille.
