@@ -598,10 +598,11 @@ const ACOMP=[
  {k:"Guide ontarien",re:/guide ontarien/i,x:"titre exact et année du guide sur la différenciation utilisé dans la synthèse du GT"},
  {k:"Rodet",re:/Rodet/,x:"prénom, année et titre du texte sur les plans de rétroaction"},
  {k:"CSPS (2018)",re:/CSPS \(2018\)/,x:"auteurs et titre exact du document sur la compensation des désavantages"},
- {k:"Fiche E du CSPS (Schürch et al., 2024)",re:/Fiche E\b/,x:"sous-titre complet et liste des auteurs à contrôler"}
+ {k:"Fiche E du CSPS (Schürch et al., 2024)",re:/Fiche E\b/,x:"sous-titre complet et liste des auteurs à contrôler"},
+ {k:"Prud’homme et Bergeron",re:/Prud’homme et Bergeron/,x:"année et titre du texte d’où vient la définition de la différenciation"}
 ];
 ACOMP.forEach(a=>{a.ids=Object.values(F).filter(f=>f.cat!="references"&&f.cat!="veille"&&a.re.test(JSON.stringify([f.one,f.src,f.how,f.tbl,f.tl,f.hl,f.more,f.v,f.appuis]))).map(f=>f.id)});
-const acompLine=f=>{const a=ACOMP.filter(x=>x.ids.includes(f.id));return a.length?`<div class="warn acomp"><b>Référence à compléter</b>${a.map(x=>`${esc(x.k)} : ${esc(x.x)}.`).join(" ")} Si vous l’avez, signalez-la au GT.</div>`:""};
+const acompLine=f=>{const a=ACOMP.filter(x=>x.ids.includes(f.id));return a.length?`<div class="warn acomp"><b>${a.length>1?"Références":"Référence"} à compléter</b>${a.map(x=>`${esc(x.k)} : ${esc(x.x)}.`).join(" ")} ${a.length>1?"Si vous les avez, signalez-les":"Si vous l’avez, signalez-la"} au GT.</div>`:""};
 if(ACOMP.length){const n=ACOMP.length;document.getElementById("accn").textContent=n>1?`Il manque des informations sur ${n} sources du site.`:"Il manque des informations sur une source du site.";document.getElementById("acc").hidden=false}
 const acompListe=()=>ACOMP.length?`<h2 id="acomp">Références à compléter</h2><p style="margin:0">Il manque des informations sur ces sources. Si vous les avez, signalez-les au GT.</p><ul>${ACOMP.map(a=>`<li><b>${esc(a.k)}</b> : ${esc(a.x)}.<span class="acf">Fiches concernées : ${a.ids.map(i=>`<button class="tl" data-id="${i}">${esc(F[i].t)}</button>`).join(", ")}</span></li>`).join("")}</ul>`:"";
 /* Rendering */
