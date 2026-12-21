@@ -173,6 +173,12 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 /* Sommaire replié sous 903 px (colonnes empilées) : les situations restent à portée */
 .colt{display:none}
 .pres{padding:28px max(5vw,16px) 8px}
+.pres .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:start}
+.pres h3.grp{margin-top:6px}
+@media(max-width:903px){.pres .wrap{grid-template-columns:1fr}}
+.vol{margin:28px 0 0;padding:14px 18px;background:var(--tint);border-radius:3px}
+.vol h2{margin:0 0 4px!important}.vol p{margin:4px 0 0}.vol ul{margin:4px 0}
+.vol :is(a,button){display:inline-block;padding:3px 0;border:0;background:none;font:inherit;color:var(--green);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pres h2{border-top:0;padding-top:0}
 .pres p{max-width:68ch;margin:6px 0 0}
 .pres .go :is(button,a){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -321,10 +327,11 @@ body:has(.panel.on)>:not(.panel){display:none!important}
 
 <p id="live" class="sr" aria-live="polite"></p>
 <div id="main" role="main">
-<section class="sec pres" aria-labelledby="pres-t"><div class="wrap">
+<section class="sec pres" aria-labelledby="pres-t"><div class="wrap"><div>
   <h2 id="pres-t">Le travail de notre groupe</h2>
-  <p>Des enseignants du CO ont mis en commun leurs regards et leurs expériences pour chercher des manières d’agir, de comprendre et de se soutenir. Ce site présente ce travail et les outils qui en sont issus.</p>
-  <p class="go"><button data-id="gt">Découvrir notre travail</button></p>
+  <p>Nous avons mis en commun nos regards et nos expériences pour chercher des manières d’agir, de comprendre et de nous soutenir. Ce site présente ce travail et les outils qui en sont issus.</p>
+  <p class="go"><button data-id="gt">Découvrir notre travail</button></p></div>
+  <div><h3 class="grp">Trois fiches à découvrir</h3><ul class="ent" id="une"></ul></div>
 </div></section>
 <section class="band sec som" aria-label="Sommaire"><div class="wrap"><div class="cols2">
   <div><h2><span class="ct">Posture de leader</span><button type="button" class="colt" aria-expanded="false">Posture de leader<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></h2><p class="sub"><b>Pour l’équipe</b> : 9 pistes que le groupe de travail (GT) Gestion de classe propose à l’établissement, et les postures en classe sur lesquelles elles s’appuient.</p>
@@ -633,6 +640,9 @@ $("#colA1").innerHTML=`<li><button class="en fa" data-id="pi0"><span class="tt">
 const PST={"Dispositif existant":"existe","Projet à tester":"test","Projet":"projet","Proposition à valider":"valider"};
 const pst=x=>PST[x]?`<span class="pst s-${PST[x]}"><i aria-hidden="true"></i>${esc(x)}</span>`:"";
 const pisteLi=p=>`<li><button class="en" data-id="pi${p.n}"><span class="no" aria-hidden="true">${p.n}</span><span class="tt">${esc(p.t)}</span>${pst(p.pub)}</button></li>`;
+/* Trois fiches mises en avant sur l’accueil : choix provisoire, au GT de décider */
+const UNE=[["g01","un geste"],["o-4A","un outil"],["pi5","une piste"]];
+$("#une").innerHTML=UNE.map(([i,k])=>`<li><button class="en fa" data-id="${i}"><span class="tt">${esc(F[i].t)}</span><span class="nn">${k}</span></button></li>`).join("");
 $("#colA2").innerHTML=PISTES.map(pisteLi).join("");
 const numFam=(k,no)=>{const n=count(k);return ent(`data-cat="${k}"`,esc(CATS[k].t),no,CATS[k].of=="gestes"?`gestes ${no.replace("–"," à ")}`:`${n} fiche${n>1?"s":""}`)};
 const rng=k=>{const ns=Object.values(F).filter(f=>inCat(f,k)).map(f=>+f.no);return Math.min(...ns)+"–"+Math.max(...ns)};
@@ -671,6 +681,11 @@ const gid=x=>"g"+String(x).padStart(2,"0");
 const tcell=(h,x)=>h=="Geste"&&/^\d+$/.test(x)&&F[gid(x)]?`<button class="tg" data-id="${gid(x)}">${+x} · ${esc(F[gid(x)].t)}</button>`:h=="Geste"&&x=="Protocole conflit"&&F["pr-conflit"]?`<button class="tg" data-id="pr-conflit">Protocole conflit</button>`:esc(x);
 
 const COND=[["Sécurité","Faire face à des comportements-défis sans se sentir visé ; parler de ses difficultés sans être jugé","Sécurité psychologique (Edmondson, 1999), concept d’équipe transposé à l’enseignant"],["Compétence","Dans sa matière et dans la conduite de la classe","Théorie de l’autodétermination (Ryan & Deci, 2000) ; sentiment d’efficacité personnelle (Bandura, 1997)"],["Autonomie","Dans sa démarche et dans ses choix","Théorie de l’autodétermination (Ryan & Deci, 2000)"],["Appartenance","Relié à ses élèves comme à ses collègues","Théorie de l’autodétermination (Ryan & Deci, 2000)"]];
+/* Pistes qui reposent sur des volontaires : encadré « On a besoin de vous » */
+const VOL={2:"Ce répertoire repose sur des collègues volontaires, prêts à décrire leur manière de travailler et à ouvrir leur classe.",3:"Si cette piste est validée, elle aura besoin de mentors volontaires.",7:"Cet espace repose sur des collègues volontaires, prêts à offrir une écoute. Leur préparation reste à créer."};
+const CONTACT="Cela vous intéresse ? Parlez-en à un membre du GT.";
+const volBox=n=>VOL[n]?`<div class="vol"><h2>On a besoin de vous</h2><p>${esc(VOL[n])} ${CONTACT}</p></div>`:"";
+const volPage=()=>`<div class="vol"><h2>On a besoin de vous</h2><p>Trois pistes reposent sur des collègues volontaires :</p><ul>${Object.keys(VOL).map(n=>`<li><button class="tl" data-id="pi${n}">${esc(F["pi"+n].t)}</button></li>`).join("")}</ul><p>${CONTACT}</p>${ACOMP.length?`<p>Vous pouvez aussi nous aider à <button class="tl" data-id="refs">compléter des références</button>.</p>`:""}</div>`;
 function viewPiste(f){
   if(f.depart){let h=`<h1 id="ptitle">${esc(f.t)}</h1><p class="meta">Posture de leader</p><p class="one">${esc(f.one)}</p><p>Être leader ne signifie pas tout contrôler : c’est être responsable du cadre, de la direction donnée au groupe et des conditions dans lesquelles chacun peut travailler.</p><h2>Une base personnelle solide</h2><p>Une posture solide repose sur une base personnelle solide. Un enseignant a besoin de se sentir :</p><div class="conds">${COND.map(c=>`<div class="cond"><b>${c[0]}</b><span>${esc(c[1])}</span><small>${esc(c[2])}</small></div>`).join("")}</div><p class="note">La théorie de l’autodétermination (Ryan & Deci, 2000) pose trois besoins fondamentaux : autonomie, compétence et appartenance. La sécurité y est ajoutée par le GT, en transposant un concept d’équipe (Edmondson, 1999). Ces quatre besoins forment un modèle de travail du GT, pas un modèle validé sous cette forme.</p><h2>Les 9 pistes</h2><p class="note" style="margin:0 0 10px">Une piste est une proposition d’équipe, pas un geste de classe. Son statut, sous le titre, dit où elle en est au GT : dispositif existant, projet, projet à tester ou proposition à valider.</p><div class="cards">${PISTES.map(p=>`<button class="card" data-id="pi${p.n}"><b><span class="no">${p.n}</span>${esc(p.t)}</b><span>${esc(p.one)}</span></button>`).join("")}</div><p class="src">Source : ${esc(f.src)}</p>`;return{h,crumb:"Posture de leader"}}
   const i=PISTES.findIndex(p=>p.n==f.n),pv=PISTES[i-1],nx=PISTES[i+1];
@@ -683,6 +698,7 @@ function viewPiste(f){
   if(f.dispo)h+=`<p class="note">${esc(f.dispo)}</p>`;
   if(f.nota)h+=`<p class="note">${esc(f.nota)}</p>`;
   if(f.creer)h+=`<p class="note"><b>À créer :</b> ${esc(f.creer)}</p>`;
+  h+=volBox(f.n);
   h+=`<h2>Sur quoi elle s’appuie</h2><ul class="appuis">${f.appuis.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`;
   const voir=(f.voir||[]).filter(k=>F[k]||CATS[k]);
   if(voir.length)h+=`<h2>Voir aussi</h2><div class="links">${voir.map(k=>CATS[k]?`<button class="lk" data-cat="${k}"><em>Famille</em>${esc(CATS[k].t)}</button>`:lk(k)).join("")}</div>`;
@@ -718,7 +734,7 @@ function viewFiche(id){
   if(f.steps)h+=`<h2>${f.cat=="protocoles"?"Pas à pas":f.cat=="reperes"?"Semaine par semaine":"Les dix attitudes"}</h2><div class="steps">${f.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><span>${emph(s)}</span></div>`).join("")}</div>`;
   if(f.tbl)h+=`<h2>${esc(f.tl||"En bref")}</h2><div class="tbl"><table><thead><tr>${f.tbl[0].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${f.tbl.slice(1).map(r=>`<tr>${r.map((x,j)=>`<td>${tcell(f.tbl[0][j],x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   if(f.how)h+=`<h2>${f.hl||(f.cat=="comprendre"?"Ce qu’on sait":"Comment")}</h2><ul${f.id=="refs"?' class="refs"':""}>${f.how.map(x=>`<li>${f.id=="refs"?esc(x).replace(/https?:\/\/[^\s<]+[^\s<.,;)]/g,u=>`<a href="${u}" rel="noopener">${u}</a>`):emph(x)}</li>`).join("")}</ul>`;
-  if(f.gt)h+=`<h2>Où en sont les 9 pistes</h2><p style="margin:0">Une piste est une proposition faite à l’établissement. La pastille indique où elle en est.</p><ol class="ent gtp">${PISTES.map(pisteLi).join("")}</ol><h2>Ce que vous trouverez pour votre classe</h2><ul class="ent gtp">${[["gestes","Les 24 gestes"],["protocoles","Protocoles"],["formulations","Formulations"],["outils","Outils à imprimer"]].map(([k,t])=>`<li><button class="en fa" data-cat="${k}"><span class="tt">${t}</span></button></li>`).join("")}</ul>`;
+  if(f.gt)h+=`<h2>Où en sont les 9 pistes</h2><p style="margin:0">Une piste est une proposition faite à l’établissement. La pastille indique où elle en est.</p><ol class="ent gtp">${PISTES.map(pisteLi).join("")}</ol><h2>Ce que vous trouverez pour votre classe</h2><ul class="ent gtp">${[["gestes","Les 24 gestes"],["protocoles","Protocoles"],["formulations","Formulations"],["outils","Outils à imprimer"]].map(([k,t])=>`<li><button class="en fa" data-cat="${k}"><span class="tt">${t}</span></button></li>`).join("")}</ul>`+volPage();
   if(f.more)h+=f.more.map(([t,x])=>`<h2>${esc(t)}</h2>`+(Array.isArray(x)?`<ul>${x.map(i=>`<li>${emph(i)}</li>`).join("")}</ul>`:`<p style="margin:0">${esc(x)}</p>`)).join("");
   if(f.avoid)h+=`<h2>Éviter</h2><p style="margin:0;color:var(--muted)">« ${esc(f.avoid)} »</p>`;
   if(f.say){const act=ACT.has(f.id);h+=`<h2>${f.avoid?"Préférer":act?"Exemple":"À dire"}</h2>${act?`<p class="ex">${esc(f.say)}</p>`:`<p class="say">« ${esc(f.say)} »</p>`}`}

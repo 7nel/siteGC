@@ -146,3 +146,5 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Vitrine du GT (21.12.2026, but principal donné par Pauline : faire découvrir et comprendre le travail aux collègues qui n’étaient pas dans le groupe) :
   - Accueil : présentation « Le travail de notre groupe » (`.pres`) avant les deux colonnes, avec un lien vers la page `gt` « Notre travail » (aussi dans Approfondir et le pied de page). L’histoire du GT vient du message de Pauline du 21.12.2026 ; ne rien y ajouter sans elle.
   - Statut de chaque piste en pastille (`pst()`, classes `.s-existe`, `.s-test`, `.s-projet`, `.s-valider`) : un rond dont la forme change, toujours avec le mot. Exception demandée par Pauline à la règle « pas de pastilles » de `DESIGN.md`. Le texte vient du champ `pub`.
+  - « Trois fiches à découvrir » sur l’accueil (`UNE`) : choix provisoire de Claude, à décider par le GT.
+  - « On a besoin de vous » (`VOL`, encadré vert `.vol`) : pistes 2, 3 et 7, et bas de la page « Notre travail ». Contact : « un membre du GT », jamais de nom ni d’adresse (site public). Un formulaire Forms réservé à l’école pourra remplacer cette phrase (`CONTACT`).
