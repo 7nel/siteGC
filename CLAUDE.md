@@ -109,10 +109,13 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
 - Gaudreau & Nadeau (2015) : dernière page non vérifiée (Cairn bloque la lecture ; l’article suivant du n° 72 commence p. 47), d’où une référence sans pages. Le résumé ne nomme pas la « consultation de groupe » citée dans la piste 5 : à contrôler dans le texte intégral.
 - Simonsen et al. (2008) : Crossref et OpenAlex donnent le n° 1, les notices de bibliothèque le n° 3 (p. 351–380, ce qui exclut un n° 1) : n° 3 retenu.
 - Maslach & Jackson (1981) : revue citée sous son nom de l’époque, *Journal of Occupational Behaviour* (aujourd’hui *Journal of Organizational Behavior*).
-- Piste 7 : « Le soutien des collègues est associé de façon constante à moins d’épuisement » n’a pas de source (Edmondson, 1999 porte sur la sécurité psychologique dans les équipes, pas sur l’épuisement). « Prud’homme et Bergeron » (`d-def`) n’a pas d’année : absent de la liste.
+- Piste 7 (21.12.2026, validé par Pauline) : l’affirmation « de façon constante » est remplacée, car Mijakoski et al. (2022) jugent l’effet du soutien des collègues non constant dans le temps et les preuves faibles. Marcionetti & Castelli (2023, Tessin, 676 enseignants) : lien indirect, par la charge de travail perçue. Passages lus dans les textes en accès libre ; notices vérifiées via Crossref.
+- « Prud’homme et Bergeron » (`d-def`) n’a pas d’année : absent de la liste.
 - *Résonances* (nov. 2024) : n° 3, p. 14–15 (notice r-libre TÉLUQ) ; volume ou année scolaire non vérifiés.
 - Fiche E (Schürch et al., 2024) : sous-titre tronqué et liste d'auteurs non revérifiés (edudoc.ch refuse les lectures automatiques ; à contrôler dans un navigateur).
 - CSPS, guide ontarien, Rodet, sous-titre de la fiche E : en attente, Pauline demande à un collègue (15.12.2026). Ne pas chercher à les compléter d'ici là.
+- 21.12.2026, demande de Pauline : ces quatre sources sont signalées sur le site (encadré d’accueil `#acc`, section « Références à compléter » de la page Références, mention `.acomp` sur chaque fiche concernée). Tout vient de la liste `ACOMP` de `index.html` : retirer une entrée dès que la source est complète ; liste vide, tout disparaît.
+- Contrôles dans les textes intégraux (Gaudreau & Nadeau, Blaya et al., Pelgrims) : en suspens, notés par Pauline (21.12.2026).
 - CSPS (2018), cité dans `c-suisse` : absent de la liste. Probablement le dossier CSPS « Différenciation pédagogique et compensation des désavantages » (oct. 2018, mis à jour en déc. 2024, edudoc record 132786), auteurs non vérifiés.
 - Guide ontarien : non identifié avec certitude (« À l'écoute de chaque élève grâce à la différenciation pédagogique » ou « L'apprentissage pour tous », 2013). Absent de la liste ; à préciser d'après la source de la synthèse.
 - Rodet (`d-retro`) : auteur, année et titre inconnus ; ne figure pas dans la synthèse du GT. Absent de la liste.
