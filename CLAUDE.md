@@ -147,5 +147,12 @@ Ce fichier complète les règles communes de `~/Sites/CLAUDE.md`, qui s'applique
   - Accueil : présentation « Le travail de notre groupe » (`.pres`) avant les deux colonnes, avec un lien vers la page `gt` « Notre travail » (aussi dans Approfondir et le pied de page). L’histoire du GT vient du message de Pauline du 21.12.2026 ; ne rien y ajouter sans elle.
   - Statut de chaque piste en pastille (`pst()`, classes `.s-existe`, `.s-test`, `.s-projet`, `.s-valider`) : un rond dont la forme change, seul sur la ligne (le mot reste lu par les lecteurs d’écran), avec une légende unique sous la liste (`pstLeg()`, demande de Pauline). Exception demandée par Pauline à la règle « pas de pastilles » de `DESIGN.md`. Le texte vient du champ `pub`.
   - « Trois fiches à découvrir » sur l’accueil (`UNE`) : choix provisoire de Claude, à décider par le GT.
-  - « On a besoin de vous » (`VOL`, encadré vert `.vol`) : pistes 2, 3 et 7, et bas de la page « Notre travail ». Contact : « un membre du GT », jamais de nom ni d’adresse (site public). Un formulaire Forms réservé à l’école pourra remplacer cette phrase (`CONTACT`).
+  - « On a besoin de vous » (`VOL`, encadré vert `.vol`) : pistes 2 et 3, et bas de la page « Notre travail » (piste 7 à part depuis le 23.12.2026, voir plus bas). Contact : « un membre du GT », jamais de nom ni d’adresse (site public). Un formulaire Forms réservé à l’école pourra remplacer cette phrase (`CONTACT`).
   - Outils triés par colonne (21.12.2026, validé par Pauline) : `outils-equipe` (14, colonne Posture de leader, dont 1.A, 1.B et 1.C) et `outils-classe` (5 : 4.A, 4.B, 9.A, 9.B, auto-observation), liste `CLASSE`. Remplace le regroupement de la critique n° 6. La famille `outils` complète reste accessible par la recherche et le fil d’Ariane. Nouvel outil pour la classe : ajouter son id à `CLASSE`.
+
+## Fidélité aux documents du GT (23.12.2026, corrections demandées par Pauline)
+
+- Six postures d’étayage : statut `tr` (description issue de la littérature ; « Quand », « Comment » et « Vigilance » transposés par le sous-groupe, selon les précautions de l’outil 1.B). Les autres fiches de la famille gardent `lit`.
+- `c-suisse` : ligne « Aménagements / compensation des désavantages », décision officielle « Oui, pour la compensation », diagnostic « d’un professionnel accrédité » (synthèse, §3).
+- `pr-gradue`, niveau 4 : garder la condition « si le comportement persiste » (outil 4.A).
+- Piste 7 : le statut affiché reste « Projet » (décision de Pauline). Pas d’appel à se proposer : « Pour cette piste, il faudra rechercher des volontaires. » (`VOLPLUS`).
